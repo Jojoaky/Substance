@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "substance:tray"
+    },
+    {
+      "item": "substance:white_crystal_oil_flask"
+    },
+    {
+      "item": "substance:white_crystal_oil_flask"
+    },
+    {
+      "item": "substance:white_crystal_oil_flask"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "substance:white_oil_tray"
+  }
+}

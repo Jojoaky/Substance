@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "substance:sculk_catalyst_crystal"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 10,
+      "fluid": "substance:ammonia"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 10,
+      "fluid": "substance:methanol"
+    }
+  ],
+  "results": [
+    {
+      "amount": 20,
+      "id": "substance:methylamine"
+    }
+  ]
+}

@@ -78,6 +78,8 @@ neoForge {
 
         data {
             data()
+            // Separate game directory so mods dropped into run/mods for manual testing don't load during datagen.
+            gameDirectory = project.file('run/data')
 
             programArguments.addAll(
                     '--mod', project.mod_id,

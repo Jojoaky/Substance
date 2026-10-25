@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "p": {
+      "item": "minecraft:paper"
+    },
+    "w": {
+      "item": "substance:dried_herb_bud"
+    }
+  },
+  "pattern": [
+    "pwp"
+  ],
+  "result": {
+    "count": 1,
+    "id": "substance:herbal_roll"
+  }
+}

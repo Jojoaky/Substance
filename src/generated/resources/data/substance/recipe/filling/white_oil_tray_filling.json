@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "substance:tray"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 30,
+      "fluid": "substance:white_crystal_oil"
+    }
+  ],
+  "results": [
+    {
+      "id": "substance:white_oil_tray"
+    }
+  ]
+}

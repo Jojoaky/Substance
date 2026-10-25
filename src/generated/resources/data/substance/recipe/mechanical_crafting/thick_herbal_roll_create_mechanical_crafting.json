@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "p": {
+      "item": "minecraft:paper"
+    },
+    "w": {
+      "item": "substance:dried_herb_bud"
+    }
+  },
+  "pattern": [
+    "pwwwp"
+  ],
+  "result": {
+    "id": "substance:thick_herbal_roll"
+  },
+  "show_notification": false
+}

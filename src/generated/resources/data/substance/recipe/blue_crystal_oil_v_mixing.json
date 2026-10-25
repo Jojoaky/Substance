@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "substance:phenylacetone_flask"
+    },
+    {
+      "item": "substance:methylamine_flask"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "substance:blue_crystal_oil_flask"
+  }
+}

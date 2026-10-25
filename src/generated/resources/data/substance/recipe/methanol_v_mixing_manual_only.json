@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "substance:gas_bottle_hydrogen"
+    },
+    {
+      "item": "substance:sculk_catalyst_crystal"
+    },
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "substance:methanol_flask"
+  }
+}
