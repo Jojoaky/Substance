@@ -145,6 +145,10 @@ public final class Config implements GameplayOptions {
     }
 
     private static void onConfigEvent(ModConfigEvent event) {
+        // Values can't be read once a config is unloaded (e.g. the server config when a world closes).
+        if (event instanceof ModConfigEvent.Unloading) {
+            return;
+        }
         if (event.getConfig().getSpec() == CLIENT_SPEC) {
             INSTANCE.refreshClientValues();
         } else if (event.getConfig().getSpec() == SERVER_SPEC) {
