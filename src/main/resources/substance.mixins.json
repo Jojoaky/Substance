@@ -17,12 +17,14 @@
   ],
   "client": [
     "AbstractZombieModelMixin",
+    "ChannelMixin",
     "HumanoidModelMixin",
     "IllagerModelMixin",
     "ItemInHandRendererMixin",
     "PiglinModelMixin",
     "PostChainAccessor",
     "SkeletonModelMixin",
+    "SoundEngineMixin",
     "TripVisualRendererMixin"
   ],
   "injectors": {
