@@ -3,15 +3,9 @@ package jojoaky.substance;
 import com.google.gson.Gson;
 import com.mojang.logging.LogUtils;
 import jojoaky.substance.content.flask.ModFlasks;
+import jojoaky.substance.content.mob.equipment.MobEquipmentRegistry;
 import jojoaky.substance.datagen.ModDataGenerators;
-import jojoaky.substance.register.ModBlocks;
-import jojoaky.substance.register.ModCreativeTab;
-import jojoaky.substance.register.ModEffects;
-import jojoaky.substance.register.ModFluids;
-import jojoaky.substance.register.ModItems;
-import jojoaky.substance.register.ModMenus;
-import jojoaky.substance.register.ModPipeIngredients;
-import jojoaky.substance.register.ModTrays;
+import jojoaky.substance.register.*;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -29,6 +23,8 @@ public final class Substance {
     }
 
     public Substance(IEventBus modEventBus, ModContainer modContainer) {
+        modEventBus.addListener(ModDataGenerators::gatherData);
+
         Config.register(modContainer, modEventBus);
 
         ModItems.register(modEventBus);
@@ -37,9 +33,15 @@ public final class Substance {
         ModFluids.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModTrays.register(modEventBus);
+        ModDispenserBehavior.register(modEventBus);
+
+        ModTags.initialize();
+
         ModEffects.register(modEventBus);
+
         ModCreativeTab.register(modEventBus);
+
         ModPipeIngredients.register(modEventBus);
-        modEventBus.addListener(ModDataGenerators::gatherData);
+        MobEquipmentRegistry.initialize();
     }
 }

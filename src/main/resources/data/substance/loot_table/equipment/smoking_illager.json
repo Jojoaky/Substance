@@ -1,5 +1,5 @@
 {
-  "type": "substance:equipment",
+  "type": "minecraft:equipment",
   "pools": [
     {
       "rolls": 1,
@@ -7,16 +7,16 @@
         {
           "type": "minecraft:item",
           "name": "substance:cigarette",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "substance:herbal_roll",
           "weight": 1
         },
         {
+          "type": "minecraft:item",
+          "name": "substance:wooden_pipe",
+          "weight": 6
+        },
+        {
           "type": "minecraft:empty",
-          "weight": 97
+          "weight": 93
         }
       ]
     }

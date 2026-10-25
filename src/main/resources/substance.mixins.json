@@ -1,8 +1,26 @@
 {
   "required": true,
   "package": "jojoaky.substance.mixin",
+  "plugin": "jojoaky.substance.SubstanceMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "FireworkRocketItemMixin",
+    "HarvesterMovementBehaviourMixin",
+    "ItemStackMixin",
+    "LivingEntityMixin",
+    "MobMixin",
+    "VillagerMixin"
+  ],
+  "client": [
+    "AbstractZombieModelMixin",
+    "HumanoidModelMixin",
+    "IllagerModelMixin",
+    "ItemInHandRendererMixin",
+    "PiglinModelMixin",
+    "PostChainAccessor",
+    "SkeletonModelMixin",
+    "TripVisualRendererMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

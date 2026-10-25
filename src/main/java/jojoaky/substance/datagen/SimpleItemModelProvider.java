@@ -37,11 +37,9 @@ public class SimpleItemModelProvider extends ItemModelProvider {
             ModItems.GAS_BOTTLE_NITROGEN.get(),
             ModFlasks.EMPTY_FLASK.get(),
             ModFlasks.LAVA_FLASK.get(),
-            /*
-            ModItems.WHITE_CRYSTALS,
-            ModItems.WHITE_CRYSTALS_CHILI,
-            ModItems.BLUE_CRYSTALS,
-            */
+            ModItems.WHITE_CRYSTALS.get(),
+            ModItems.WHITE_CRYSTALS_CHILI.get(),
+            ModItems.BLUE_CRYSTALS.get(),
     };
 
     public SimpleItemModelProvider(

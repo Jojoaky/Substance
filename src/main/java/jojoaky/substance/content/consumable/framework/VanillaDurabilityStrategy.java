@@ -9,10 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class VanillaDurabilityStrategy implements DurabilityStrategy {
-    @Override
-    public Item.Properties configureProperties(Item.Properties properties) {
-        return properties;
-    }
 
     @Override
     public void onConsumeTick(ConsumableItem item, ItemStack stack, Level level, LivingEntity entity, int useDuration) {

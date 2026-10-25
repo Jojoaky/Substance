@@ -1,5 +1,5 @@
 {
-  "type": "substance:equipment",
+  "type": "minecraft:equipment",
   "pools": [
     {
       "rolls": 1,

@@ -6,21 +6,13 @@ import jojoaky.substance.content.flask.FilledFlaskItem;
 import jojoaky.substance.content.flask.ModFlasks;
 import jojoaky.substance.content.tray.EmptyTrayBlock;
 import jojoaky.substance.content.tray.EmptyTrayItem;
-import jojoaky.substance.content.tray.EmptyingTrayDispenserBehavior;
-import jojoaky.substance.content.tray.FillingTrayDispenserBehavior;
-import jojoaky.substance.content.tray.PlaceTrayBehavior;
-import jojoaky.substance.content.tray.ShatteringTrayDispenserBehavior;
 import jojoaky.substance.content.tray.TrayBlock;
 import jojoaky.substance.content.tray.TrayItem;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -109,40 +101,6 @@ public final class ModTrays {
     public static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
-        modEventBus.addListener(ModTrays::commonSetup);
-    }
-
-    private static void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            DispenserBlock.registerBehavior(
-                    ModFlasks.EMPTY_FLASK.get(),
-                    new EmptyingTrayDispenserBehavior()
-            );
-            DispenserBlock.registerBehavior(
-                    EMPTY_TRAY_ITEM.get(),
-                    new PlaceTrayBehavior()
-            );
-
-            for (TrayEntry tray : ALL_TRAYS) {
-                DispenserBlock.registerBehavior(
-                        tray.filledFlask(),
-                        new FillingTrayDispenserBehavior()
-                );
-                DispenserBlock.registerBehavior(
-                        tray.filledTray(),
-                        new PlaceTrayBehavior()
-                );
-            }
-
-            for (Item item : BuiltInRegistries.ITEM) {
-                if (item instanceof PickaxeItem) {
-                    DispenserBlock.registerBehavior(
-                            item,
-                            new ShatteringTrayDispenserBehavior()
-                    );
-                }
-            }
-        });
     }
 
     public record TrayEntry(
