@@ -8,6 +8,8 @@
     "HarvesterMovementBehaviourMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
+    "LootPoolAccessor",
+    "LootTableAccessor",
     "MobMixin",
     "PlayerMixin",
     "ShearsDispenseItemBehaviorMixin",
