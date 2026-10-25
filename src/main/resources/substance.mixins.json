@@ -9,6 +9,8 @@
     "ItemStackMixin",
     "LivingEntityMixin",
     "MobMixin",
+    "PlayerMixin",
+    "ShearsDispenseItemBehaviorMixin",
     "VillagerMixin"
   ],
   "client": [

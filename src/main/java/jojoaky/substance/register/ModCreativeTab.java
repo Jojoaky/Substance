@@ -77,6 +77,8 @@ public class ModCreativeTab {
                                 output.accept(ModItems.GAS_BOTTLE_OXYGEN.get());
                                 output.accept(ModItems.GAS_BOTTLE_HYDROGEN.get());
                                 output.accept(ModItems.GAS_BOTTLE_NITROGEN.get());
+
+                                ModPotions.addToCreativeTab(output::accept);
                             })
 
                             .build()

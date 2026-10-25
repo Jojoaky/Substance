@@ -6,10 +6,15 @@ import jojoaky.substance.content.flask.ModFlasks;
 import jojoaky.substance.content.mob.equipment.MobEquipmentRegistry;
 import jojoaky.substance.datagen.ModDataGenerators;
 import jojoaky.substance.register.*;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import org.slf4j.Logger;
 
 @Mod(Substance.MOD_ID)
@@ -38,10 +43,28 @@ public final class Substance {
         ModTags.initialize();
 
         ModEffects.register(modEventBus);
+        ModPotions.register(modEventBus);
+        ModSounds.register(modEventBus);
 
         ModCreativeTab.register(modEventBus);
 
         ModPipeIngredients.register(modEventBus);
         MobEquipmentRegistry.initialize();
+        WelcomeHandler.register(modEventBus);
+
+        modEventBus.addListener(Substance::addPackFinders);
+    }
+
+    private static void addPackFinders(AddPackFindersEvent event) {
+        if (event.getPackType() == PackType.CLIENT_RESOURCES) {
+            event.addPackFinders(
+                    resource("resourcepacks/programmer_art"),
+                    PackType.CLIENT_RESOURCES,
+                    Component.literal("Substance Programmer Art"),
+                    PackSource.BUILT_IN,
+                    false,
+                    Pack.Position.TOP
+            );
+        }
     }
 }
