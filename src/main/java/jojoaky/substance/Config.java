@@ -1,6 +1,9 @@
 package jojoaky.substance;
 
+import jojoaky.substance.config.ConfigDependentEffect;
 import jojoaky.substance.config.GameplayOptions;
+import net.minecraft.server.MinecraftServer;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -153,7 +156,24 @@ public final class Config implements GameplayOptions {
             INSTANCE.refreshClientValues();
         } else if (event.getConfig().getSpec() == SERVER_SPEC) {
             INSTANCE.refreshServerValues();
+            if (event instanceof ModConfigEvent.Reloading) {
+                refreshConfigDependentEffects();
+            }
         }
+    }
+
+    /** Rebuilds effect state (such as Surge's speed bonus) that was computed from the previous config. */
+    private static void refreshConfigDependentEffects() {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server == null) {
+            return;
+        }
+        server.execute(() -> server.getPlayerList().getPlayers().forEach(player ->
+                player.getActiveEffects().forEach(instance -> {
+                    if (instance.getEffect().value() instanceof ConfigDependentEffect effect) {
+                        effect.refreshAfterConfigChange(player, instance.getAmplifier());
+                    }
+                })));
     }
 
     private void refreshClientValues() {

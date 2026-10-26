@@ -21,7 +21,7 @@ Status: ✅ ported, ⚠️ ported with a known gap, ❌ missing.
 | Items, blocks, crops, trays, flasks, chemical fluids, creative tab | ✅ | |
 | Effects | ✅ | |
 | Potions and brewing | ✅ | `ModPotions`, `RegisterBrewingRecipesEvent`. |
-| Surge elytra/Keen mining (`PlayerMixin`) | ✅ | Now registered. |
+| Surge elytra/Keen mining (`PlayerMixin`) | ✅ | Registered; `LocalPlayerMixin` lets the NeoForge client take off with Surge, and Surge refreshes its speed bonus when the server config reloads. |
 | Dispenser shears harvesting | ✅ | Now registered. |
 | Other dispenser behaviours | ✅ | |
 | Villager ephedra farming | ✅ | |
@@ -42,6 +42,7 @@ Status: ✅ ported, ⚠️ ported with a known gap, ❌ missing.
 | Loot tables, tags | ✅ | Singular 1.21 folder names. |
 | Fluid blockstates | ✅ | |
 | Furnace fuels | ✅ | NeoForge data map. |
+| Compost values | ✅ | NeoForge `compostables` data map (missed in the first pass). |
 | Create potato cannon ammo | ✅ | Format matches Create 6. |
 | Programmer Art pack | ✅ | `AddPackFindersEvent`. |
 | Translations | ✅ | `en_us` and `de_de` cover config and world interactions. |

@@ -21,6 +21,7 @@
     "HumanoidModelMixin",
     "IllagerModelMixin",
     "ItemInHandRendererMixin",
+    "LocalPlayerMixin",
     "PiglinModelMixin",
     "PostChainAccessor",
     "SkeletonModelMixin",

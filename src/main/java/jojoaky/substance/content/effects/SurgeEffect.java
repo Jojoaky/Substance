@@ -2,6 +2,7 @@ package jojoaky.substance.content.effects;
 
 import jojoaky.substance.Config;
 import jojoaky.substance.Substance;
+import jojoaky.substance.config.ConfigDependentEffect;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -10,6 +11,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -19,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 
-public final class SurgeEffect extends VisualMobEffect {
+public final class SurgeEffect extends VisualMobEffect implements ConfigDependentEffect {
     private static final ResourceLocation MOVEMENT_SPEED_MODIFIER_ID =
             Substance.resource("surge_movement_speed_bonus");
     private static final double STARTUP_BOOST_MULTIPLIER = 3.0;
@@ -49,6 +51,11 @@ public final class SurgeEffect extends VisualMobEffect {
         if (movementSpeed != null) {
             movementSpeed.removeModifier(MOVEMENT_SPEED_MODIFIER_ID);
         }
+    }
+
+    @Override
+    public void refreshAfterConfigChange(LivingEntity entity, int amplifier) {
+        addAttributeModifiers(entity.getAttributes(), amplifier);
     }
 
     public boolean tryStartFallFlying(Player player) {

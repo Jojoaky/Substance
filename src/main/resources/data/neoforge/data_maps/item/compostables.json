@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": {
+    "substance:ephedra_bundle": { "chance": 0.65 },
+    "substance:ephedra_seeds": { "chance": 0.3 },
+    "substance:chili_pepper": { "chance": 0.65 },
+    "substance:chili_seeds": { "chance": 0.3 },
+    "substance:herb_bud": { "chance": 0.6 },
+    "substance:dried_herb_bud": { "chance": 0.8 },
+    "substance:herb_seeds": { "chance": 0.3 },
+    "substance:dried_tobacco_leaf": { "chance": 0.8 },
+    "substance:ripe_tobacco_leaf": { "chance": 0.6 },
+    "substance:tobacco_seeds": { "chance": 0.3 }
+  }
+}

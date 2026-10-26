@@ -16,7 +16,8 @@ public class VanillaDurabilityStrategy implements DurabilityStrategy {
             if (stack.getDamageValue() + 1 >= stack.getMaxDamage()) {
                 item.stopConsuming(stack, level, entity, useDuration);
             }
-            stack.hurtAndBreak(1, entity, EquipmentSlot.MAINHAND);
+            // Damage the hand that is using the item; a pipe smoked from the offhand must not wear down the main hand.
+            stack.hurtAndBreak(1, entity, LivingEntity.getSlotForHand(entity.getUsedItemHand()));
         }
     }
 
