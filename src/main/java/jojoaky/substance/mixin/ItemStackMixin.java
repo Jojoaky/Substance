@@ -34,7 +34,9 @@ public abstract class ItemStackMixin {
 
         if (entity == null) return;
 
-        if (stack.getItem() instanceof PipeItem) {
+        // Only spill the contents when this damage actually breaks the pipe.
+        if (stack.getItem() instanceof PipeItem
+                && stack.getDamageValue() + amount >= stack.getMaxDamage()) {
             PipeItem.dropContents(stack, entity.level(), entity.position());
         }
     }

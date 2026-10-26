@@ -4,7 +4,11 @@ import jojoaky.substance.Config;
 import jojoaky.substance.Substance;
 import jojoaky.substance.content.consumable.framework.ConsumableItem;
 import jojoaky.substance.content.consumable.framework.VanillaDurabilityStrategy;
+import jojoaky.substance.content.pipe.PipeItem;
 import jojoaky.substance.register.ModEffects;
+import jojoaky.substance.util.ItemContainer;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.phys.AABB;
 import jojoaky.substance.register.ModItems;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -125,6 +129,40 @@ public final class EffectGameTests {
 
         helper.assertValueEqual(1, pipe.getDamageValue(), "pipe damage");
         helper.assertValueEqual(0, sword.getDamageValue(), "main hand damage");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void pipeKeepsContentsWhileSmoking(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack pipe = new ItemStack(ModItems.WOODEN_PIPE.get());
+        var container = new ItemContainer(pipe, PipeItem.PIPE_INVENTORY_SIZE);
+        container.setItem(0, new ItemStack(ModItems.DRIED_HERB_BUD.get()));
+        container.setChanged();
+        player.setItemInHand(InteractionHand.MAIN_HAND, pipe);
+
+        pipe.hurtAndBreak(1, helper.getLevel(), player, item -> { });
+        helper.assertTrue(pipe.getDamageValue() == 1, "pipe was not damaged");
+        helper.assertFalse(new ItemContainer(pipe, PipeItem.PIPE_INVENTORY_SIZE).isEmpty(),
+                "pipe lost its contents before breaking");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class,
+                new AABB(player.blockPosition()).inflate(8)).isEmpty(), "pipe dropped items before breaking");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void pipeDropsContentsWhenBreaking(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack pipe = new ItemStack(ModItems.WOODEN_PIPE.get());
+        var container = new ItemContainer(pipe, PipeItem.PIPE_INVENTORY_SIZE);
+        container.setItem(0, new ItemStack(ModItems.DRIED_HERB_BUD.get()));
+        container.setChanged();
+        pipe.setDamageValue(pipe.getMaxDamage() - 1);
+        player.setItemInHand(InteractionHand.MAIN_HAND, pipe);
+
+        pipe.hurtAndBreak(1, helper.getLevel(), player, item -> { });
+        helper.assertFalse(helper.getLevel().getEntitiesOfClass(ItemEntity.class,
+                new AABB(player.blockPosition()).inflate(8)).isEmpty(), "breaking pipe did not drop its contents");
         helper.succeed();
     }
 
