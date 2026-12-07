@@ -6,61 +6,45 @@ import jojoaky.substance.data.generator.recipe.vanilla_processing_types.ShapedGe
 import jojoaky.substance.data.generator.recipe.vanilla_processing_types.ShapelessGen;
 import jojoaky.substance.data.generator.recipe.vanilla_processing_types.VanillaWashingGen;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeProvider;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
 
-public class ModRecipeProvider extends FabricRecipeProvider {
-    static final List<RecipeProvider> GENERATORS = new ArrayList<>();
+public class ModRecipeProvider implements DataProvider {
+    private final List<RecipeProvider> generators;
 
     public ModRecipeProvider(FabricDataOutput output) {
-        super(output);
+        generators = List.of(
+                new ShapelessGen(output),
+                new ShapedGen(output),
+                new CookingGen(output),
+                new VanillaWashingGen(output),
+                new CompactingGen(output),
+                new CrushingGen(output),
+                new MixingGen(output),
+                new MillingGen(output),
+                new PressingGen(output),
+                new EmptyingGen(output),
+                new FillingGen(output),
+                new WashingGen(output),
+                new HauntingGen(output),
+                new MechanicalCraftingGen(output)
+        );
     }
 
     @Override
-    public void buildRecipes(Consumer<FinishedRecipe> writer) {
+    public @NotNull String getName() {
+        return "Substance Recipes";
     }
 
-    public static DataProvider registerAll(FabricDataOutput output) {
-        GENERATORS.add(new ShapelessGen(output));
-        GENERATORS.add(new ShapedGen(output));
-        GENERATORS.add(new CookingGen(output));
-        GENERATORS.add(new VanillaWashingGen(output));
-
-        GENERATORS.add(new CompactingGen(output));
-        GENERATORS.add(new CrushingGen(output));
-        GENERATORS.add(new MixingGen(output));
-        GENERATORS.add(new MillingGen(output));
-        GENERATORS.add(new PressingGen(output));
-        GENERATORS.add(new EmptyingGen(output));
-        GENERATORS.add(new FillingGen(output));
-        GENERATORS.add(new WashingGen(output));
-        GENERATORS.add(new HauntingGen(output));
-
-        GENERATORS.add(new MechanicalCraftingGen(output));
-
-        return new DataProvider() {
-            @Override
-            public @NotNull String getName() {
-                return "Substance Recipes";
-            }
-
-            @Override
-            public @NotNull CompletableFuture<?> run(@NotNull CachedOutput dc) {
-                return CompletableFuture.allOf(
-                        GENERATORS.stream()
-                                .map(gen -> gen.run(dc))
-                                .toArray(CompletableFuture[]::new)
-                );
-            }
-        };
+    @Override
+    public @NotNull CompletableFuture<?> run(@NotNull CachedOutput output) {
+        return CompletableFuture.allOf(generators.stream()
+                .map(generator -> generator.run(output))
+                .toArray(CompletableFuture[]::new));
     }
 }

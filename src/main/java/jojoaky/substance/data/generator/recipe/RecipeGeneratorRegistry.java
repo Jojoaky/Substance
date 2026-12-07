@@ -28,6 +28,6 @@ public class RecipeGeneratorRegistry {
     }
 
     public static void generate(FabricDataGenerator.Pack pack) {
-        pack.addProvider(ModRecipeProvider::registerAll);
+        pack.addProvider(ModRecipeProvider::new);
     }
 }
