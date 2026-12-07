@@ -3,6 +3,7 @@ package jojoaky.substance;
 import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -27,6 +28,7 @@ public final class WelcomeHandler {
 
     public static void initialize() {
         ServerTickEvents.END_SERVER_TICK.register(WelcomeHandler::onEndServerTick);
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> PENDING_MESSAGES.clear());
     }
 
     public static void onPlayerJoin(ServerPlayer player, MinecraftServer server) {
