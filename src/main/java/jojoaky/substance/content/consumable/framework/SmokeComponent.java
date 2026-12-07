@@ -12,6 +12,8 @@ import net.minecraft.world.phys.Vec3;
 public class SmokeComponent implements ConsumableComponent {
     @Override
     public void onConsumeTick(ItemStack stack, Level level, LivingEntity entity, int useDuration) {
+        if (level.isClientSide) return;
+
         spawnSmokeParticles(level, entity, false);
 
         if (level.random.nextFloat() < 0.15f) {
@@ -28,6 +30,8 @@ public class SmokeComponent implements ConsumableComponent {
 
     @Override
     public void onStopConsuming(ItemStack stack, Level level, LivingEntity entity, int useDuration) {
+        if (level.isClientSide) return;
+
         spawnSmokeParticles(level, entity, true);
 
         level.playSound(

@@ -50,17 +50,17 @@ public class PipeItem extends ConsumableItem {
             container.writeContents();
         }
 
-        if (!container.isEmpty() && !player.isCrouching()) super.use(level, player, hand);
-        else {
-            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.openMenu(new SimpleMenuProvider(
-                        (syncId, playerInventory, ignored) -> new PipeMenu(syncId, playerInventory, container, hand),
-                        stack.getHoverName()
-                ), buffer -> buffer.writeEnum(hand));
-            }
-            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        if (!container.isEmpty() && !player.isCrouching()) {
+            return super.use(level, player, hand);
         }
-        return InteractionResultHolder.pass(player.getItemInHand(hand));
+
+        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+            serverPlayer.openMenu(new SimpleMenuProvider(
+                    (syncId, playerInventory, ignored) -> new PipeMenu(syncId, playerInventory, container, hand, stack),
+                    stack.getHoverName()
+            ), buffer -> buffer.writeEnum(hand));
+        }
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 
     @Override

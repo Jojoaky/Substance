@@ -6,7 +6,9 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -44,20 +46,24 @@ public final class ConfigSync {
     }
 
     public static void broadcast(MinecraftServer server) {
-        server.getPlayerList().getPlayers().forEach(player -> {
-            refreshActiveConfigDependentEffects(player);
-            send(player);
-        });
+        for (ServerLevel level : server.getAllLevels()) {
+            for (var entity : level.getAllEntities()) {
+                if (entity instanceof LivingEntity livingEntity) {
+                    refreshActiveConfigDependentEffects(livingEntity);
+                }
+            }
+        }
+        server.getPlayerList().getPlayers().forEach(ConfigSync::send);
     }
 
     private static void send(ServerPlayer player) {
         PacketDistributor.sendToPlayer(player, new Payload(GameplayConfig.from(Config.get())));
     }
 
-    private static void refreshActiveConfigDependentEffects(ServerPlayer player) {
-        player.getActiveEffects().forEach(effect -> {
+    private static void refreshActiveConfigDependentEffects(LivingEntity entity) {
+        entity.getActiveEffects().forEach(effect -> {
             if (effect.getEffect().value() instanceof ConfigDependentEffect dependent) {
-                dependent.refreshAfterConfigChange(player, effect.getAmplifier());
+                dependent.refreshAfterConfigChange(entity, effect.getAmplifier());
             }
         });
     }
