@@ -67,6 +67,7 @@ fabricApi {
 
 def gameTestWithCreate = providers.gradleProperty("gameTestWithCreate").map { it.toBoolean() }.getOrElse(false)
 loom.runs.gameTest {
+	vmArg "-Dsubstance.gametest.withCreate=${gameTestWithCreate}"
 	if (gameTestWithCreate) {
 		runDir "build/run/gameTestWithCreate"
 	}

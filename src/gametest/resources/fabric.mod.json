@@ -6,9 +6,13 @@
   "entrypoints": {
     "fabric-gametest": [
       "jojoaky.substance.PipeGameTests",
-      "jojoaky.substance.FlaskGameTests"
+      "jojoaky.substance.FlaskGameTests",
+      "jojoaky.substance.DataGameTests",
+      "jojoaky.substance.FluidGameTests",
+      "jojoaky.substance.GameplayGameTests"
     ]
   },
+  "mixins": ["substance.gametest.mixins.json"],
   "depends": {
     "substance": "*",
     "fabric-gametest-api-v1": "*"
