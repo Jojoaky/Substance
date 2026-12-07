@@ -1,6 +1,6 @@
 <p align="center">
   <img
-    src="https://github.com/Jojoaky/Substance/blob/master/src/main/resources/assets/substance/icon.png?raw=true"
+    src="https://github.com/Jojoaky/Substance/blob/mc/1.20.1-fabric/src/main/resources/assets/substance/icon.png?raw=true"
     width="200"
     style="image-rendering: pixelated;"
   />

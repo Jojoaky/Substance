@@ -44,18 +44,18 @@ Only Fabric 1.20.1 is supported at present. Support for newer Minecraft versions
 
 ## Guides and links
 
-- [Content overview](https://github.com/Jojoaky/Substance/blob/master/docs/content.md)
-- [Effects and potions](https://github.com/Jojoaky/Substance/blob/master/docs/effects.md)
-- [Pipes](https://github.com/Jojoaky/Substance/blob/master/docs/pipes.md)
-- [White Crystal production](https://github.com/Jojoaky/Substance/blob/master/docs/white-crystals.md)
-- [Blue Crystal production](https://github.com/Jojoaky/Substance/blob/master/docs/blue-crystals.md)
-- [Herbal rolls](https://github.com/Jojoaky/Substance/blob/master/docs/herbal-rolls.md)
-- [Cigarettes](https://github.com/Jojoaky/Substance/blob/master/docs/cigarette.md)
-- [Configuration reference](https://github.com/Jojoaky/Substance/blob/master/docs/configuration.md)
+- [Content overview](https://github.com/Jojoaky/Substance/blob/mc/1.20.1-fabric/docs/content.md)
+- [Effects and potions](https://github.com/Jojoaky/Substance/blob/mc/1.20.1-fabric/docs/effects.md)
+- [Pipes](https://github.com/Jojoaky/Substance/blob/mc/1.20.1-fabric/docs/pipes.md)
+- [White Crystal production](https://github.com/Jojoaky/Substance/blob/mc/1.20.1-fabric/docs/white-crystals.md)
+- [Blue Crystal production](https://github.com/Jojoaky/Substance/blob/mc/1.20.1-fabric/docs/blue-crystals.md)
+- [Herbal rolls](https://github.com/Jojoaky/Substance/blob/mc/1.20.1-fabric/docs/herbal-rolls.md)
+- [Cigarettes](https://github.com/Jojoaky/Substance/blob/mc/1.20.1-fabric/docs/cigarette.md)
+- [Configuration reference](https://github.com/Jojoaky/Substance/blob/mc/1.20.1-fabric/docs/configuration.md)
 - [Source code & issue tracker](https://github.com/Jojoaky/Substance)
 
 ## Credits
 
 Jojoaky developed most of the code, and Zute created most of the textures. The chemistry content draws inspiration from [Create: Broken Bad](https://www.curseforge.com/minecraft/mc-mods/create-broken-bad), and the herbs draw inspiration from [Nirvana](https://www.curseforge.com/minecraft/mc-mods/nirvana).
 
-Some sound effects come from [Freesound](https://freesound.org/) and are used under various Creative Commons licenses or CC0. Individual credits are listed in the [third-party audio attributions](https://github.com/Jojoaky/Substance/blob/master/THIRD_PARTY_LICENSES.md).
+Some sound effects come from [Freesound](https://freesound.org/) and are used under various Creative Commons licenses or CC0. Individual credits are listed in the [third-party audio attributions](https://github.com/Jojoaky/Substance/blob/mc/1.20.1-fabric/THIRD_PARTY_LICENSES.md).
