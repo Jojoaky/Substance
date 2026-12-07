@@ -23,6 +23,14 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
+      - name: run GameTests with Create
+        run: ./gradlew runGameTest -PgameTestWithCreate=true
+      - name: capture GameTest reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: GameTest reports
+          path: build/game-test-results*.xml
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:

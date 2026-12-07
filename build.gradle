@@ -65,9 +65,23 @@ fabricApi {
 	}
 }
 
+def gameTestWithCreate = providers.gradleProperty("gameTestWithCreate").map { it.toBoolean() }.getOrElse(false)
 loom.runs.gameTest {
-	vmArg "-Dfabric.debug.disableModIds=create"
-	vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.file('game-test-results.xml').get().asFile}"
+	if (gameTestWithCreate) {
+		runDir "build/run/gameTestWithCreate"
+	}
+	def report = gameTestWithCreate ? "game-test-results-create.xml" : "game-test-results.xml"
+	vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.file(report).get().asFile}"
+}
+
+// Loader remaps the distribution jar and its bundled dependencies together.
+tasks.withType(JavaExec).configureEach {
+	if (name in ["runClient", "runServer", "runDatagen"] || (name == "runGameTest" && gameTestWithCreate)) {
+		inputs.files(configurations.createDevRuntime)
+		doFirst {
+			systemProperty "fabric.addMods", configurations.createDevRuntime.singleFile.absolutePath
+		}
+	}
 }
 
 sourceSets {
@@ -75,6 +89,13 @@ sourceSets {
 		resources {
 			srcDirs += "src/main/generated"
 		}
+	}
+}
+
+configurations {
+	createDevRuntime {
+		canBeConsumed = false
+		transitive = false
 	}
 }
 
@@ -89,7 +110,8 @@ dependencies {
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	// Create
-	modImplementation("maven.modrinth:create-fabric:${project.create_fabric_version}")
+	modCompileOnly "maven.modrinth:create-fabric:${project.create_fabric_version}"
+	createDevRuntime "maven.modrinth:create-fabric:${project.create_fabric_version}"
 	modImplementation(include("io.github.fabricators_of_create.Porting-Lib:fluids:2.3.15+1.20.1"))
 
 	// Config (ModMenu + YACL)
