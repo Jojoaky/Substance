@@ -58,11 +58,16 @@ loom {
 }
 
 fabricApi {
-	/*
-	configureDataGeneration {
-		client = true
+	configureTests {
+		createSourceSet = true
+		modId = "substance_gametest"
+		enableClientGameTests = false
 	}
-	*/
+}
+
+loom.runs.gameTest {
+	vmArg "-Dfabric.debug.disableModIds=create"
+	vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.file('game-test-results.xml').get().asFile}"
 }
 
 sourceSets {
