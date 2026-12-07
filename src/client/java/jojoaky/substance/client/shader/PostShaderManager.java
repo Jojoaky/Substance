@@ -25,7 +25,7 @@ public class PostShaderManager {
             @Override
             public void onResourceManagerReload(ResourceManager manager) {
                 for (var shader : shaders) {
-                    shader.init();
+                    shader.reload();
                 }
             }
         });
@@ -41,9 +41,9 @@ public class PostShaderManager {
         }
     }
 
-    public static void resizeShaders(GameRendererAccessor accessor, int width, int height) {
+    public static void resizeShaders(int width, int height) {
         for (var shader : shaders) {
-            shader.resize(accessor, width, height);
+            shader.resize(width, height);
         }
     }
 }

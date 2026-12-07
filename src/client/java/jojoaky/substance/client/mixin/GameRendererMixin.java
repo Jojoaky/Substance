@@ -3,10 +3,7 @@ package jojoaky.substance.client.mixin;
 import jojoaky.substance.Config;
 import jojoaky.substance.client.shader.PostShaderManager;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.ShaderInstance;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -44,8 +41,7 @@ public abstract class GameRendererMixin {
             at = @At("HEAD")
     )
     private void resizeShaders(int width, int height, CallbackInfo ci) {
-        if (!Config.get().enableShaderEffects) return;
-        PostShaderManager.resizeShaders((GameRendererAccessor) this, width, height);
+        PostShaderManager.resizeShaders(width, height);
     }
 
 }

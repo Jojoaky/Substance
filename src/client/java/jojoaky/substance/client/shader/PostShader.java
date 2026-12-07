@@ -2,6 +2,7 @@ package jojoaky.substance.client.shader;
 
 import com.google.gson.JsonSyntaxException;
 import com.mojang.blaze3d.systems.RenderSystem;
+import jojoaky.substance.Config;
 import jojoaky.substance.Substance;
 import jojoaky.substance.client.mixin.GameRendererAccessor;
 import jojoaky.substance.client.mixin.PostChainAccessor;
@@ -25,8 +26,10 @@ public class PostShader {
         this.resource = resource;
     }
 
-    public void init() {
-        if (!lazyLoadShaders) load(Minecraft.getInstance());
+    void reload() {
+        close();
+        errorLoading = false;
+        if (Config.get().enableShaderEffects && !lazyLoadShaders) load(Minecraft.getInstance());
     }
 
     private final ResourceLocation resource;
@@ -123,7 +126,7 @@ public class PostShader {
         }
     }
 
-    public void resize(GameRendererAccessor accessor, int width, int height) {
+    void resize(int width, int height) {
         if (postChain != null) postChain.resize(width, height);
     }
 }
