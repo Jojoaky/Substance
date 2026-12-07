@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:dried_tobacco_leaf_smoking"
+        "recipe": "substance:dried_tobacco_leaf_smoking"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:dried_tobacco_leaf_smoking"
+      "substance:dried_tobacco_leaf_smoking"
     ]
   },
   "sends_telemetry_event": false

@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:dried_herb_smoking"
+        "recipe": "substance:dried_herb_smoking"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:dried_herb_smoking"
+      "substance:dried_herb_smoking"
     ]
   },
   "sends_telemetry_event": false

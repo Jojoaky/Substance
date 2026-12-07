@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:cigarette"
+        "recipe": "substance:cigarette"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:cigarette"
+      "substance:cigarette"
     ]
   },
   "sends_telemetry_event": false

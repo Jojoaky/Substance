@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:gas_bottle"
+        "recipe": "substance:gas_bottle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:gas_bottle"
+      "substance:gas_bottle"
     ]
   },
   "sends_telemetry_event": false

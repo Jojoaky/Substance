@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:dried_tobacco_leaf_smelting"
+        "recipe": "substance:dried_tobacco_leaf_smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:dried_tobacco_leaf_smelting"
+      "substance:dried_tobacco_leaf_smelting"
     ]
   },
   "sends_telemetry_event": false

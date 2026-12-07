@@ -1,79 +1,52 @@
 package jojoaky.substance.data.generator.recipe.create_processing_types;
 
+import com.simibubi.create.Create;
 import com.simibubi.create.api.data.recipe.MechanicalCraftingRecipeBuilder;
-import com.simibubi.create.api.data.recipe.MechanicalCraftingRecipeGen;
+import jojoaky.substance.Substance;
 import jojoaky.substance.data.generator.recipe.RecipeGeneratorRegistry;
 import jojoaky.substance.data.generator.recipe.ShapedRecipeDef;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.fabricmc.fabric.api.resource.conditions.v1.DefaultResourceConditions;
+import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.ItemLike;
 
-import java.util.List;
-import java.util.function.Supplier;
-import java.util.function.UnaryOperator;
+import java.util.function.Consumer;
 
 import static jojoaky.substance.data.generator.recipe.ShapedRecipeDef.Operation.CREATE_MECHANICAL_CRAFTING;
 
-public class MechanicalCraftingGen extends MechanicalCraftingRecipeGen {
+public class MechanicalCraftingGen extends FabricRecipeProvider {
     public MechanicalCraftingGen(FabricDataOutput output) {
-        super(output, "substance");
+        super(output);
     }
 
-    private final List<GeneratedRecipe> recipes = RecipeGeneratorRegistry.SHAPED_RECIPES.stream()
-            .filter(def -> def.hasOperation(CREATE_MECHANICAL_CRAFTING))
-            .map(this::buildRecipe)
-            .toList();
-
-    protected NamedRecipeBuilder create(String name, Supplier<ItemLike> result) {
-        return new NamedRecipeBuilder(name, result);
+    @Override
+    public void buildRecipes(Consumer<FinishedRecipe> writer) {
+        RecipeGeneratorRegistry.SHAPED_RECIPES.stream()
+                .filter(def -> def.hasOperation(CREATE_MECHANICAL_CRAFTING))
+                .forEach(def -> buildRecipe(def, writer));
     }
 
-    protected class NamedRecipeBuilder {
-        private String name;
-        private Supplier<ItemLike> result;
-        private int amount;
+    private void buildRecipe(ShapedRecipeDef def, Consumer<FinishedRecipe> writer) {
+        var output = def.getSingleOutputAsItem();
+        var builder = MechanicalCraftingRecipeBuilder.shapedRecipe(output.getItem(), output.getCount());
+        applyKeys(builder, def);
+        applyPattern(builder, def);
+        if (!def.isMechanicalMirrorAllowed()) builder.disallowMirrored();
 
-        public NamedRecipeBuilder(String name, Supplier<ItemLike> result) {
-            this.name = name;
-            this.result = result;
-            this.amount = 1;
+        var conditionalWriter = withConditions(writer, DefaultResourceConditions.allModsLoaded(Create.ID));
+        for (var condition : def.getConditionsFor(CREATE_MECHANICAL_CRAFTING)) {
+            conditionalWriter = withConditions(conditionalWriter, condition);
         }
-
-        public NamedRecipeBuilder returns(int amount) {
-            this.amount = amount;
-            return this;
-        }
-
-        public GeneratedRecipe recipe(UnaryOperator<MechanicalCraftingRecipeBuilder> builder) {
-            return register(consumer -> {
-                MechanicalCraftingRecipeBuilder b =
-                        builder.apply(MechanicalCraftingRecipeBuilder.shapedRecipe(result.get(), amount));
-
-                ResourceLocation location = asResource("mechanical_crafting/" + name);
-                b.build(consumer, location);
-            });
-        }
+        builder.build(conditionalWriter, Substance.resource("mechanical_crafting/" + def.getRecipeName(CREATE_MECHANICAL_CRAFTING)));
     }
 
-    private GeneratedRecipe buildRecipe(ShapedRecipeDef def) {
-        ItemStack outputStack = def.getSingleOutputAsItem();
-
-        return create(
-                def.getRecipeName(CREATE_MECHANICAL_CRAFTING),
-                outputStack::getItem)
-                .returns(outputStack.getCount())
-                .recipe(b -> {
-                    applyKeys(b, def);
-                    applyPattern(b, def);
-                    if (!def.isMechanicalMirrorAllowed()) b.disallowMirrored();
-                    def.getConditionsFor(CREATE_MECHANICAL_CRAFTING).forEach(b::withCondition);
-                    return b;
-                });
+    @Override
+    public String getName() {
+        return "Substance Mechanical Crafting Recipes";
     }
 
-    void applyKeys(MechanicalCraftingRecipeBuilder builder, ShapedRecipeDef def) {
+    private void applyKeys(MechanicalCraftingRecipeBuilder builder, ShapedRecipeDef def) {
         def.getKey().forEach((character, ingredient) -> {
             if (ingredient instanceof ShapedRecipeDef.ShapeIngredient.OfItem item) {
                 builder.key(character, Ingredient.of(item.item()));
@@ -83,7 +56,7 @@ public class MechanicalCraftingGen extends MechanicalCraftingRecipeGen {
         });
     }
 
-    void applyPattern(MechanicalCraftingRecipeBuilder builder, ShapedRecipeDef def) {
+    private void applyPattern(MechanicalCraftingRecipeBuilder builder, ShapedRecipeDef def) {
         for (var line : def.getPattern()) {
             builder.patternLine(line);
         }

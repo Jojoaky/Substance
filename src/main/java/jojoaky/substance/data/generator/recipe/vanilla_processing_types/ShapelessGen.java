@@ -1,5 +1,6 @@
 package jojoaky.substance.data.generator.recipe.vanilla_processing_types;
 
+import jojoaky.substance.Substance;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import jojoaky.substance.content.flask.ModFlasks;
 import jojoaky.substance.data.generator.recipe.ShapelessRecipeDef;
@@ -70,7 +71,7 @@ public class ShapelessGen extends FabricRecipeProvider {
             finalWriter = withConditions(finalWriter, con);
         }
 
-        builder.save(finalWriter, def.getRecipeName(op));
+        builder.save(finalWriter, Substance.resource(def.getRecipeName(op)));
     }
 
     private record RecipeResult(ItemLike item, int count) {}

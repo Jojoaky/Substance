@@ -26,7 +26,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:sculk_crystal_shard_v_compacting"
+        "recipe": "substance:sculk_crystal_shard_v_compacting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -39,7 +39,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:sculk_crystal_shard_v_compacting"
+      "substance:sculk_crystal_shard_v_compacting"
     ]
   },
   "sends_telemetry_event": false

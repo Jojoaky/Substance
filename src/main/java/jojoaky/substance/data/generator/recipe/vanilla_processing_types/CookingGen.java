@@ -1,5 +1,6 @@
 package jojoaky.substance.data.generator.recipe.vanilla_processing_types;
 
+import jojoaky.substance.Substance;
 import jojoaky.substance.content.flask.ModFlasks;
 import jojoaky.substance.data.generator.recipe.RecipeGeneratorRegistry;
 import jojoaky.substance.data.generator.recipe.ShapelessRecipeDef;
@@ -51,7 +52,7 @@ public class CookingGen extends FabricRecipeProvider {
         for (var con : def.getConditionsFor(op)) {
             finalWriter = withConditions(finalWriter, con);
         }
-        builder.save(finalWriter, def.getRecipeName(op));
+        builder.save(finalWriter, Substance.resource(def.getRecipeName(op)));
     }
 
     private void buildBlastingRecipe(ShapelessRecipeDef def, Consumer<FinishedRecipe> writer) {
@@ -67,7 +68,7 @@ public class CookingGen extends FabricRecipeProvider {
         for (var con : def.getConditionsFor(op)) {
             finalWriter = withConditions(finalWriter, con);
         }
-        builder.save(finalWriter, def.getRecipeName(op));
+        builder.save(finalWriter, Substance.resource(def.getRecipeName(op)));
     }
 
     private void buildSmokingRecipe(ShapelessRecipeDef def, Consumer<FinishedRecipe> writer) {
@@ -83,7 +84,7 @@ public class CookingGen extends FabricRecipeProvider {
         for (var con : def.getConditionsFor(op)) {
             finalWriter = withConditions(finalWriter, con);
         }
-        builder.save(finalWriter, def.getRecipeName(op));
+        builder.save(finalWriter, Substance.resource(def.getRecipeName(op)));
     }
 
     private void buildCampfireRecipe(ShapelessRecipeDef def, Consumer<FinishedRecipe> writer) {
@@ -99,7 +100,7 @@ public class CookingGen extends FabricRecipeProvider {
         for (var con : def.getConditionsFor(op)) {
             finalWriter = withConditions(finalWriter, con);
         }
-        builder.save(finalWriter, def.getRecipeName(op));
+        builder.save(finalWriter, Substance.resource(def.getRecipeName(op)));
     }
 
     private RecipeResult getRecipeResult(ShapelessRecipeDef def) {

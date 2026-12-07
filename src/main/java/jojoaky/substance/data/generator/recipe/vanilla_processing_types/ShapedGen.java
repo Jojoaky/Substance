@@ -1,5 +1,6 @@
 package jojoaky.substance.data.generator.recipe.vanilla_processing_types;
 
+import jojoaky.substance.Substance;
 import jojoaky.substance.content.flask.ModFlasks;
 import jojoaky.substance.data.generator.recipe.ShapedRecipeDef;
 import jojoaky.substance.data.generator.recipe.RecipeGeneratorRegistry;
@@ -52,7 +53,7 @@ public class ShapedGen extends FabricRecipeProvider {
             finalWriter = withConditions(finalWriter, con);
         }
 
-        builder.save(finalWriter, def.getRecipeName(VANILLA_SHAPED));
+        builder.save(finalWriter, Substance.resource(def.getRecipeName(VANILLA_SHAPED)));
     }
 
     private record RecipeResult(ItemLike item, int count) {}

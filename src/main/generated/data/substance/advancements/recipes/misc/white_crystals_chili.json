@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:white_crystals_chili"
+        "recipe": "substance:white_crystals_chili"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:white_crystals_chili"
+      "substance:white_crystals_chili"
     ]
   },
   "sends_telemetry_event": false

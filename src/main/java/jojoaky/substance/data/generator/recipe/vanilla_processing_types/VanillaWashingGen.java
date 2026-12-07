@@ -1,5 +1,6 @@
 package jojoaky.substance.data.generator.recipe.vanilla_processing_types;
 
+import jojoaky.substance.Substance;
 import jojoaky.substance.content.flask.ModFlasks;
 import jojoaky.substance.data.generator.recipe.ShapelessRecipeDef;
 import jojoaky.substance.data.generator.recipe.RecipeGeneratorRegistry;
@@ -57,7 +58,7 @@ public class VanillaWashingGen extends FabricRecipeProvider {
             finalWriter = withConditions(finalWriter, con);
         }
 
-        builder.save(finalWriter, def.getRecipeName(CUSTOM_VANILLA_WASHING));
+        builder.save(finalWriter, Substance.resource(def.getRecipeName(CUSTOM_VANILLA_WASHING)));
     }
 
     private record RecipeResult(ItemLike item, int count) {}

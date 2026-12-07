@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:empty_flask"
+        "recipe": "substance:empty_flask"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:empty_flask"
+      "substance:empty_flask"
     ]
   },
   "sends_telemetry_event": false

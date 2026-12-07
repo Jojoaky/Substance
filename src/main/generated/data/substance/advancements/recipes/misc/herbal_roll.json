@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:herbal_roll"
+        "recipe": "substance:herbal_roll"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:herbal_roll"
+      "substance:herbal_roll"
     ]
   },
   "sends_telemetry_event": false
