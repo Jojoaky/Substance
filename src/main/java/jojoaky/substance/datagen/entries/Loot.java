@@ -9,26 +9,26 @@ import java.util.Arrays;
 import java.util.stream.Stream;
 
 public class Loot {
-    static final ResourceLocation outpostChest = new ResourceLocation("minecraft", "chests/pillager_outpost");
-    static final ResourceLocation mansionChest = new ResourceLocation("minecraft", "chests/woodland_mansion");
-    static final ResourceLocation pillagerDrop = new ResourceLocation("minecraft", "entities/pillager");
-    static final ResourceLocation vindicatorDrop = new ResourceLocation("minecraft", "entities/vindicator");
-    public static ResourceLocation desertPyramid = new ResourceLocation("minecraft", "chests/desert_pyramid");
-    public static ResourceLocation desertVillage = new ResourceLocation("minecraft", "chests/village/village_desert_house");
-    public static ResourceLocation savannaVillage = new ResourceLocation("minecraft", "chests/village/village_savanna_house");
+    static final ResourceLocation outpostChest = ResourceLocation.withDefaultNamespace("chests/pillager_outpost");
+    static final ResourceLocation mansionChest = ResourceLocation.withDefaultNamespace("chests/woodland_mansion");
+    static final ResourceLocation pillagerDrop = ResourceLocation.withDefaultNamespace("entities/pillager");
+    static final ResourceLocation vindicatorDrop = ResourceLocation.withDefaultNamespace("entities/vindicator");
+    public static ResourceLocation desertPyramid = ResourceLocation.withDefaultNamespace("chests/desert_pyramid");
+    public static ResourceLocation desertVillage = ResourceLocation.withDefaultNamespace("chests/village/village_desert_house");
+    public static ResourceLocation savannaVillage = ResourceLocation.withDefaultNamespace("chests/village/village_savanna_house");
 
 
     static final ResourceLocation[] ALL_VILLAGE_CHESTS = new ResourceLocation[]{
             // Desert
-            new ResourceLocation("minecraft", "chests/village/village_desert_house"),
+            ResourceLocation.withDefaultNamespace("chests/village/village_desert_house"),
             // Plains
-            new ResourceLocation("minecraft", "chests/village/village_plains_house"),
+            ResourceLocation.withDefaultNamespace("chests/village/village_plains_house"),
             // Savanna
-            new ResourceLocation("minecraft", "chests/village/village_savanna_house"),
+            ResourceLocation.withDefaultNamespace("chests/village/village_savanna_house"),
             // Snowy
-            new ResourceLocation("minecraft", "chests/village/village_snowy_house"),
+            ResourceLocation.withDefaultNamespace("chests/village/village_snowy_house"),
             // Taiga
-            new ResourceLocation("minecraft", "chests/village/village_taiga_house"),
+            ResourceLocation.withDefaultNamespace("chests/village/village_taiga_house"),
     };
 
     public static void initialize() {

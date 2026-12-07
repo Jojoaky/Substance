@@ -1,14 +1,13 @@
 package jojoaky.substance.content.flask;
 
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.fluids.FluidType;
 
-@SuppressWarnings("UnstableApiUsage")
 public class FlaskItem extends Item {
 
     public FlaskItem(Properties properties) {
         super(properties);
     }
 
-    public static final long CAPACITY = 10 * FluidConstants.BLOCK / 1000;
+    public static final int CAPACITY = 10 * FluidType.BUCKET_VOLUME / 1000;
 }

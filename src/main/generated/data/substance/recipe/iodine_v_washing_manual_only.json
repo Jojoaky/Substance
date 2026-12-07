@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "substance:water_flask"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "substance:iodine"
+  }
+}

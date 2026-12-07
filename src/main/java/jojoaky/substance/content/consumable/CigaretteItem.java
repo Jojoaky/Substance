@@ -28,7 +28,6 @@ public class CigaretteItem extends ConsumableItem {
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int i) {
         super.onUseTick(level, entity, stack, i);
-        int useDuration = getUseDuration(stack) - i;
 
         SubstanceEffectHelper.applyEffectBase(entity, ModEffects.KEEN, 160, 0);
     }

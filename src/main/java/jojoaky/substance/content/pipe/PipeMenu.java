@@ -25,7 +25,7 @@ public class PipeMenu extends AbstractContainerMenu {
     }
 
     public PipeMenu(int syncId, Inventory playerInventory, Container container, InteractionHand hand) {
-        super(Substance.PIPE_MENU, syncId);
+        super(Substance.PIPE_MENU.get(), syncId);
         this.container = container;
         this.hand = hand;
 

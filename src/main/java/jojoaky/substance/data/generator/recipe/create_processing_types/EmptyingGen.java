@@ -2,17 +2,19 @@ package jojoaky.substance.data.generator.recipe.create_processing_types;
 
 import com.simibubi.create.Create;
 import com.simibubi.create.api.data.recipe.EmptyingRecipeGen;
-import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
-import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
+import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import jojoaky.substance.data.generator.recipe.ShapelessRecipeDef;
 import jojoaky.substance.data.generator.recipe.RecipeGeneratorRegistry;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+
+import java.util.concurrent.CompletableFuture;
 
 import static jojoaky.substance.data.generator.recipe.ShapelessRecipeDef.Operation.CREATE_EMPTYING;
 
 public class EmptyingGen extends EmptyingRecipeGen {
-    public EmptyingGen(PackOutput output) {
-        super(output, "substance");
+    public EmptyingGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries, "substance");
         registerAll();
     }
 
@@ -32,7 +34,7 @@ public class EmptyingGen extends EmptyingRecipeGen {
         });
     }
 
-    private void applyIngredients(ProcessingRecipeBuilder<ProcessingRecipe<?>> b, ShapelessRecipeDef def) {
+    private void applyIngredients(StandardProcessingRecipe.Builder<?> b, ShapelessRecipeDef def) {
         if (!def.getFluidInputs().isEmpty()) {
             throw new IllegalArgumentException("Emptying Recipe can't have fluid ingredients! in " + def.getBaseName());
         }
@@ -46,7 +48,7 @@ public class EmptyingGen extends EmptyingRecipeGen {
         def.getTagInputs().forEach(tag -> b.require(tag.tag()));
     }
 
-    private void applyOutputs(ProcessingRecipeBuilder<ProcessingRecipe<?>> b, ShapelessRecipeDef def) {
+    private void applyOutputs(StandardProcessingRecipe.Builder<?> b, ShapelessRecipeDef def) {
         if (def.getFluidOutputs().size() != 1) {
             throw new IllegalArgumentException("Emptying Recipe must have exactly one fluid output! " + def.getBaseName() + " has " + def.getFluidOutputs().size());
         }

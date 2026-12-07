@@ -2,8 +2,11 @@ package jojoaky.substance.data.generator.recipe;
 
 import jojoaky.substance.Substance;
 import jojoaky.substance.content.flask.FilledFlaskItem;
-import net.fabricmc.fabric.api.resource.conditions.v1.ConditionJsonProvider;
-import net.fabricmc.fabric.api.resource.conditions.v1.DefaultResourceConditions;
+import net.neoforged.neoforge.common.conditions.AndCondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
+import net.neoforged.neoforge.common.conditions.NotCondition;
+import net.neoforged.neoforge.common.conditions.OrCondition;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -58,8 +61,8 @@ public final class ShapedRecipeDef implements RecipeDef {
     private final Set<Operation> operations = EnumSet.noneOf(Operation.class);
     private final Map<Operation, String> nameOverrides = new EnumMap<>(Operation.class);
 
-    private final List<ConditionJsonProvider> globalConditions = new ArrayList<>();
-    private final Map<Operation, List<ConditionJsonProvider>> specificConditions = new EnumMap<>(Operation.class);
+    private final List<ICondition> globalConditions = new ArrayList<>();
+    private final Map<Operation, List<ICondition>> specificConditions = new EnumMap<>(Operation.class);
 
     private boolean mechanicalAllowMirrored = true;
 
@@ -68,7 +71,7 @@ public final class ShapedRecipeDef implements RecipeDef {
         record OfTag(TagKey<Item> tag) implements ShapeIngredient {}
     }
 
-    public record FluidOutput(Fluid fluid, long amount) {}
+    public record FluidOutput(Fluid fluid, int amount) {}
     public record RandomItemOutput(ItemStack stack, float chance) {}
 
     private ShapedRecipeDef(String name) { this.name = name; }
@@ -112,7 +115,7 @@ public final class ShapedRecipeDef implements RecipeDef {
         return this;
     }
 
-    public ShapedRecipeDef output(Fluid fluid, long amount) {
+    public ShapedRecipeDef output(Fluid fluid, int amount) {
         this.fluidOutputs.add(new FluidOutput(fluid, amount));
         return this;
     }
@@ -178,7 +181,7 @@ public final class ShapedRecipeDef implements RecipeDef {
 
     // Conditions
 
-    public ShapedRecipeDef condition(ConditionJsonProvider condition, Operation... ops) {
+    public ShapedRecipeDef condition(ICondition condition, Operation... ops) {
         if (ops == null || ops.length == 0) {
             this.globalConditions.add(condition);
         } else {
@@ -189,8 +192,8 @@ public final class ShapedRecipeDef implements RecipeDef {
         return this;
     }
 
-    public List<ConditionJsonProvider> getConditionsFor(Operation op) {
-        List<ConditionJsonProvider> allConditions = new ArrayList<>(globalConditions);
+    public List<ICondition> getConditionsFor(Operation op) {
+        List<ICondition> allConditions = new ArrayList<>(globalConditions);
         allConditions.addAll(specificConditions.getOrDefault(op, Collections.emptyList()));
         return allConditions;
     }
@@ -280,25 +283,25 @@ public final class ShapedRecipeDef implements RecipeDef {
     }
 
     public ShapedRecipeDef requireModLoaded(String modId, ShapedRecipeDef.Operation... ops) {
-        return this.condition(DefaultResourceConditions.allModsLoaded(modId), ops);
+        return this.condition(new ModLoadedCondition(modId), ops);
     }
 
     public ShapedRecipeDef requireModNotLoaded(String modId, ShapedRecipeDef.Operation... ops) {
-        return this.condition(DefaultResourceConditions.not(DefaultResourceConditions.allModsLoaded(modId)), ops);
+        return this.condition(new NotCondition(new ModLoadedCondition(modId)), ops);
     }
 
     public ShapedRecipeDef requireAllModsLoaded(List<String> modIds, ShapedRecipeDef.Operation... ops) {
-        return this.condition(DefaultResourceConditions.allModsLoaded(modIds.toArray(new String[0])), ops);
+        return this.condition(new AndCondition(modIds.stream().<ICondition>map(ModLoadedCondition::new).toList()), ops);
     }
 
     public ShapedRecipeDef requireAnyModLoaded(List<String> modIds, ShapedRecipeDef.Operation... ops) {
-        return this.condition(DefaultResourceConditions.anyModLoaded(modIds.toArray(new String[0])), ops);
+        return this.condition(new OrCondition(modIds.stream().<ICondition>map(ModLoadedCondition::new).toList()), ops);
     }
 
     public ShapedRecipeDef requireNoModsLoaded(List<String> modIds, ShapedRecipeDef.Operation... ops) {
         return this.condition(
-                DefaultResourceConditions.not(
-                        DefaultResourceConditions.anyModLoaded(modIds.toArray(new String[0]))
+                new NotCondition(
+                        new OrCondition(modIds.stream().<ICondition>map(ModLoadedCondition::new).toList())
                 ),
                 ops
         );
@@ -306,8 +309,8 @@ public final class ShapedRecipeDef implements RecipeDef {
 
     public ShapedRecipeDef requireNotAllModsLoaded(List<String> modIds, ShapedRecipeDef.Operation... ops) {
         return this.condition(
-                DefaultResourceConditions.not(
-                        DefaultResourceConditions.allModsLoaded(modIds.toArray(new String[0]))
+                new NotCondition(
+                        new AndCondition(modIds.stream().<ICondition>map(ModLoadedCondition::new).toList())
                 ),
                 ops
         );
@@ -315,15 +318,15 @@ public final class ShapedRecipeDef implements RecipeDef {
 
     public ShapedRecipeDef requireTagsEmpty(List<TagKey<?>> tags, ShapedRecipeDef.Operation... ops) {
         return this.condition(
-                DefaultResourceConditions.not(
-                        DefaultResourceConditions.tagsPopulated(tags.toArray(new TagKey[0]))
+                new NotCondition(
+                        new AndCondition(tags.stream().<ICondition>map(TagPopulatedCondition::new).toList())
                 ),
                 ops
         );
     }
 
     public ShapedRecipeDef requireTagsPopulated(List<TagKey<?>> tags, ShapedRecipeDef.Operation... ops) {
-        return this.condition(DefaultResourceConditions.tagsPopulated(tags.toArray(new TagKey[0])), ops);
+        return this.condition(new AndCondition(tags.stream().<ICondition>map(TagPopulatedCondition::new).toList()), ops);
     }
 
     public ShapedRecipeDef useWeakReplacements() {

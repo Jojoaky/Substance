@@ -4,7 +4,6 @@ import jojoaky.substance.data.generator.recipe.RecipeGeneratorRegistry;
 import jojoaky.substance.data.generator.recipe.ShapedRecipeDef;
 import jojoaky.substance.data.generator.recipe.ShapelessRecipeDef;
 import jojoaky.substance.register.ModItems;
-import net.fabricmc.fabric.api.resource.conditions.v1.DefaultResourceConditions;
 import net.minecraft.world.item.Items;
 
 public class HerbRollRecipes {
@@ -31,7 +30,7 @@ public class HerbRollRecipes {
                         .pattern(" p ")
                         .pattern("www")
                         .pattern(" p ")
-                        .condition(DefaultResourceConditions.not(DefaultResourceConditions.anyModLoaded("create")))
+                        .requireModNotLoaded("create")
                         .output(ModItems.THICK_HERBAL_ROLL),
 
                 ShapedRecipeDef.named("thick_herbal_roll_create")

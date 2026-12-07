@@ -7,7 +7,6 @@ import jojoaky.substance.data.datapatch.json.LootPatchJson;
 import jojoaky.substance.data.datapatch.json.VillagerTradeJson;
 import jojoaky.substance.data.datapatch.json.WanderingTraderTradeJson;
 import jojoaky.substance.data.generator.datapatch.def.MerchantTradeDef;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.resources.ResourceLocation;
@@ -21,10 +20,10 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 public class DatapatchDatagenProvider implements DataProvider {
-    protected final FabricDataOutput output;
+    protected final PackOutput output;
     private static final String MOD_ID = Substance.MOD_ID;
 
-    public DatapatchDatagenProvider(FabricDataOutput output) {
+    public DatapatchDatagenProvider(PackOutput output) {
         this.output = output;
     }
 
@@ -44,7 +43,7 @@ public class DatapatchDatagenProvider implements DataProvider {
                     trade.getVillagerXp(),
                     trade.getPriceMultiplier()
             );
-            futures.add(save(dc, VillagerTradeJson.CODEC.encodeStart(JsonOps.INSTANCE, json).getOrThrow(false, s -> {}),
+            futures.add(save(dc, VillagerTradeJson.CODEC.encodeStart(JsonOps.INSTANCE, json).getOrThrow(),
                     getPath("villager/" + MerchantTradeDef.toPathSafe(trade.getName()))));
         });
 
@@ -59,7 +58,7 @@ public class DatapatchDatagenProvider implements DataProvider {
                     trade.getVillagerXp(),
                     trade.getPriceMultiplier()
             );
-            futures.add(save(dc, WanderingTraderTradeJson.CODEC.encodeStart(JsonOps.INSTANCE, json).getOrThrow(false, s -> {}),
+            futures.add(save(dc, WanderingTraderTradeJson.CODEC.encodeStart(JsonOps.INSTANCE, json).getOrThrow(),
                     getPath("wandering_trader/" + MerchantTradeDef.toPathSafe(trade.getName()))));
         });
 
@@ -75,7 +74,7 @@ public class DatapatchDatagenProvider implements DataProvider {
                     entry.getMinCount(),
                     entry.getMaxCount()
             );
-            futures.add(save(dc, LootPatchJson.CODEC.encodeStart(JsonOps.INSTANCE, json).getOrThrow(false, s -> {}),
+            futures.add(save(dc, LootPatchJson.CODEC.encodeStart(JsonOps.INSTANCE, json).getOrThrow(),
                     getPath("loot/" + MerchantTradeDef.toPathSafe(entry.getName()))));
         });
 
@@ -87,7 +86,8 @@ public class DatapatchDatagenProvider implements DataProvider {
     }
 
     private Path getPath(String name) {
-        return output.createPathProvider(PackOutput.Target.DATA_PACK, "datapatch").json(new ResourceLocation(MOD_ID, name));    }
+        return output.createPathProvider(PackOutput.Target.DATA_PACK, "datapatch").json(ResourceLocation.fromNamespaceAndPath(MOD_ID, name));
+    }
 
     @Override
     public @NotNull String getName() {

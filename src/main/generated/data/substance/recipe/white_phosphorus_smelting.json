@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": {
+    "item": "minecraft:bone_meal"
+  },
+  "result": {
+    "count": 1,
+    "id": "substance:white_phosphorus"
+  }
+}

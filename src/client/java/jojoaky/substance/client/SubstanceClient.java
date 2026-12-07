@@ -1,109 +1,130 @@
 package jojoaky.substance.client;
 
-import jojoaky.substance.Config;
 import jojoaky.substance.Substance;
-import jojoaky.substance.client.itemmodel.PipeItemModel;
 import jojoaky.substance.client.config.ClientConfigSync;
-import jojoaky.substance.client.screen.PipeScreen;
-import jojoaky.substance.content.chemical_fluid.ChemicalBucket;
-import jojoaky.substance.content.flask.FilledFlaskItem;
+import jojoaky.substance.client.config.SubstanceConfigScreen;
+import jojoaky.substance.client.itemmodel.PipeItemModel;
 import jojoaky.substance.client.itemmodel.SmokableItemModel;
+import jojoaky.substance.client.screen.PipeScreen;
 import jojoaky.substance.client.shader.PostShaderManager;
-import jojoaky.substance.client.shaders.*;
 import jojoaky.substance.client.visual.TripVisuals;
+import jojoaky.substance.config.ConfigSync;
+import jojoaky.substance.content.chemical_fluid.ChemicalBucket;
 import jojoaky.substance.content.consumable.framework.ConsumableItem;
-import jojoaky.substance.content.pipe.PipeItem;
-import jojoaky.substance.register.ModBlocks;
-import jojoaky.substance.register.ModTrays;
+import jojoaky.substance.content.flask.FilledFlaskItem;
 import jojoaky.substance.content.flask.ModFlasks;
+import jojoaky.substance.content.pipe.PipeItem;
 import jojoaky.substance.register.ModFluids;
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
-import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
-import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
-import net.minecraft.client.gui.screens.MenuScreens;
+import jojoaky.substance.register.ModTrays;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.common.NeoForge;
 
-import static jojoaky.substance.register.ModFluids.ALL_FLUIDS;
+@Mod(value = Substance.MOD_ID, dist = Dist.CLIENT)
+public final class SubstanceClient {
+    public SubstanceClient(IEventBus modBus, ModContainer container) {
+        container.registerExtensionPoint(IConfigScreenFactory.class, new SubstanceConfigScreen());
+        ConfigSync.setClientHandler(ClientConfigSync::apply);
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, ClientConfigSync::logout);
+        NeoForge.EVENT_BUS.addListener(RenderFrameEvent.Post.class, PostShaderManager::renderAfterFrame);
+        TripVisuals.init();
 
-public class SubstanceClient implements ClientModInitializer {
-	@Override
-	public void onInitializeClient() {
-		ClientConfigSync.initialize();
-		TripVisuals.init();
-		MenuScreens.register(Substance.PIPE_MENU, PipeScreen::new);
+        modBus.addListener(this::setup);
+        modBus.addListener(this::registerScreens);
+        modBus.addListener(this::registerItemColors);
+        modBus.addListener(this::registerBlockColors);
+        modBus.addListener(this::registerModels);
+        modBus.addListener(this::registerExtensions);
+        modBus.addListener(PostShaderManager::registerReloadListener);
+    }
 
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.LARGE_HERB, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.EPHEDRA_CROP, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CHILI_CROP, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TOBACCO, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModTrays.EMPTY_TRAY, RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModTrays.WHITE_CRYSTAL_OIL.block(), RenderType.translucent());
-		BlockRenderLayerMap.INSTANCE.putBlock(ModTrays.BLUE_CRYSTAL_OIL.block(), RenderType.translucent());
+    private void setup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            for (ModFluids.ChemicalFluidSet fluid : ModFluids.ALL_FLUIDS) {
+                ItemBlockRenderTypes.setRenderLayer(fluid.still(), RenderType.translucent());
+                ItemBlockRenderTypes.setRenderLayer(fluid.flowing(), RenderType.translucent());
+            }
+        });
+    }
 
-		BuiltInRegistries.ITEM.stream()
-				.filter(item -> item instanceof PipeItem)
-				.forEach(PipeItemModel::registerModel);
+    private void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(Substance.PIPE_MENU.get(), PipeScreen::new);
+    }
 
-		BuiltInRegistries.ITEM.stream()
-				.filter(item -> item instanceof ConsumableItem consumableItem
-						&& consumableItem.hasCustomRenderModel()
-						&& !(item instanceof PipeItem))
-				.forEach(SmokableItemModel::registerModel);
+    private void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, index) -> ((ChemicalBucket) stack.getItem()).getColor(index),
+                BuiltInRegistries.ITEM.stream()
+                        .filter(ChemicalBucket.class::isInstance)
+                        .toArray(ChemicalBucket[]::new));
+        event.register((stack, index) -> ((FilledFlaskItem) stack.getItem()).getColor(index),
+                ModFlasks.ALL_FLASK_ENTRIES.stream()
+                        .map(ModFlasks.FlaskEntry::flask)
+                        .filter(flask -> !flask.useCustomModel)
+                        .toArray(FilledFlaskItem[]::new));
+    }
 
-		ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-			return ((ChemicalBucket)stack.getItem()).getColor(tintIndex);
-		}, BuiltInRegistries.ITEM.stream()
-				.filter(item -> item instanceof ChemicalBucket)
-				.toArray(ChemicalBucket[]::new));
+    private void registerBlockColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, index) -> index == 0 ? ModFluids.whiteCrystalOil.tint() : -1,
+                ModTrays.WHITE_CRYSTAL_OIL.block());
+        event.register((state, level, pos, index) -> index == 0 ? ModFluids.blueCrystalOil.tint() : -1,
+                ModTrays.BLUE_CRYSTAL_OIL.block());
+    }
 
-		ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-			return ((FilledFlaskItem)stack.getItem()).getColor(tintIndex);
-		}, ModFlasks.ALL_FLASK_ENTRIES.stream()
-				.map(ModFlasks.FlaskEntry::flask)
-				.filter(flask -> !flask.useCustomModel)
-				.toArray(FilledFlaskItem[]::new));
+    private void registerModels(ModelEvent.RegisterAdditional event) {
+        BuiltInRegistries.ITEM.forEach(item -> {
+            if (item instanceof PipeItem) {
+                PipeItemModel.of(item).getModelLocations().forEach(event::register);
+            } else if (item instanceof ConsumableItem consumable && consumable.hasCustomRenderModel()) {
+                SmokableItemModel.of(item).getModelLocations().forEach(event::register);
+            }
+        });
+    }
 
-		ColorProviderRegistry.BLOCK.register((state, view, pos, tintIndex) -> tintIndex == 0
-				? ModFluids.whiteCrystalOil.tint()
-				: -1, ModTrays.WHITE_CRYSTAL_OIL.block());
-		ColorProviderRegistry.BLOCK.register((state, view, pos, tintIndex) -> tintIndex == 0
-				? ModFluids.blueCrystalOil.tint()
-				: -1, ModTrays.BLUE_CRYSTAL_OIL.block());
+    private void registerExtensions(RegisterClientExtensionsEvent event) {
+        BuiltInRegistries.ITEM.forEach(item -> {
+            if (item instanceof PipeItem) {
+                event.registerItem(PipeItemModel.of(item), item);
+            } else if (item instanceof ConsumableItem consumable && consumable.hasCustomRenderModel()) {
+                event.registerItem(SmokableItemModel.of(item), item);
+            }
+        });
+        for (ModFluids.ChemicalFluidSet fluid : ModFluids.ALL_FLUIDS) {
+            event.registerFluidType(new IClientFluidTypeExtensions() {
+                @Override
+                public ResourceLocation getStillTexture() {
+                    return Substance.resource("block/chemical_still");
+                }
 
-		for (ModFluids.ChemicalFluidSet fluid : ALL_FLUIDS) {
-			FluidRenderHandlerRegistry.INSTANCE.register(
-					fluid.still(),
-					fluid.flowing(),
-					new SimpleFluidRenderHandler(
-							Substance.resource("block/chemical_still"),
-							Substance.resource("block/chemical_flow"),
-							Substance.resource("block/chemical_overlay"),
-							fluid.tint()
-					)
-			);
+                @Override
+                public ResourceLocation getFlowingTexture() {
+                    return Substance.resource("block/chemical_flow");
+                }
 
-			BlockRenderLayerMap.INSTANCE.putFluids(
-					RenderType.translucent(),
-					fluid.still(),
-					fluid.flowing()
-			);
-		}
+                @Override
+                public ResourceLocation getOverlayTexture() {
+                    return Substance.resource("block/chemical_overlay");
+                }
 
-		if (Config.get().enableShaderEffects) {
-			PostShaderManager.add(new DreadShader());
-			PostShaderManager.add(new HallucinationShader());
-			PostShaderManager.add(new HazeShader());
-			PostShaderManager.add(new KeenShader());
-			PostShaderManager.add(new RelaxationShader());
-			//PostShaderManager.add(new StaggerShader());
-			PostShaderManager.add(new SurgeShader());
-			PostShaderManager.add(new WarpShader());
-
-			PostShaderManager.init();
-		}
-	}
+                @Override
+                public int getTintColor() {
+                    return fluid.tint();
+                }
+            }, fluid.type());
+        }
+    }
 }

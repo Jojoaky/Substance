@@ -2,17 +2,19 @@ package jojoaky.substance.data.generator.recipe.create_processing_types;
 
 import com.simibubi.create.Create;
 import com.simibubi.create.api.data.recipe.MillingRecipeGen;
-import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
-import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
+import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import jojoaky.substance.data.generator.recipe.ShapelessRecipeDef;
 import jojoaky.substance.data.generator.recipe.RecipeGeneratorRegistry;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+
+import java.util.concurrent.CompletableFuture;
 
 import static jojoaky.substance.data.generator.recipe.ShapelessRecipeDef.Operation.CREATE_MILLING;
 
 public class MillingGen extends MillingRecipeGen {
-    public MillingGen(PackOutput output) {
-        super(output, "substance");
+    public MillingGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries, "substance");
         registerAll();
     }
 
@@ -33,7 +35,7 @@ public class MillingGen extends MillingRecipeGen {
         });
     }
 
-    private void applyIngredients(ProcessingRecipeBuilder<ProcessingRecipe<?>> b, ShapelessRecipeDef def) {
+    private void applyIngredients(StandardProcessingRecipe.Builder<?> b, ShapelessRecipeDef def) {
         def.getItemInputs().forEach(itemStack -> {
             for (int i = 0; i < itemStack.getCount(); i++)
                 b.require(itemStack.getItem());
@@ -50,7 +52,7 @@ public class MillingGen extends MillingRecipeGen {
         });
     }
 
-    private void applyOutputs(ProcessingRecipeBuilder<ProcessingRecipe<?>> b, ShapelessRecipeDef def) {
+    private void applyOutputs(StandardProcessingRecipe.Builder<?> b, ShapelessRecipeDef def) {
         def.getItemOutputs().forEach(item -> {
             b.output(item.getItem(), item.getCount());
         });

@@ -22,7 +22,7 @@ class MobEquipmentRegistryTest {
 
     private static MobEquipment definition(boolean override) {
         return new MobEquipment(
-                new ResourceLocation("test", "definition"),
+                ResourceLocation.fromNamespaceAndPath("test", "definition"),
                 0,
                 MobEquipment.ENTITY_SPECIFICITY,
                 override,

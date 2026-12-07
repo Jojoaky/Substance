@@ -1,153 +1,164 @@
 plugins {
-	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
-	id 'maven-publish'
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.147'
 }
 
-version = project.mod_version
-group = project.maven_group
+group = maven_group
+version = mod_version
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
 
 repositories {
-	maven {
-		name = "ParchmentMC"
-		url = 'https://maven.parchmentmc.org'
-	}
-
-	maven { url = "https://api.modrinth.com/maven" }
-	maven { url = "https://mvn.devos.one/releases/" }
-
-	maven {
-		name = "Terraformers"
-		url = "https://maven.terraformersmc.com/"
-	}
-
-	maven {
-		name = 'Xander Maven'
-		url = 'https://maven.isxander.dev/releases'
-	}
-
-	maven {
-		name = 'Shedaniel Maven'
-		url = 'https://maven.shedaniel.me/'
-	}
-
-	maven {
-		name = 'BlameJared Maven'
-		url = 'https://maven.blamejared.com/'
-	}
+    mavenCentral()
+    maven { url = 'https://maven.createmod.net'; content { includeGroup 'com.simibubi.create'; includeGroup 'net.createmod.ponder' } }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    maven { url = 'https://maven.isxander.dev/releases'; content { includeGroup 'dev.isxander' } }
+    maven { url = 'https://maven.terraformersmc.com/releases'; content { includeGroup 'dev.emi' } }
+    maven { url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel'; includeGroup 'me.shedaniel.cloth' } }
+    maven { url = 'https://maven.architectury.dev'; content { includeGroup 'dev.architectury' } }
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei'; includeGroup 'net.mezzdev'; includeGroup 'net.mezzdev.config' } }
 }
 
-loom {
-	splitEnvironmentSourceSets()
-
-	runs {
-		datagen {
-			server()
-			name "Data Generation"
-			vmArg "-Dfabric-api.datagen"
-			vmArg "-Dfabric-api.datagen.output-dir=${file("src/main/generated")}"
-			vmArg "-Dfabric-api.datagen.modid=substance"
-		}
-	}
-
-	mods {
-		"substance" {
-			sourceSet sourceSets.main
-			sourceSet sourceSets.client
-		}
-	}
-}
-
-fabricApi {
-	/*
-	configureDataGeneration {
-		client = true
-	}
-	*/
+sourceSets.main {
+    java.srcDir 'src/client/java'
+    resources.srcDirs 'src/client/resources', 'src/main/generated'
+    resources.exclude '**/.cache/**'
 }
 
 sourceSets {
-	main {
-		resources {
-			srcDirs += "src/main/generated"
-		}
-	}
+    gameTest {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
 }
+
+configurations {
+    createRelease
+    devMods
+    clientViewer
+    gameTestImplementation.extendsFrom implementation
+    gameTestCompileOnly.extendsFrom compileOnly
+    gameTestRuntimeOnly.extendsFrom runtimeOnly
+}
+
+def hasCreate = !providers.gradleProperty('withoutCreate').isPresent()
+configurations.runtimeClasspath.extendsFrom configurations.clientViewer
+if (hasCreate) {
+    configurations.runtimeClasspath.extendsFrom configurations.createRelease
+    configurations.testRuntimeClasspath.extendsFrom configurations.createRelease
+}
+configurations.devMods.extendsFrom configurations.createRelease
+
+def viewer = providers.gradleProperty('recipeViewer').orElse('none').get()
+def yacl = "dev.isxander:yet-another-config-lib:${yacl_version}"
+def emi = "dev.emi:emi-neoforge:${emi_version}"
+def jei = "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+def rei = "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
 
 dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings loom.layered() {
-		officialMojangMappings()
-		parchment("org.parchmentmc.data:parchment-${rootProject.minecraft_version}:2023.09.03@zip")
-	}
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation(yacl) { transitive = false }
 
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    // Compile against the Maven build corresponding to the distributed Create release.
+    compileOnly("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    gameTestCompileOnly("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}") { transitive = false }
+    createRelease("maven.modrinth:LNytGWDc:${create_release}") { transitive = false }
 
-	// Create
-	modImplementation("maven.modrinth:create-fabric:${project.create_fabric_version}")
-	modImplementation(include("io.github.fabricators_of_create.Porting-Lib:fluids:2.3.15+1.20.1"))
+    compileOnly("${emi}:api") { transitive = false }
+    compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}") { transitive = false }
+    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}") { transitive = false }
+    compileOnly(rei) { transitive = false }
+    compileOnly('dev.architectury:architectury-neoforge:13.0.8') { transitive = false }
+    compileOnly('me.shedaniel.cloth:basic-math:0.6.1') { transitive = false }
 
-	// Config (ModMenu + YACL)
-	modImplementation("com.terraformersmc:modmenu:${project.modmenu_version}")
-	modImplementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
+    switch (viewer) {
+        case 'emi': clientViewer(emi) { transitive = false }; break
+        case 'jei': clientViewer(jei); break
+        case 'rei':
+            clientViewer(rei)
+            clientViewer('dev.architectury:architectury-neoforge:13.0.8')
+            clientViewer('me.shedaniel.cloth:cloth-config-neoforge:15.0.140')
+            break
+        case 'none': break
+        default: throw new GradleException("Unknown recipeViewer '${viewer}'. Use none, emi, jei, or rei.")
+    }
 
-	// Optional recipe viewers. Keep their APIs out of the published runtime dependencies.
-	modCompileOnly "dev.emi:emi-fabric:${project.emi_version}:api"
-	modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}"
-	modCompileOnly "mezz.jei:jei-${project.minecraft_version}-fabric-api:${project.jei_version}"
+    devMods(yacl) { transitive = false }
+    devMods(emi) { transitive = false }
 
-	testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
-	testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.2"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
 }
 
-tasks.named("test") {
-	useJUnitPlatform()
+neoForge {
+    version = neo_version
+    addModdingDependenciesTo sourceSets.gameTest
+    mods {
+        substance {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gameTest
+        }
+    }
+    unitTest {
+        enable()
+        testedMod = mods.substance
+    }
+    runs {
+        configureEach {
+            def variant = hasCreate ? 'create' : 'vanilla'
+            gameDirectory = project.file("run/neoforge/${name}-${variant}")
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'substance'
+        }
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer { type = 'gameTestServer' }
+        data {
+            data()
+            programArguments.addAll '--mod', 'substance', '--all',
+                    '--output', file('src/main/generated').absolutePath,
+                    '--existing', file('src/main/resources').absolutePath
+        }
+    }
 }
 
-processResources {
-	def version = project.version
-	inputs.property "version", version
+tasks.named('test', Test) {
+    useJUnitPlatform()
+}
 
-	filesMatching("fabric.mod.json") {
-		expand "version": version
-	}
+tasks.named('processResources', ProcessResources) {
+    def metadata = [version: project.version, minecraft_version: minecraft_version, neo_version: neo_version]
+    inputs.properties metadata
+    filesMatching('META-INF/neoforge.mods.toml') { expand metadata }
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 17
-	it.options.compilerArgs << "-Xlint:deprecation"
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xlint:deprecation'
 }
 
-java {
-	withSourcesJar()
-
-	sourceCompatibility = JavaVersion.VERSION_17
-	targetCompatibility = JavaVersion.VERSION_17
+tasks.named('jar', Jar) {
+    from('LICENSE') { rename { "${it}_${project.name}" } }
+    from('THIRD_PARTY_LICENSES.md')
 }
 
-jar {
-	def projectName = project.name
-	inputs.property "projectName", projectName
-
-	from("LICENSE") {
-		rename { "${it}_$projectName"}
-	}
-	from("THIRD_PARTY_LICENSES.md")
+tasks.register('copyDevMods', Copy) {
+    group = 'mod development'
+    description = 'Copy the pinned NeoForge release jars for a standalone client into run/mods.'
+    from configurations.devMods
+    into layout.projectDirectory.dir('run/mods')
+    rename 'LNytGWDc-.*\\.jar', "create-${minecraft_version}-${create_version.split('-').first()}.jar"
+    rename 'emi-neoforge-(.*)\\.jar', 'emi-$1+neoforge.jar'
+    rename 'yet-another-config-lib-(.*)\\.jar', 'yet_another_config_lib_v3-$1.jar'
 }
 
-// configure the maven publication
 publishing {
-	publications {
-		create("mavenJava", MavenPublication) {
-			from components.java
-		}
-	}
-
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
-	}
+    publications {
+        register('mavenJava', MavenPublication) { from components.java }
+    }
 }

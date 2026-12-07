@@ -15,7 +15,7 @@ public final class SmokeAnimation {
 
     public static void applyFirstPerson(PoseStack poseStack, LivingEntity entity, float partialTick) {
         float elapsed = ItemUseAnimation.elapsedTicks(entity, partialTick);
-        float blend = ItemUseAnimation.poseBlend(elapsed, entity.getUseItem().getUseDuration(), TRANSITION_TICKS);
+        float blend = ItemUseAnimation.poseBlend(elapsed, entity.getUseItem().getUseDuration(entity), TRANSITION_TICKS);
         float phase = Math.max(0.0F, elapsed - TRANSITION_TICKS) / BREATH_INTERVAL_TICKS;
         float breath = (0.5F - 0.5F * Mth.cos(phase * Mth.TWO_PI)) * blend;
         int side = ItemUseAnimation.usedArm(entity) == HumanoidArm.RIGHT ? 1 : -1;

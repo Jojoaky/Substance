@@ -1,6 +1,7 @@
 package jojoaky.substance.content.effects;
 
 import jojoaky.substance.Config;
+import jojoaky.substance.register.ModEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -14,7 +15,7 @@ public final class RelaxationEffect extends VisualMobEffect {
     }
 
     public boolean isAppliedTo(LivingEntity entity) {
-        return entity.hasEffect(this);
+        return entity.hasEffect(ModEffects.RELAXATION);
     }
 
     public void punishAttack(Entity source, Entity target) {
@@ -28,7 +29,7 @@ public final class RelaxationEffect extends VisualMobEffect {
         boolean isLiving = target instanceof Mob || target instanceof Player;
         if (!isLiving) return;
 
-        player.removeEffect(this);
+        player.removeEffect(ModEffects.RELAXATION);
         player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, Config.gameplay().relaxationDarknessDuration(), 0));
 
         LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
@@ -36,7 +37,7 @@ public final class RelaxationEffect extends VisualMobEffect {
             return;
         }
 
-        lightning.moveTo(player.position());
+        lightning.moveTo(player.getX(), player.getY(), player.getZ());
         lightning.setVisualOnly(true);
         level.addFreshEntity(lightning);
     }

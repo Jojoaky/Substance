@@ -6,7 +6,9 @@ import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
 import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
+import me.shedaniel.rei.forge.REIPluginClient;
 
+@REIPluginClient
 public final class SubstanceReiPlugin implements REIClientPlugin {
     public static final CategoryIdentifier<WorldInteractionReiDisplay> WORLD_INTERACTION =
             CategoryIdentifier.of(Substance.MOD_ID, "world_interaction");

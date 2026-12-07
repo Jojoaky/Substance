@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "substance:ephedra_bundle"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "substance:pseudoephedrine"
+    },
+    {
+      "chance": 0.5,
+      "id": "substance:pseudoephedrine"
+    },
+    {
+      "chance": 0.4,
+      "count": 2,
+      "id": "substance:ephedra_seeds"
+    }
+  ]
+}

@@ -2,24 +2,45 @@ package jojoaky.substance.config;
 
 import jojoaky.substance.Config;
 import jojoaky.substance.Substance;
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+import java.util.function.Consumer;
 
 public final class ConfigSync {
-    public static final ResourceLocation CHANNEL = Substance.resource("gameplay_config");
-    public static final int PROTOCOL_VERSION = 1;
+    private static volatile Consumer<GameplayConfig> clientHandler = config -> {};
 
-    private ConfigSync() {
+    private ConfigSync() {}
+
+    public record Payload(GameplayConfig gameplayConfig) implements CustomPacketPayload {
+        public static final Type<Payload> TYPE = new Type<>(Substance.resource("gameplay_config"));
+        public static final StreamCodec<FriendlyByteBuf, Payload> CODEC = StreamCodec.of(
+                (buffer, payload) -> payload.gameplayConfig().write(buffer),
+                buffer -> new Payload(GameplayConfig.read(buffer)));
+
+        @Override
+        public Type<Payload> type() {
+            return TYPE;
+        }
     }
 
-    public static void initializeServer() {
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
-                send(handler.getPlayer()));
+    public static void register(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToClient(Payload.TYPE, Payload.CODEC,
+                (payload, context) -> clientHandler.accept(payload.gameplayConfig()));
+    }
+
+    public static void setClientHandler(Consumer<GameplayConfig> handler) {
+        clientHandler = handler;
+    }
+
+    public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) send(player);
     }
 
     public static void broadcast(MinecraftServer server) {
@@ -30,19 +51,14 @@ public final class ConfigSync {
     }
 
     private static void send(ServerPlayer player) {
-        FriendlyByteBuf buffer = PacketByteBufs.create();
-        buffer.writeVarInt(PROTOCOL_VERSION);
-        GameplayConfig.from(Config.get()).write(buffer);
-        ServerPlayNetworking.send(player, CHANNEL, buffer);
+        PacketDistributor.sendToPlayer(player, new Payload(GameplayConfig.from(Config.get())));
     }
 
     private static void refreshActiveConfigDependentEffects(ServerPlayer player) {
-        player.getActiveEffects().stream()
-                .filter(effect -> effect.getEffect() instanceof ConfigDependentEffect)
-                .forEach(effect -> {
-                    ConfigDependentEffect configDependentEffect =
-                            (ConfigDependentEffect) effect.getEffect();
-                    configDependentEffect.refreshAfterConfigChange(player, effect.getAmplifier());
-                });
+        player.getActiveEffects().forEach(effect -> {
+            if (effect.getEffect().value() instanceof ConfigDependentEffect dependent) {
+                dependent.refreshAfterConfigChange(player, effect.getAmplifier());
+            }
+        });
     }
 }

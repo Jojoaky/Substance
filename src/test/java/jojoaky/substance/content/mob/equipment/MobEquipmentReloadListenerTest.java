@@ -25,7 +25,7 @@ class MobEquipmentReloadListenerTest {
 
     private static MobEquipment definition(String path, int priority, int specificity) {
         return new MobEquipment(
-                new ResourceLocation("test", path),
+                ResourceLocation.fromNamespaceAndPath("test", path),
                 priority,
                 specificity,
                 false,

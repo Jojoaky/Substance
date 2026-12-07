@@ -1,5 +1,6 @@
 package jojoaky.substance.client.visual;
 
+import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 
 import java.util.Collection;
@@ -8,7 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public final class TripVisualRegistry {
-    private static final Map<MobEffect, TripVisualType> TYPES = new LinkedHashMap<>();
+    private static final Map<Holder<MobEffect>, TripVisualType> TYPES = new LinkedHashMap<>();
 
     static {
         register(new HallucinationTripVisualType());

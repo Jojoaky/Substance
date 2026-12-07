@@ -1,6 +1,6 @@
 package jojoaky.substance.compat.recipeviewer;
 
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -245,8 +245,8 @@ public record WorldInteractionDisplay(
     /**
      * A fluid input.
      *
-     * <p>{@code amount} is expressed in Fabric fluid droplets.
-     * One bucket is {@link FluidConstants#BUCKET} droplets.</p>
+     * <p>{@code amount} is expressed in millibuckets.
+     * One bucket is {@link FluidType#BUCKET_VOLUME} millibuckets.</p>
      *
      * <p>The fluid list represents alternatives, similarly to how an
      * {@link Ingredient} may match multiple items.</p>
@@ -268,7 +268,7 @@ public record WorldInteractionDisplay(
                 throw new IllegalArgumentException("Fluid ingredient contains an empty fluid");
             }
 
-            if (amount < FluidConstants.DROPLET) {
+            if (amount < 1) {
                 throw new IllegalArgumentException("Fluid amount must be positive");
             }
         }

@@ -1,7 +1,5 @@
 package jojoaky.substance.client.visual;
 
-import jojoaky.substance.Config;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -11,6 +9,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.model.data.ModelData;
 
 public final class BlockTripVisual extends TripVisual {
     private final BlockState block;
@@ -22,14 +21,14 @@ public final class BlockTripVisual extends TripVisual {
 
     @Override
     protected void renderVisual(
-            WorldRenderContext context,
+            TripRenderContext context,
             Minecraft minecraft,
             ClientLevel level,
             float age,
             float alpha
     ) {
         float motion = minecraft.options.screenEffectScale().get().floatValue();
-        if (motion <= 0 || context.consumers() == null) {
+        if (motion <= 0) {
             return;
         }
 
@@ -44,9 +43,11 @@ public final class BlockTripVisual extends TripVisual {
         minecraft.getBlockRenderer().renderSingleBlock(
                 block,
                 context.matrixStack(),
-                type -> blockImage.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS)),
+                blockImage,
                 packedLight,
-                OverlayTexture.NO_OVERLAY
+                OverlayTexture.NO_OVERLAY,
+                ModelData.EMPTY,
+                RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS)
         );
     }
 }

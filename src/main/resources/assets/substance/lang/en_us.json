@@ -1,5 +1,9 @@
 {
   "itemGroup.substance": "Substance",
+  "tag.item.substance.drugs": "Substances",
+  "tag.item.substance.farmer_plantable_seeds": "Farmer-plantable seeds",
+  "tag.item.substance.pipes": "Pipes",
+  "tag.item.substance.smokables": "Smokable items",
 
   "message.substance.welcome": "[SUBSTANCE] Welcome to the Substance Mod! This mod is purely fictional and for entertainment purposes only. It is not meant to encourage the use of illicit substances in any way.",
 

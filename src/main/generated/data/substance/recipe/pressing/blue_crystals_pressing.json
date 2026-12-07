@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "substance:blue_oil_tray"
+    }
+  ],
+  "results": [
+    {
+      "id": "substance:blue_crystals"
+    }
+  ]
+}

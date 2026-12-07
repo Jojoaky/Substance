@@ -1,0 +1,4 @@
+{
+  "parent": "substance:block/tray",
+  "render_type": "minecraft:translucent"
+}

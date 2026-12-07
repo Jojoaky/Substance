@@ -2,7 +2,9 @@ package jojoaky.substance.content.effects;
 
 import jojoaky.substance.Config;
 import jojoaky.substance.config.ConfigDependentEffect;
-import net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents;
+import jojoaky.substance.Substance;
+import jojoaky.substance.register.ModEffects;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -13,16 +15,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.UUID;
-
 public final class SurgeEffect extends VisualMobEffect implements ConfigDependentEffect {
-    public static final String MOVEMENT_SPEED_MODIFIER_UUID = "8a30c778-1851-4ef4-881e-669f27ef9b21";
-    private static final UUID MOVEMENT_SPEED_MODIFIER_ID = UUID.fromString(MOVEMENT_SPEED_MODIFIER_UUID);
+    private static final ResourceLocation MOVEMENT_SPEED_MODIFIER_ID = Substance.resource("surge_movement_speed");
     private static final double STARTUP_BOOST_MULTIPLIER = 3.0;
 
     public SurgeEffect(MobEffectCategory category, int color) {
@@ -30,7 +28,7 @@ public final class SurgeEffect extends VisualMobEffect implements ConfigDependen
     }
 
     @Override
-    public void addAttributeModifiers(LivingEntity entity, AttributeMap attributes, int amplifier) {
+    public void addAttributeModifiers(AttributeMap attributes, int amplifier) {
         AttributeInstance movementSpeed = attributes.getInstance(Attributes.MOVEMENT_SPEED);
         if (movementSpeed == null) {
             return;
@@ -39,14 +37,13 @@ public final class SurgeEffect extends VisualMobEffect implements ConfigDependen
         movementSpeed.removeModifier(MOVEMENT_SPEED_MODIFIER_ID);
         movementSpeed.addTransientModifier(new AttributeModifier(
                 MOVEMENT_SPEED_MODIFIER_ID,
-                "Substance surge movement speed bonus",
                 Config.gameplay().surgeMovementSpeedBonus() * (amplifier + 1),
-                AttributeModifier.Operation.MULTIPLY_TOTAL
+                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
         ));
     }
 
     @Override
-    public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributes, int amplifier) {
+    public void removeAttributeModifiers(AttributeMap attributes) {
         AttributeInstance movementSpeed = attributes.getInstance(Attributes.MOVEMENT_SPEED);
         if (movementSpeed != null) {
             movementSpeed.removeModifier(MOVEMENT_SPEED_MODIFIER_ID);
@@ -55,11 +52,11 @@ public final class SurgeEffect extends VisualMobEffect implements ConfigDependen
 
     @Override
     public void refreshAfterConfigChange(LivingEntity entity, int amplifier) {
-        addAttributeModifiers(entity, entity.getAttributes(), amplifier);
+        addAttributeModifiers(entity.getAttributes(), amplifier);
     }
 
     public boolean tryStartFallFlying(Player player) {
-        if (!player.hasEffect(this)
+        if (!player.hasEffect(ModEffects.SURGE)
                 || player.onGround()
                 || player.isFallFlying()
                 || player.isInWater()
@@ -72,7 +69,7 @@ public final class SurgeEffect extends VisualMobEffect implements ConfigDependen
     }
 
     public void applyElytraBoost(Player player) {
-        MobEffectInstance surge = player.getEffect(this);
+        MobEffectInstance surge = player.getEffect(ModEffects.SURGE);
         if (surge == null || !player.isFallFlying()) {
             return;
         }
@@ -102,19 +99,18 @@ public final class SurgeEffect extends VisualMobEffect implements ConfigDependen
     }
 
     public boolean isFlyingWithoutUsableElytra(Player player) {
-        return player.hasEffect(this)
+        return player.hasEffect(ModEffects.SURGE)
                 && player.isFallFlying()
                 && !hasUsableFlightEquipment(player);
     }
 
     private boolean hasUsableFlightEquipment(Player player) {
         ItemStack chestItem = player.getItemBySlot(EquipmentSlot.CHEST);
-        return (chestItem.is(Items.ELYTRA) && ElytraItem.isFlyEnabled(chestItem))
-                || EntityElytraEvents.CUSTOM.invoker().useCustomElytra(player, false);
+        return chestItem.canElytraFly(player);
     }
 
     public ItemStack useAsElytra(Player player, ItemStack equipped) {
-        if (player.hasEffect(this)
+        if (player.hasEffect(ModEffects.SURGE)
                 && !hasUsableFlightEquipment(player)) {
             return new ItemStack(Items.ELYTRA);
         }

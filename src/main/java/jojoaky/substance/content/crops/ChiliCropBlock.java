@@ -1,6 +1,9 @@
 package jojoaky.substance.content.crops;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -8,7 +11,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -36,13 +39,20 @@ import java.util.List;
 
 public class ChiliCropBlock extends BushBlock implements BonemealableBlock, CuttableCrop {
 
+    public static final MapCodec<ChiliCropBlock> CODEC = simpleCodec(ChiliCropBlock::new);
+
+    @Override
+    public MapCodec<? extends BushBlock> codec() {
+        return CODEC;
+    }
+
     public static final int MAX_AGE = 3;
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 
     public static final int AGE_AFTER_HARVEST = 1;
 
-    private static final ResourceLocation HARVEST_LOOT_TABLE =
-            new ResourceLocation("substance", "gameplay/chili_cut");
+    private static final ResourceKey<LootTable> HARVEST_LOOT_TABLE =
+            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("substance", "gameplay/chili_cut"));
 
     private static final VoxelShape SHAPE =
             Block.box(2.0, 0.0, 2.0, 14.0, 14.0, 14.0);
@@ -151,7 +161,7 @@ public class ChiliCropBlock extends BushBlock implements BonemealableBlock, Cutt
         );
 
         LootTable lootTable = level.getServer()
-                .getLootData()
+                .reloadableRegistries()
                 .getLootTable(HARVEST_LOOT_TABLE);
 
         LootParams params = new LootParams.Builder(level)
@@ -174,7 +184,8 @@ public class ChiliCropBlock extends BushBlock implements BonemealableBlock, Cutt
 
     @Override
     @SuppressWarnings("deprecation")
-    public @NotNull InteractionResult use(
+    public @NotNull ItemInteractionResult useItemOn(
+            @NotNull ItemStack stack,
             @NotNull BlockState state,
             @NotNull Level level,
             @NotNull BlockPos pos,
@@ -183,7 +194,7 @@ public class ChiliCropBlock extends BushBlock implements BonemealableBlock, Cutt
             @NotNull BlockHitResult hit
     ) {
         if (!isMature(state)) {
-            return InteractionResult.PASS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
         if (level instanceof ServerLevel serverLevel) {
@@ -191,7 +202,7 @@ public class ChiliCropBlock extends BushBlock implements BonemealableBlock, Cutt
                     state,
                     serverLevel,
                     pos,
-                    player.getItemInHand(hand)
+                    stack
             );
 
             for (ItemStack drop : drops) {
@@ -205,15 +216,14 @@ public class ChiliCropBlock extends BushBlock implements BonemealableBlock, Cutt
             );
         }
 
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
     public boolean isValidBonemealTarget(
             @NotNull LevelReader level,
             @NotNull BlockPos pos,
-            @NotNull BlockState state,
-            boolean isClient
+            @NotNull BlockState state
     ) {
         return state.getValue(AGE) < MAX_AGE;
     }

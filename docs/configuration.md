@@ -2,7 +2,7 @@
 
 [Content guide](content.md) | [Effects and potions](effects.md) | [Pipes](pipes.md)
 
-Configure Substance in Mod Menu or in `.minecraft/config/substance.json` while Minecraft is stopped. Gameplay settings are server-authoritative and synchronized to clients; client settings apply only locally.
+Configure Substance from its entry on the NeoForge Mods screen. You can also edit `.minecraft/config/substance.json` while Minecraft is stopped. The server synchronizes gameplay settings to clients. Visual and audio settings apply locally.
 
 ## Gameplay settings
 
@@ -157,7 +157,4 @@ Loot and trade patches are hard-coded in the mod and are currently not configura
 
 Substance uses post-processing shaders to implement the visual effects.
 
-Minecraft (1.20.1) does not support namespaces in post-processing chains and shader programs by default.
-Substance uses a mixin to override this behavior.
-
-All effect shaders are supplied with an Intensity uniform, additional uniforms may be set for specific effects.
+Minecraft 1.21.1 loads Substance's namespaced post-processing programs directly. Substance runs its shaders after the vanilla post-processing pass. Each effect supplies an `Intensity` uniform and can supply additional uniforms.

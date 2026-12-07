@@ -1,7 +1,5 @@
 package jojoaky.substance.data.generator.recipe;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -27,7 +25,4 @@ public class RecipeGeneratorRegistry {
         recipes.forEach(RecipeGeneratorRegistry::accept);
     }
 
-    public static void generate(FabricDataGenerator.Pack pack) {
-        pack.addProvider(ModRecipeProvider::registerAll);
-    }
 }

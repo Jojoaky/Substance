@@ -1,5 +1,6 @@
 package jojoaky.substance.client.compat.emi;
 
+import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiWorldInteractionRecipe;
@@ -11,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 
+@EmiEntrypoint
 public final class SubstanceEmiPlugin implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {
@@ -49,7 +51,7 @@ public final class SubstanceEmiPlugin implements EmiPlugin {
 
     private static ResourceLocation syntheticId(ResourceLocation id) {
         String path = id.getPath();
-        return path.startsWith("/") ? id : new ResourceLocation(id.getNamespace(), "/" + path);
+        return path.startsWith("/") ? id : ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "/" + path);
     }
 
     private static EmiIngredient toEmi(WorldInteractionDisplay.InteractionInput input) {

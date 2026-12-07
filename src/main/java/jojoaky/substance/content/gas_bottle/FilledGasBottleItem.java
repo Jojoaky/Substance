@@ -4,7 +4,7 @@ import jojoaky.substance.Substance;
 import jojoaky.substance.register.ModItems;
 import jojoaky.substance.util.DispenserHelper;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.particles.ParticleTypes;
@@ -59,7 +59,7 @@ public class FilledGasBottleItem extends Item {
             pushEntitiesInStream(serverLevel, origin, direction, player);
         }
 
-        ItemStack emptyBottle = ItemUtils.createFilledResult(heldStack, player, new ItemStack(ModItems.GAS_BOTTLE), false);
+        ItemStack emptyBottle = ItemUtils.createFilledResult(heldStack, player, new ItemStack(ModItems.GAS_BOTTLE.get()), false);
         return InteractionResultHolder.sidedSuccess(emptyBottle, level.isClientSide());
     }
 
@@ -149,7 +149,7 @@ public class FilledGasBottleItem extends Item {
         ) {
             BlockPos targetPos = DispenserHelper.getTargetPos(source);
 
-            source.getLevel().playSound(
+            source.level().playSound(
                     null,
                     targetPos,
                     SoundEvents.FIRE_EXTINGUISH,
@@ -160,14 +160,14 @@ public class FilledGasBottleItem extends Item {
             Vec3 origin = DispenserHelper.getFacePos(source);
             Vec3 direction = DispenserHelper.getDirection(source);
 
-            ServerLevel serverLevel = source.getLevel();
+            ServerLevel serverLevel = source.level();
             spawnGasStream(serverLevel, origin, direction);
             pushEntitiesInStream(serverLevel, origin, direction, null);
 
             return DispenserHelper.createFilledResult(
                     source,
                     stack,
-                    new ItemStack(ModItems.GAS_BOTTLE)
+                    new ItemStack(ModItems.GAS_BOTTLE.get())
             );
         }
     }

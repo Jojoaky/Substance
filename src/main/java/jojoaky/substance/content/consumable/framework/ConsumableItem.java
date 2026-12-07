@@ -8,14 +8,13 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.IntSupplier;
 
-public class ConsumableItem extends Item implements DynamicDurabilityItem {
+public class ConsumableItem extends Item {
 
     private final DurabilityStrategy durabilityStrategy;
     private final IntSupplier useDurationProvider;
@@ -64,7 +63,7 @@ public class ConsumableItem extends Item implements DynamicDurabilityItem {
 
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int i) {
-        int useDuration = getUseDuration(stack) - i;
+        int useDuration = getUseDuration(stack, entity) - i;
 
         if (useDuration == 0) {
             for (ConsumableComponent component : components) {
@@ -86,7 +85,7 @@ public class ConsumableItem extends Item implements DynamicDurabilityItem {
     @Override
     @NotNull
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        int useDuration = getUseDuration(stack);
+        int useDuration = getUseDuration(stack, entity);
         finishConsuming(stack, level, entity, useDuration);
         stopConsuming(stack, level, entity, useDuration);
         return stack;
@@ -94,12 +93,12 @@ public class ConsumableItem extends Item implements DynamicDurabilityItem {
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int i) {
-        int useDuration = getUseDuration(stack) - i;
+        int useDuration = getUseDuration(stack, entity) - i;
         stopConsuming(stack, level, entity, useDuration);
     }
 
     @Override
-    public int getUseDuration(@NotNull ItemStack stack) {
+    public int getUseDuration(@NotNull ItemStack stack, @NotNull LivingEntity entity) {
         return useDurationProvider.getAsInt();
     }
 
@@ -131,23 +130,21 @@ public class ConsumableItem extends Item implements DynamicDurabilityItem {
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag isAdvanced) {
-        durabilityStrategy.appendHoverText(stack, level, tooltipComponents, isAdvanced);
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag isAdvanced) {
+        durabilityStrategy.appendHoverText(stack, context, tooltipComponents, isAdvanced);
     }
 
     @Override
-    public int getMaxDamage(Item item, ItemStack stack) {
-        return durabilityStrategy.getMaxDamage(item, stack);
+    public int getMaxDamage(ItemStack stack) {
+        return durabilityStrategy.getMaxDamage(stack);
     }
 
     @Override
-    public boolean allowNbtUpdateAnimation(
-            Player player,
-            InteractionHand hand,
-            ItemStack oldStack,
-            ItemStack newStack
-    ) {
-        return durabilityStrategy.allowNbtUpdateAnimation(player, hand, oldStack, newStack);
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged
+                || !ItemStack.isSameItem(oldStack, newStack)
+                || (!durabilityStrategy.ignoreComponentChangesForReequip()
+                    && !ItemStack.isSameItemSameComponents(oldStack, newStack));
     }
 
     public boolean hasCustomRenderModel() {

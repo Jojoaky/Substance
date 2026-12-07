@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "substance:wooden_pipe"
+    },
+    "title": {"translate": "advancements.substance.pipe.full_pipe.title"},
+    "description": {"translate": "advancements.substance.pipe.full_pipe.description"}
+  },
+  "parent": "substance:pipe/pipe",
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "substance:bubble_pipe",
+            "substance:wooden_pipe"
+          ],
+          "predicates": {
+            "minecraft:container": {
+              "items": {
+                "size": {
+                  "min": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

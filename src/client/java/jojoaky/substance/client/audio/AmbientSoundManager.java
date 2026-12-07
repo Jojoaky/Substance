@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -81,7 +82,7 @@ public final class AmbientSoundManager {
         }
 
         float pitch = 0.96F + RANDOM.nextFloat() * 0.08F;
-        state.activeSound = SimpleSoundInstance.forLocalAmbience(state.sound, BASE_VOLUME, pitch);
+        state.activeSound = SimpleSoundInstance.forLocalAmbience(state.sound.value(), BASE_VOLUME, pitch);
         soundManager.play(state.activeSound);
     }
 
@@ -97,12 +98,12 @@ public final class AmbientSoundManager {
     }
 
     private static final class EffectSoundState {
-        private final MobEffect effect;
-        private final SoundEvent sound;
+        private final Holder<MobEffect> effect;
+        private final Holder<SoundEvent> sound;
         private SimpleSoundInstance activeSound;
         private int delayTicks = -1;
 
-        private EffectSoundState(MobEffect effect, SoundEvent sound) {
+        private EffectSoundState(Holder<MobEffect> effect, Holder<SoundEvent> sound) {
             this.effect = effect;
             this.sound = sound;
         }

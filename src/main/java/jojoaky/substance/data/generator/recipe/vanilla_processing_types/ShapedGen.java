@@ -3,30 +3,33 @@ package jojoaky.substance.data.generator.recipe.vanilla_processing_types;
 import jojoaky.substance.content.flask.ModFlasks;
 import jojoaky.substance.data.generator.recipe.ShapedRecipeDef;
 import jojoaky.substance.data.generator.recipe.RecipeGeneratorRegistry;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import jojoaky.substance.Substance;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
-import java.util.function.Consumer;
+import net.neoforged.neoforge.common.conditions.ICondition;
+
+import java.util.concurrent.CompletableFuture;
 
 import static jojoaky.substance.data.generator.recipe.ShapedRecipeDef.Operation.VANILLA_SHAPED;
 
-public class ShapedGen extends FabricRecipeProvider {
+public class ShapedGen extends RecipeProvider {
 
-    public ShapedGen(FabricDataOutput output) {
-        super(output);
+    public ShapedGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
     }
 
     @Override
-    public void buildRecipes(Consumer<FinishedRecipe> writer) {
+    public void buildRecipes(RecipeOutput writer) {
         RecipeGeneratorRegistry.SHAPED_RECIPES.stream()
                 .filter(def -> def.hasOperation(VANILLA_SHAPED))
                 .forEach(def -> buildRecipe(def, writer));
     }
 
-    private void buildRecipe(ShapedRecipeDef def, Consumer<FinishedRecipe> writer) {
+    private void buildRecipe(ShapedRecipeDef def, RecipeOutput writer) {
         ItemStack outputStack = def.getSingleOutputAsItem();
         RecipeResult output = new RecipeResult(outputStack.getItem(), outputStack.getCount());
 
@@ -46,13 +49,8 @@ public class ShapedGen extends FabricRecipeProvider {
             builder.pattern(row);
         }
 
-        Consumer<FinishedRecipe> finalWriter = writer;
-
-        for (var con : def.getConditionsFor(VANILLA_SHAPED)) {
-            finalWriter = withConditions(finalWriter, con);
-        }
-
-        builder.save(finalWriter, def.getRecipeName(VANILLA_SHAPED));
+        builder.save(writer.withConditions(def.getConditionsFor(VANILLA_SHAPED).toArray(ICondition[]::new)),
+                Substance.resource(def.getRecipeName(VANILLA_SHAPED)));
     }
 
     private record RecipeResult(ItemLike item, int count) {}

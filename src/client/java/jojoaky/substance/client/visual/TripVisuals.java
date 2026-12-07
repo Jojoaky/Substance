@@ -1,9 +1,9 @@
 package jojoaky.substance.client.visual;
 
 import jojoaky.substance.Config;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
@@ -31,8 +31,8 @@ public final class TripVisuals {
 
     public static void init() {
         resetTimers();
-        ClientTickEvents.END_CLIENT_TICK.register(TripVisuals::tick);
-        WorldRenderEvents.AFTER_ENTITIES.register(TripVisuals::render);
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> tick(Minecraft.getInstance()));
+        NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.class, TripVisuals::render);
     }
 
     private static boolean enabled(Minecraft minecraft) {
@@ -70,12 +70,15 @@ public final class TripVisuals {
         }
     }
 
-    private static void render(WorldRenderContext context) {
+    private static void render(RenderLevelStageEvent event) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (!enabled(minecraft) || level != minecraft.level || context.consumers() == null) {
+        if (!enabled(minecraft) || level != minecraft.level || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
             return;
         }
 
+        TripRenderContext context = new TripRenderContext(event.getPoseStack(),
+                minecraft.renderBuffers().bufferSource(), event.getCamera(),
+                event.getPartialTick().getGameTimeDeltaPartialTick(false));
         Config config = Config.get();
         for (TripVisual visual : ACTIVE_VISUALS) {
             if (visual.type().isActive(minecraft, config)) {

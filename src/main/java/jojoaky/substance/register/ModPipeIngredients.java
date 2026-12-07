@@ -12,22 +12,22 @@ import net.minecraft.world.item.Items;
 public class ModPipeIngredients {
     public static void initialize() {
         PipeRegistry.register(PipeSmokableItem.effectGiving(
-                ModItems.DRIED_HERB_BUD,
+                ModItems.DRIED_HERB_BUD.get(),
                 new StackingEffect(ModEffects.RELAXATION, 8, 1000, 4)
         ));
 
         PipeRegistry.register(PipeSmokableItem.effectGiving(
-                ModItems.DRIED_TOBACCO_LEAF,
+                ModItems.DRIED_TOBACCO_LEAF.get(),
                 new StackingEffect(ModEffects.KEEN, 6, 550, 3)
         ));
 
         PipeRegistry.register(PipeSmokableItem.effectGiving(
-                ModItems.WHITE_CRYSTALS,
+                ModItems.WHITE_CRYSTALS.get(),
                 new StackingEffect(ModEffects.SURGE, 8, 1000, 0)
         ));
 
         PipeRegistry.register(new PipeSmokableItem(
-                ModItems.WHITE_CRYSTALS_CHILI,
+                ModItems.WHITE_CRYSTALS_CHILI.get(),
                 (context) -> {
                     SubstanceEffectHelper.applyStackingEffect(
                             context.entity(),
@@ -42,7 +42,7 @@ public class ModPipeIngredients {
         ));
 
         PipeRegistry.register(PipeSmokableItem.effectGiving(
-                ModItems.BLUE_CRYSTALS,
+                ModItems.BLUE_CRYSTALS.get(),
                 new StackingEffect(ModEffects.SURGE, 8, 700, 3)
         ));
 

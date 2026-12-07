@@ -1,6 +1,6 @@
 package jojoaky.substance.util;
 
-import jojoaky.substance.content.effects.VisualMobEffect;
+import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,7 +17,7 @@ public class SubstanceEffectHelper {
         );
     }
 
-    public static void applyStackingEffect(LivingEntity entity, MobEffect effect, int duration, int durationPerAmplifier, int maxAmplifier) {
+    public static void applyStackingEffect(LivingEntity entity, Holder<MobEffect> effect, int duration, int durationPerAmplifier, int maxAmplifier) {
         if (entity.level().isClientSide) return;
 
         var effectInstance = entity.getEffect(effect);
@@ -35,7 +35,7 @@ public class SubstanceEffectHelper {
         entity.addEffect(new MobEffectInstance(effect, newDuration, newAmplifier));
     }
 
-    public static void applyEffectBase(LivingEntity entity, MobEffect effect, int duration, int amplifier) {
+    public static void applyEffectBase(LivingEntity entity, Holder<MobEffect> effect, int duration, int amplifier) {
         if (entity.level().isClientSide) return;
 
         entity.addEffect(new MobEffectInstance(effect, duration, amplifier));

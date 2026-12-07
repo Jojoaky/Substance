@@ -11,7 +11,7 @@ import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
 
 public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
-    private static final ResourceLocation TEXTURE = new ResourceLocation("substance", "textures/gui/container/pipe.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("substance", "textures/gui/container/pipe.png");
 
     public PipeScreen(PipeMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
@@ -24,7 +24,6 @@ public class PipeScreen extends AbstractContainerScreen<PipeMenu> {
 
     @Override
     public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(guiGraphics);
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         this.renderTooltip(guiGraphics, mouseX, mouseY);
     }

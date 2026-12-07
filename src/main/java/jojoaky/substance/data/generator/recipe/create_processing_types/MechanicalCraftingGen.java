@@ -1,10 +1,12 @@
 package jojoaky.substance.data.generator.recipe.create_processing_types;
 
+import com.simibubi.create.Create;
 import com.simibubi.create.api.data.recipe.MechanicalCraftingRecipeBuilder;
 import com.simibubi.create.api.data.recipe.MechanicalCraftingRecipeGen;
 import jojoaky.substance.data.generator.recipe.RecipeGeneratorRegistry;
 import jojoaky.substance.data.generator.recipe.ShapedRecipeDef;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -14,11 +16,13 @@ import java.util.List;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
+import java.util.concurrent.CompletableFuture;
+
 import static jojoaky.substance.data.generator.recipe.ShapedRecipeDef.Operation.CREATE_MECHANICAL_CRAFTING;
 
 public class MechanicalCraftingGen extends MechanicalCraftingRecipeGen {
-    public MechanicalCraftingGen(FabricDataOutput output) {
-        super(output, "substance");
+    public MechanicalCraftingGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries, "substance");
     }
 
     private final List<GeneratedRecipe> recipes = RecipeGeneratorRegistry.SHAPED_RECIPES.stream()
@@ -68,6 +72,7 @@ public class MechanicalCraftingGen extends MechanicalCraftingRecipeGen {
                     applyKeys(b, def);
                     applyPattern(b, def);
                     if (!def.isMechanicalMirrorAllowed()) b.disallowMirrored();
+                    b.whenModLoaded(Create.ID);
                     def.getConditionsFor(CREATE_MECHANICAL_CRAFTING).forEach(b::withCondition);
                     return b;
                 });

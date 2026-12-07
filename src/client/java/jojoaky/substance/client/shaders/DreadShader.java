@@ -2,7 +2,6 @@ package jojoaky.substance.client.shaders;
 
 import jojoaky.substance.Config;
 import jojoaky.substance.Substance;
-import jojoaky.substance.client.mixin.GameRendererAccessor;
 import jojoaky.substance.client.shader.MobEffectShader;
 import jojoaky.substance.register.ModEffects;
 import net.minecraft.util.Mth;
@@ -18,12 +17,12 @@ public class DreadShader extends MobEffectShader {
     }
 
     @Override
-    protected boolean shouldRender(GameRendererAccessor accessor) {
-        return Config.get().enableDreadVisuals && super.shouldRender(accessor);
+    protected boolean shouldRender() {
+        return Config.get().enableDreadVisuals && super.shouldRender();
     }
 
     @Override
-    protected void onRender(GameRendererAccessor accessor, float partialTicks, long time, boolean tick) {
-        super.onRender(accessor, partialTicks, time, tick);
+    protected void onRender(float partialTicks) {
+        super.onRender(partialTicks);
     }
 }

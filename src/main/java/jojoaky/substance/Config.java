@@ -10,7 +10,7 @@ import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
 import jojoaky.substance.config.GameplayConfig;
 import jojoaky.substance.config.GameplayOption;
 import jojoaky.substance.config.GameplayOptions;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.FMLPaths;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -62,9 +62,9 @@ public class Config implements GameplayOptions {
     public static final int DEFAULT_RELAXATION_DARKNESS_DURATION = 120;
 
     public static ConfigClassHandler<Config> HANDLER = ConfigClassHandler.createBuilder(Config.class)
-            .id(new ResourceLocation(Substance.MOD_ID, "config"))
+            .id(Substance.resource("config"))
             .serializer(config -> GsonConfigSerializerBuilder.create(config)
-                    .setPath(FabricLoader.getInstance().getConfigDir().resolve("substance.json"))
+                    .setPath(FMLPaths.CONFIGDIR.get().resolve("substance.json"))
                     .appendGsonBuilder(builder -> builder.registerTypeAdapter(
                             new TypeToken<List<String>>() {}.getType(),
                             (JsonDeserializer<List<String>>) Config::deserializeDreadDistantEntityTypes

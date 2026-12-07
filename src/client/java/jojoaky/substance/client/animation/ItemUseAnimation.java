@@ -17,7 +17,7 @@ public final class ItemUseAnimation {
 
     static float elapsedTicks(LivingEntity entity, float partialTick) {
         // Match vanilla use animations' interpolation between the previous and current tick.
-        return Math.max(0.0F, entity.getUseItem().getUseDuration()
+        return Math.max(0.0F, entity.getUseItem().getUseDuration(entity)
                 - entity.getUseItemRemainingTicks() - 1.0F + Mth.clamp(partialTick, 0.0F, 1.0F));
     }
 

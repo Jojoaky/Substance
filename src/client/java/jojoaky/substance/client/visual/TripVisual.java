@@ -1,7 +1,6 @@
 package jojoaky.substance.client.visual;
 
 import jojoaky.substance.Config;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
@@ -50,7 +49,7 @@ public abstract class TripVisual {
     }
 
     public final void render(
-            WorldRenderContext context,
+            TripRenderContext context,
             Minecraft minecraft,
             ClientLevel level,
             Config config
@@ -85,7 +84,7 @@ public abstract class TripVisual {
     }
 
     protected abstract void renderVisual(
-            WorldRenderContext context,
+            TripRenderContext context,
             Minecraft minecraft,
             ClientLevel level,
             float age,

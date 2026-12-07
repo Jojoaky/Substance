@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "substance:pseudoephedrine"
+    },
+    {
+      "item": "substance:red_phosphorus"
+    },
+    {
+      "item": "substance:iodine"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 10,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "amount": 10,
+      "id": "substance:white_crystal_oil"
+    }
+  ]
+}

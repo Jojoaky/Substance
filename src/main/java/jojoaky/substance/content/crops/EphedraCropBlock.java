@@ -1,5 +1,6 @@
 package jojoaky.substance.content.crops;
 
+import com.mojang.serialization.MapCodec;
 import jojoaky.substance.register.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -18,6 +19,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
 public class EphedraCropBlock extends CropBlock {
+    public static final MapCodec<EphedraCropBlock> CODEC = simpleCodec(EphedraCropBlock::new);
+
+    @Override
+    public MapCodec<? extends CropBlock> codec() {
+        return CODEC;
+    }
+
     public static final int MAX_AGE = 3;
     public static final IntegerProperty AGE;
     private static final VoxelShape[] SHAPE_BY_AGE;

@@ -20,7 +20,7 @@ public class ChemicalFluidRecipes {
                         .manualOnly()
                         .require(ModItems.GAS_BOTTLE_OXYGEN)
                         .require(Items.SUGAR)
-                        .output(ModFluids.ACETIC_ANHYDRIDE, BASE_FLUID)
+                        .output(ModFluids.ACETIC_ANHYDRIDE.get(), BASE_FLUID)
                         .build(),
 
                 ShapelessRecipeDef.named("ammonia")
@@ -29,7 +29,7 @@ public class ChemicalFluidRecipes {
                         .manualOnly()
                         .require(ModItems.GAS_BOTTLE_NITROGEN)
                         .require(ModItems.GAS_BOTTLE_HYDROGEN)
-                        .output(ModFluids.AMMONIA, BASE_FLUID)
+                        .output(ModFluids.AMMONIA.get(), BASE_FLUID)
                         .build(),
 
                 ShapelessRecipeDef.named("methanol")
@@ -39,17 +39,17 @@ public class ChemicalFluidRecipes {
                         .require(ItemTags.COALS)
                         .require(ModItems.GAS_BOTTLE_HYDROGEN)
                         .require(ModItems.SCULK_CATALYST_CRYSTAL)
-                        .output(ModFluids.METHANOL, BASE_FLUID)
+                        .output(ModFluids.METHANOL.get(), BASE_FLUID)
                         .build(),
 
                 ShapelessRecipeDef.named("methylamine")
                         .createMixing()
                         .generateVanillaMixing()
                         .manualOnly()
-                        .require(ModFluids.AMMONIA, BASE_FLUID)
-                        .require(ModFluids.METHANOL, BASE_FLUID)
+                        .require(ModFluids.AMMONIA.get(), BASE_FLUID)
+                        .require(ModFluids.METHANOL.get(), BASE_FLUID)
                         .require(ModItems.SCULK_CATALYST_CRYSTAL)
-                        .output(ModFluids.METHYLAMINE, 2 * BASE_FLUID)
+                        .output(ModFluids.METHYLAMINE.get(), 2 * BASE_FLUID)
                         .build(),
 
                 ShapelessRecipeDef.named("phenylacetic_acid")
@@ -58,16 +58,16 @@ public class ChemicalFluidRecipes {
                         .manualOnly()
                         .require(Fluids.WATER, BASE_FLUID)
                         .require(ModItems.CYANIDE)
-                        .output(ModFluids.PHENYLACETIC_ACID, BASE_FLUID)
+                        .output(ModFluids.PHENYLACETIC_ACID.get(), BASE_FLUID)
                         .build(),
 
                 ShapelessRecipeDef.named("phenylacetone")
                         .createMixing()
                         .generateVanillaMixing()
                         .manualOnly()
-                        .require(ModFluids.PHENYLACETIC_ACID, BASE_FLUID)
-                        .require(ModFluids.ACETIC_ANHYDRIDE, BASE_FLUID)
-                        .output(ModFluids.PHENYLACETONE, 2 * BASE_FLUID)
+                        .require(ModFluids.PHENYLACETIC_ACID.get(), BASE_FLUID)
+                        .require(ModFluids.ACETIC_ANHYDRIDE.get(), BASE_FLUID)
+                        .output(ModFluids.PHENYLACETONE.get(), 2 * BASE_FLUID)
                         .build(),
 
                 ShapelessRecipeDef.named("white_crystal_oil")
@@ -78,15 +78,15 @@ public class ChemicalFluidRecipes {
                         .require(ModItems.RED_PHOSPHORUS)
                         .require(ModItems.IODINE)
                         .require(Fluids.WATER, BASE_FLUID)
-                        .output(ModFluids.WHITE_CRYSTAL_OIL, BASE_FLUID)
+                        .output(ModFluids.WHITE_CRYSTAL_OIL.get(), BASE_FLUID)
                         .build(),
 
                 ShapelessRecipeDef.named("blue_crystal_oil")
                         .createMixing()
                         .generateVanillaMixing()
-                        .require(ModFluids.PHENYLACETONE, BASE_FLUID)
-                        .require(ModFluids.METHYLAMINE, BASE_FLUID)
-                        .output(ModFluids.BLUE_CRYSTAL_OIL, BASE_FLUID)
+                        .require(ModFluids.PHENYLACETONE.get(), BASE_FLUID)
+                        .require(ModFluids.METHYLAMINE.get(), BASE_FLUID)
+                        .output(ModFluids.BLUE_CRYSTAL_OIL.get(), BASE_FLUID)
                         .build(),
 
 

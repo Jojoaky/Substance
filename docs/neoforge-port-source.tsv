@@ -1,0 +1,191 @@
+Fabric master source	NeoForge disposition	Original declared methods and constructors
+src/client/java/jojoaky/substance/client/animation/ItemUseAnimation.java	Same path	new/0, usedArm/1, elapsedTicks/2, poseBlend/3
+src/client/java/jojoaky/substance/client/animation/SmokeAnimation.java	Same path	new/0, applyFirstPerson/3
+src/client/java/jojoaky/substance/client/animation/SniffAnimation.java	Same path	new/0, isSniffing/1, applyFirstPerson/3, applyThirdPerson/4, lerpRadians/3, sniffPulse/1
+src/client/java/jojoaky/substance/client/audio/AmbientSoundManager.java	Same path	new/0, tick/1, reset/0, tickEffect/4, nextInterval/1, stopAll/1, EffectSoundState.new/2, EffectSoundState.stop/1, EffectSoundState.reset/0
+src/client/java/jojoaky/substance/client/audio/AudioProcessingManager.java	Same path	new/0, init/0, reset/0, reset/1, getEffectIntensity/1, tick/1, updateFilters/1, onSourceCreated/1, onSourceReleased/1
+src/client/java/jojoaky/substance/client/compat/emi/SubstanceEmiPlugin.java	Same path	register/1, adapt/1, syntheticId/1, toEmi/1
+src/client/java/jojoaky/substance/client/compat/jei/SubstanceJeiPlugin.java	Same path	getPluginUid/0, registerCategories/1, registerRecipes/1
+src/client/java/jojoaky/substance/client/compat/jei/WorldInteractionJeiCategory.java	Same path	new/1, getRecipeType/0, getTitle/0, getWidth/0, getHeight/0, getIcon/0, computeLayout/1, setRecipe/3, draw/5, getRegistryName/1, getItemStacks/1, addInput/2
+src/client/java/jojoaky/substance/client/compat/rei/SubstanceReiPlugin.java	Same path	registerCategories/1, registerDisplays/1
+src/client/java/jojoaky/substance/client/compat/rei/WorldInteractionReiCategory.java	Same path	getCategoryIdentifier/0, getTitle/0, getIcon/0, getDisplayWidth/1, getDisplayHeight/0, computeLayout/1, setupDisplay/2
+src/client/java/jojoaky/substance/client/compat/rei/WorldInteractionReiDisplay.java	Same path	new/1, interaction/0, getCategoryIdentifier/0, inputs/1, outputs/1, toEntry/1
+src/client/java/jojoaky/substance/client/config/ClientConfigSync.java	Same path	new/0, initialize/0
+src/client/java/jojoaky/substance/client/config/ModMenuIntegration.java	SubstanceConfigScreen and SubstanceClient (NeoForge config extension)	getModConfigScreenFactory/0, saveConfig/0, buildGameplayCategory/0, buildClientCategory/0, buildHallucinationVisualsGroup/0, buildDreadVisualsGroup/0, dreadDistantEntityTypesOption/0, booleanOption/4, percentOption/6, secondsOption/4, secondsOption/7, floatOption/8, floatOption/9, integerOption/6
+src/client/java/jojoaky/substance/client/itemmodel/PipeItemModel.java	Same path	new/2, getModelLocations/0, usesEquippedModel/1, isContainerEmpty/1, render/5, RenderFunction.render/3, Renderer.new/1, Renderer.render/6, registerModel/1, register/0
+src/client/java/jojoaky/substance/client/itemmodel/SmokableItemModel.java	Same path	new/2, getModelLocations/0, usesEquippedModel/1, render/5, RenderFunction.render/3, Renderer.new/1, Renderer.render/6, registerModel/1, register/0
+src/client/java/jojoaky/substance/client/mixin/AbstractZombieModelMixin.java	Same path	new/1, applyCustomItemAnim/7
+src/client/java/jojoaky/substance/client/mixin/ChannelMixin.java	Same path	substance$onInit/2, substance$onClose/1
+src/client/java/jojoaky/substance/client/mixin/GameRendererAccessor.java	PostShaderManager and GameRendererMixin (post-render hook)	substance$getMinecraft/0, substance$getPostEffect/0
+src/client/java/jojoaky/substance/client/mixin/GameRendererMixin.java	Same path	renderShadersWithMenus/4, renderShaders/4, resizeShaders/3
+src/client/java/jojoaky/substance/client/mixin/HumanoidModelMixin.java	Same path	animateSniffing/7
+src/client/java/jojoaky/substance/client/mixin/IllagerModelMixin.java	Same path	applyCustomItemAnim/7
+src/client/java/jojoaky/substance/client/mixin/ItemInHandRendererMixin.java	Same path	animateConsumption/11, selectFirstPersonUseAnimation/2
+src/client/java/jojoaky/substance/client/mixin/ItemRendererInvoker.java	PipeItemModel and SmokableItemModel (public renderModelLists)	invokeRenderModelLists/6
+src/client/java/jojoaky/substance/client/mixin/JsonEffectShaderProgramMixin.java	PostShaderManager (vanilla post pass and sampler lifecycle)	fixNamespacedProgramId/2, fixNamespacedStageId/2, createNamespacedLocation/2, createNamespacedLocation/3
+src/client/java/jojoaky/substance/client/mixin/PiglinModelMixin.java	Same path	new/2, applyCustomItemAnim/7
+src/client/java/jojoaky/substance/client/mixin/PostChainAccessor.java	Same path	substance$getPasses/0
+src/client/java/jojoaky/substance/client/mixin/PostPassAccessor.java	PostShader (PostPass.getEffect)	substance$getEffect/0
+src/client/java/jojoaky/substance/client/mixin/SkeletonModelMixin.java	Same path	new/1, applyCustomItemAnim/7
+src/client/java/jojoaky/substance/client/mixin/SoundEngineMixin.java	Same path	substance$tick/2, substance$onDestroy/1
+src/client/java/jojoaky/substance/client/mixin/TripVisualRendererMixin.java	Same path	new/1, substance$useTranslucentTripVisual/5
+src/client/java/jojoaky/substance/client/screen/PipeScreen.java	Same path	new/3, render/4, renderBg/4
+src/client/java/jojoaky/substance/client/shaders/DreadShader.java	Same path	new/0, getIntensity/0, shouldRender/1, onRender/4
+src/client/java/jojoaky/substance/client/shaders/HallucinationShader.java	Same path	new/0, getIntensity/0, shouldRender/1, onRender/4
+src/client/java/jojoaky/substance/client/shaders/HazeShader.java	Same path	new/0, onRender/4
+src/client/java/jojoaky/substance/client/shaders/KeenShader.java	Same path	new/0, onRender/4
+src/client/java/jojoaky/substance/client/shaders/RelaxationShader.java	Same path	new/0, onRender/4
+src/client/java/jojoaky/substance/client/shaders/StaggerShader.java	Same path	
+src/client/java/jojoaky/substance/client/shaders/SurgeShader.java	Same path	new/0, onRender/4
+src/client/java/jojoaky/substance/client/shaders/WarpShader.java	Same path	new/0, onRender/4
+src/client/java/jojoaky/substance/client/shader/MobEffectShader.java	Same path	new/2, getIntensity/0, getNauseatingIntensity/1, onRender/4, update/4, shouldRender/1
+src/client/java/jojoaky/substance/client/shader/PostShader.java	Same path	new/1, init/0, load/1, close/0, isLoaded/0, hasError/0, setGlobalUniformf/2, setUniformf/3, shouldRender/1, onRender/4, update/4, render/4, resize/3
+src/client/java/jojoaky/substance/client/shader/PostShaderManager.java	Same path	init/0, anonymous.getFabricId/0, anonymous.onResourceManagerReload/1, add/1, renderShaders/4, resizeShaders/3
+src/client/java/jojoaky/substance/client/SubstanceClient.java	Same path	onInitializeClient/0
+src/client/java/jojoaky/substance/client/visual/BlockTripVisual.java	Same path	new/4, renderVisual/5
+src/client/java/jojoaky/substance/client/visual/CreeperTripVisual.java	Same path	new/4, tickVisual/3, isVisible/3
+src/client/java/jojoaky/substance/client/visual/DistantEntityTripVisual.java	Same path	new/4, shouldRemove/3, opacity/2, fadeDistance/1
+src/client/java/jojoaky/substance/client/visual/DreadTripVisualType.java	Same path	new/0, isEnabled/1, maxInstances/1, intervalSeconds/1, strength/1, spawn/5, groundAt/2
+src/client/java/jojoaky/substance/client/visual/EntityTripVisual.java	Same path	new/5, entity/0, tickVisual/3, renderVisual/5
+src/client/java/jojoaky/substance/client/visual/HallucinationTripVisualType.java	Same path	new/0, isEnabled/1, maxInstances/1, intervalSeconds/1, strength/1, spawn/5
+src/client/java/jojoaky/substance/client/visual/TripVisual.java	Same path	new/3, type/0, position/0, age/0, expire/0, tick/3, tickVisual/3, shouldRemove/3, render/4, opacity/2, renderVisual/5
+src/client/java/jojoaky/substance/client/visual/TripVisualRegistry.java	Same path	new/0, register/1, values/0
+src/client/java/jojoaky/substance/client/visual/TripVisualRenderer.java	Same path	new/0, isRendering/1, renderEntity/5, alphaBuffers/2, AlphaConsumer.vertex/3, AlphaConsumer.color/4, AlphaConsumer.uv/2, AlphaConsumer.overlayCoords/2, AlphaConsumer.uv2/2, AlphaConsumer.normal/3, AlphaConsumer.endVertex/0, AlphaConsumer.defaultColor/4, AlphaConsumer.unsetDefaultColor/0
+src/client/java/jojoaky/substance/client/visual/TripVisuals.java	Same path	new/0, isRendering/1, init/0, enabled/1, tick/1, render/1, nextInterval/1, reset/1, resetTimers/0
+src/client/java/jojoaky/substance/client/visual/TripVisualType.java	Same path	new/2, effect/0, initialDelay/0, isActive/2, isEnabled/1, maxInstances/1, intervalSeconds/1, strength/1, spawn/5, createEntity/3
+src/main/java/jojoaky/substance/compat/recipeviewer/ModWorldInteractions.java	Same path	new/0, all/0, gas/3, trayFilling/3, trayDrying/3, plantCutting/4
+src/main/java/jojoaky/substance/compat/recipeviewer/WorldInteractionDisplay.java	Same path	new/7, instruction/0, outputs/0, builder/1, copyStacks/1, Builder.new/1, Builder.leftInput/1, Builder.leftItem/1, Builder.leftItem/2, Builder.leftItemCatalyst/1, Builder.leftItemCatalyst/2, Builder.leftFluid/2, Builder.leftFluid/2, Builder.leftFluidCatalyst/2, Builder.leftFluidCatalyst/2, Builder.rightInput/1, Builder.rightItem/1, Builder.rightItem/2, Builder.rightItemCatalyst/1, Builder.rightItemCatalyst/2, Builder.rightFluid/2, Builder.rightFluid/2, Builder.rightFluidCatalyst/2, Builder.rightFluidCatalyst/2, Builder.output/1, Builder.outputs/1, Builder.instruction/2, Builder.duration/1, Builder.build/0, InteractionInput.isCatalyst/0, ItemInput.new/3, ItemInput.of/1, ItemInput.of/2, ItemInput.catalyst/1, ItemInput.catalyst/2, FluidInput.new/3, FluidInput.of/2, FluidInput.of/2, FluidInput.catalyst/2, FluidInput.catalyst/2
+src/main/java/jojoaky/substance/ConditionalMixinPlugin.java	Same path	onLoad/1, getRefMapperConfig/0, shouldApplyMixin/2, acceptTargets/2, getMixins/0, preApply/4, postApply/4
+src/main/java/jojoaky/substance/Config.java	Same path	get/0, refreshDreadDistantEntityTypes/0, deserializeDreadDistantEntityTypes/3, dreadDistantEntityTypeCache/0, gameplay/0, setSynchronizedGameplay/1, clearSynchronizedGameplay/0, herbalRollDurability/0, thickHerbalRollDurability/0, cigaretteDurability/0, maxSmokeDuration/0, smokeCooldown/0, maxSniffDuration/0, sniffCooldown/0, pipeItemConsumeProbability/0, mobUseAttemptInterval/0, horrorTripChance/0, surgeMovementSpeedBonus/0, surgeElytraBoost/0, surgeElytraMaxSpeed/0, surgeElytraMaxSpeedPerLevel/0, keenMiningSpeedMultiplier/0, relaxationDarknessDuration/0
+src/main/java/jojoaky/substance/config/ConfigDependentEffect.java	Same path	refreshAfterConfigChange/2
+src/main/java/jojoaky/substance/config/ConfigSync.java	Same path	new/0, initializeServer/0, broadcast/1, send/1, refreshActiveConfigDependentEffects/1
+src/main/java/jojoaky/substance/config/GameplayConfig.java	Same path	from/1, write/1, read/1
+src/main/java/jojoaky/substance/config/GameplayOption.java	Same path	
+src/main/java/jojoaky/substance/config/GameplayOptions.java	Same path	herbalRollDurability/0, thickHerbalRollDurability/0, cigaretteDurability/0, maxSmokeDuration/0, smokeCooldown/0, maxSniffDuration/0, sniffCooldown/0, pipeItemConsumeProbability/0, mobUseAttemptInterval/0, horrorTripChance/0, surgeMovementSpeedBonus/0, surgeElytraBoost/0, surgeElytraMaxSpeed/0, surgeElytraMaxSpeedPerLevel/0, keenMiningSpeedMultiplier/0, relaxationDarknessDuration/0
+src/main/java/jojoaky/substance/content/chemical_fluid/ChemicalBucket.java	Same path	new/3, getColor/1
+src/main/java/jojoaky/substance/content/chemical_fluid/ChemicalFluid.java	Same path	new/5, animateTick/4, getDripParticle/0, canConvertToSource/1, beforeDestroyingBlock/3, getSlopeFindDistance/1, getDropOff/1, getTickDelay/1, canBeReplacedWith/5, getExplosionResistance/0, getPickupSound/0, getFlowing/0, getSource/0, isSame/1, createLegacyBlock/1, getBucket/0, Flowing.new/5, Flowing.createFluidStateDefinition/1, Flowing.getAmount/1, Flowing.isSource/1, Source.new/5, Source.getAmount/1, Source.isSource/1
+src/main/java/jojoaky/substance/content/chemical_fluid/ChemicalFluidBlock.java	Same path	new/3, entityInside/4
+src/main/java/jojoaky/substance/content/consumable/CigaretteItem.java	Same path	new/1, onUseTick/4, onStopConsuming/4
+src/main/java/jojoaky/substance/content/consumable/CrystalsItem.java	Same path	Type.new/3, new/2, onFinishConsuming/4
+src/main/java/jojoaky/substance/content/consumable/framework/ConsumableComponent.java	Same path	onStartConsuming/3, onConsumeTick/4, onStopConsuming/4, onFinishConsuming/4, hasCustomRenderModel/0
+src/main/java/jojoaky/substance/content/consumable/framework/ConsumableItem.java	Same path	new/6, new/6, use/3, onUseTick/4, finishUsingItem/3, releaseUsing/4, getUseDuration/1, getCooldown/1, getUseAnimation/1, isBarVisible/1, getBarWidth/1, getBarColor/1, appendHoverText/4, getMaxDamage/2, allowNbtUpdateAnimation/4, hasCustomRenderModel/0, stopConsuming/4, finishConsuming/4, onStartConsuming/3, consumeTick/4, onConsumeTick/4, onStopConsuming/4, onFinishConsuming/4, onConsumptionBreak/3
+src/main/java/jojoaky/substance/content/consumable/framework/ConsumptionDurabilityStrategy.java	Same path	new/1, configureProperties/1, onConsumeTick/5, onStopConsuming/5, isBarVisible/1, getBarWidth/1, getBarColor/1, appendHoverText/4, allowNbtUpdateAnimation/4, isUnbreakable/1, getConsumeDurability/1, getCustomDamage/1, setCustomDamage/3, clearDurability/1
+src/main/java/jojoaky/substance/content/consumable/framework/DurabilityStrategy.java	Same path	configureProperties/1, onConsumeTick/5, onStopConsuming/5, onFinishConsuming/5, isBarVisible/1, getBarWidth/1, getBarColor/1, getMaxDamage/2, appendHoverText/4, allowNbtUpdateAnimation/4
+src/main/java/jojoaky/substance/content/consumable/framework/DynamicDurabilityItem.java	ConsumableItem and ConsumptionDurabilityStrategy (NeoForge item extensions)	getMaxDamage/2
+src/main/java/jojoaky/substance/content/consumable/framework/PowderComponent.java	Same path	onConsumeTick/4, onStopConsuming/4
+src/main/java/jojoaky/substance/content/consumable/framework/SingleUseDurabilityStrategy.java	Same path	onFinishConsuming/5
+src/main/java/jojoaky/substance/content/consumable/framework/SmokableItem.java	Same path	onConsumeTick/4, onStopConsuming/4, spawnSmokeParticles/3, getSmokeDuration/0, getSmokeCooldown/0
+src/main/java/jojoaky/substance/content/consumable/framework/SmokeComponent.java	Same path	onConsumeTick/4, onStopConsuming/4, hasCustomRenderModel/0, spawnSmokeParticles/3
+src/main/java/jojoaky/substance/content/consumable/framework/VanillaDurabilityStrategy.java	Same path	configureProperties/1, onConsumeTick/5, onStopConsuming/5
+src/main/java/jojoaky/substance/content/consumable/framework/VanillaSuppliedDurabilityStrategy.java	Same path	new/1, configureProperties/1, onConsumeTick/5, onStopConsuming/5, getMaxDamage/2, getBarWidth/1, getBarColor/1, getMaxDurability/1
+src/main/java/jojoaky/substance/content/consumable/JointItem.java	Same path	new/1, new/2, onUseTick/4, onStopConsuming/4
+src/main/java/jojoaky/substance/content/consumable/PowderConsumableItem.java	Same path	new/1
+src/main/java/jojoaky/substance/content/consumable/ThickJointItem.java	Same path	new/1, onUseTick/4, onStopConsuming/4
+src/main/java/jojoaky/substance/content/crops/ChiliCropBlock.java	Same path	new/1, createBlockStateDefinition/1, mayPlaceOn/3, getShape/4, isRandomlyTicking/1, randomTick/4, isMature/1, cut/4, use/6, isValidBonemealTarget/4, isBonemealSuccess/4, performBonemeal/4
+src/main/java/jojoaky/substance/content/crops/CuttableCrop.java	Same path	isMature/1, cut/4
+src/main/java/jojoaky/substance/content/crops/EphedraCropBlock.java	Same path	new/1, getAgeProperty/0, getMaxAge/0, getBaseSeedId/0, randomTick/4, getBonemealAgeIncrease/1, createBlockStateDefinition/1, getShape/4
+src/main/java/jojoaky/substance/content/crops/LargeHerbBlock.java	Same path	new/1, createBlockStateDefinition/1, setAge/4, isMature/1, cut/4, use/6, isValidBonemealTarget/4, isBonemealSuccess/4, performBonemeal/4, randomTick/4, isRandomlyTicking/1
+src/main/java/jojoaky/substance/content/crops/TobaccoBlock.java	Same path	new/1, createBlockStateDefinition/1, setAge/4, isMature/1, cut/4, use/6, mayPlaceOn/3, isValidBonemealTarget/4, isBonemealSuccess/4, performBonemeal/4, randomTick/4, isRandomlyTicking/1
+src/main/java/jojoaky/substance/content/effects/KeenEffect.java	Same path	new/2, applyMiningSpeed/2
+src/main/java/jojoaky/substance/content/effects/RelaxationEffect.java	Same path	new/2, isAppliedTo/1, punishAttack/2
+src/main/java/jojoaky/substance/content/effects/SurgeEffect.java	Same path	new/2, addAttributeModifiers/3, removeAttributeModifiers/3, refreshAfterConfigChange/2, tryStartFallFlying/1, applyElytraBoost/1, isFlyingWithoutUsableElytra/1, hasUsableFlightEquipment/1, useAsElytra/2
+src/main/java/jojoaky/substance/content/effects/VisualMobEffect.java	Same path	new/2
+src/main/java/jojoaky/substance/content/flask/EmptyFlaskFluidStorage.java	FlaskFluidHandler and ModFlasks (item capability)	new/1, insert/3, extract/3, isResourceBlank/0, getResource/0, getAmount/0, getCapacity/0
+src/main/java/jojoaky/substance/content/flask/EmptyFlaskItem.java	Same path	new/1, use/3
+src/main/java/jojoaky/substance/content/flask/FilledFlaskItem.java	Same path	getFlaskForFluid/1, new/4, getColor/1
+src/main/java/jojoaky/substance/content/flask/FlaskItem.java	Same path	new/1
+src/main/java/jojoaky/substance/content/flask/FullFlaskFluidStorage.java	FlaskFluidHandler and ModFlasks (item capability)	new/2, insert/3, extract/3, isResourceBlank/0, getResource/0, getAmount/0, getCapacity/0
+src/main/java/jojoaky/substance/content/flask/ModFlasks.java	Same path	registerForChemicalFluid/4, registerFlask/4, registerFlask/5, initialize/0, lookupFluid/2, CreateCompat.fromModFluid/3, CreateCompat.initialize/0
+src/main/java/jojoaky/substance/content/gas_bottle/EmptyGasBottleItem.java	Same path	new/1, getFilledBottle/1, use/3, DispenserBehavior.execute/2
+src/main/java/jojoaky/substance/content/gas_bottle/FilledGasBottleItem.java	Same path	new/1, use/3, spawnGasStream/3, pushEntitiesInStream/4, DispenserBehavior.execute/2
+src/main/java/jojoaky/substance/content/ItemContainer.java	Same path	new/2, readFromNbt/0, setChanged/0, writeToNbt/0, isEmpty/0
+src/main/java/jojoaky/substance/content/mob/equipment/MobEquipment.java	Same path	new/6, forEntity/3, forEntity/4, forEntity/5, forTag/3, forTag/4, forTag/5, matches/1, shouldSkipSlot/2
+src/main/java/jojoaky/substance/content/mob/equipment/MobEquipmentRegistry.java	Same path	new/0, initialize/0, applyRandomEquipment/1, generateItems/3, replaceDefinitions/1
+src/main/java/jojoaky/substance/content/mob/equipment/MobEquipmentReloadListener.java	Same path	new/1, getFabricId/0, apply/3
+src/main/java/jojoaky/substance/content/mob/equipment/RawMobEquipment.java	Same path	toMobEquipment/1
+src/main/java/jojoaky/substance/content/mob/MobUseConsumableGoal.java	Same path	new/1, canUse/0, start/0, canContinueToUse/0
+src/main/java/jojoaky/substance/content/pipe/PipeItem.java	Same path	new/1, use/3, anonymous.writeScreenOpeningData/2, anonymous.getDisplayName/0, anonymous.createMenu/3, onConsumeTick/4, reduceStackAfterConsume/3, handleConsumeIngredient/6, onStopConsuming/4, dropContents/3, onDestroyed/1
+src/main/java/jojoaky/substance/content/pipe/PipeMenu.java	Same path	new/3, canContainStack/1, new/4, anonymous.mayPlace/1, anonymous.mayPickup/1, stillValid/1, removed/1, quickMoveStack/2
+src/main/java/jojoaky/substance/content/pipe/PipeRegistry.java	Same path	register/1, isPipeSmokableItem/1, getItem/1, initialize/0
+src/main/java/jojoaky/substance/content/pipe/PipeSmokableConsumeContext.java	Same path	
+src/main/java/jojoaky/substance/content/pipe/PipeSmokableItem.java	Same path	effectGiving/2
+src/main/java/jojoaky/substance/content/tray/EmptyingTrayDispenserBehavior.java	Same path	execute/2
+src/main/java/jojoaky/substance/content/tray/EmptyTrayBlock.java	Same path	new/1, use/6, tryFill/4, getShape/4, getStateForPlacement/1, canSurvive/3, updateShape/6, getPlacementFacing/1, getDrops/2, createBlockStateDefinition/1
+src/main/java/jojoaky/substance/content/tray/EmptyTrayItem.java	Same path	new/2
+src/main/java/jojoaky/substance/content/tray/FillingTrayDispenserBehavior.java	Same path	execute/2
+src/main/java/jojoaky/substance/content/tray/PlaceTrayBehavior.java	Same path	execute/2
+src/main/java/jojoaky/substance/content/tray/ShatteringTrayDispenserBehavior.java	Same path	execute/2
+src/main/java/jojoaky/substance/content/tray/TrayBlock.java	Same path	new/4, use/6, tryFill/4, tryEmpty/4, tryShatter/4, getFilledFlask/0, replaceFlask/3, getShape/4, getStateForPlacement/1, canSurvive/3, updateShape/6, onPlace/5, createBlockStateDefinition/1, tick/4
+src/main/java/jojoaky/substance/content/tray/TrayItem.java	Same path	new/2
+src/main/java/jojoaky/substance/datagen/DataGen.java	Same path	onInitializeDataGenerator/1
+src/main/java/jojoaky/substance/datagen/entries/ChemicalFluidRecipes.java	Same path	initialize/0
+src/main/java/jojoaky/substance/datagen/entries/ChemicalPowderRecipes.java	Same path	initialize/0
+src/main/java/jojoaky/substance/datagen/entries/CrystalRecipes.java	Same path	initialize/0
+src/main/java/jojoaky/substance/datagen/entries/HerbRollRecipes.java	Same path	initialize/0
+src/main/java/jojoaky/substance/datagen/entries/Loot.java	Same path	initialize/0
+src/main/java/jojoaky/substance/datagen/entries/MiscRecipes.java	Same path	initialize/0
+src/main/java/jojoaky/substance/datagen/entries/PlantRecipes.java	Same path	initialize/0
+src/main/java/jojoaky/substance/datagen/entries/RecipeConstants.java	Same path	
+src/main/java/jojoaky/substance/datagen/entries/SecretTrades.java	Same path	initialize/0
+src/main/java/jojoaky/substance/datagen/entries/TobaccoRecipes.java	Same path	initialize/0
+src/main/java/jojoaky/substance/datagen/entries/Trades.java	Same path	initialize/0
+src/main/java/jojoaky/substance/datagen/ModelProvider.java	Same path	new/1, generateBlockStateModels/1, generateItemModels/1
+src/main/java/jojoaky/substance/data/datapatch/json/LootPatchJson.java	Same path	
+src/main/java/jojoaky/substance/data/datapatch/json/VillagerTradeJson.java	Same path	
+src/main/java/jojoaky/substance/data/datapatch/json/WanderingTraderTradeJson.java	Same path	
+src/main/java/jojoaky/substance/data/datapatch/runtime/DatapatchLoader.java	Same path	init/0, registerCallbacks/0, applyLootPatch/2, createLootItem/1, createOffer/1, immutableLists/1, immutableNestedLists/1
+src/main/java/jojoaky/substance/data/generator/datapatch/DatapatchDatagenProvider.java	Same path	new/1, run/1, save/3, getPath/1, getName/0
+src/main/java/jojoaky/substance/data/generator/datapatch/DatapatchRegistry.java	Same path	accept/1, accept/1, accept/1, acceptSingle/1
+src/main/java/jojoaky/substance/data/generator/datapatch/def/LootEntryDef.java	Same path	new/0, named/2, drops/1, getName/0, getTargetTable/0, chance/1, weightedInPool/2, count/2, selectPlacement/1, getItem/0, getPlacement/0, getChance/0, getPoolIndex/0, getWeight/0, getMinCount/0, getMaxCount/0
+src/main/java/jojoaky/substance/data/generator/datapatch/def/MerchantTradeDef.java	Same path	toPathSafe/1, named/1, getName/0, self/0, buys/2, secondaryCost/2, sells/2, maxUses/1, xp/1, priceMultiplier/1, getCostA/0, getCostB/0, getResult/0, getMaxUses/0, getVillagerXp/0, getPriceMultiplier/0
+src/main/java/jojoaky/substance/data/generator/datapatch/def/VillagerTradeDef.java	Same path	new/2, named/3, profession/2, getProfession/0, getLevel/0
+src/main/java/jojoaky/substance/data/generator/datapatch/def/WanderingTraderTradeDef.java	Same path	new/1, named/2, pool/1, getPool/0
+src/main/java/jojoaky/substance/data/generator/recipe/create_processing_types/CompactingGen.java	Same path	new/1, registerAll/0, buildRecipe/1, applyIngredients/2, applyOutputs/2
+src/main/java/jojoaky/substance/data/generator/recipe/create_processing_types/CrushingGen.java	Same path	new/1, registerAll/0, buildRecipe/1, applyIngredients/2, applyOutputs/2
+src/main/java/jojoaky/substance/data/generator/recipe/create_processing_types/EmptyingGen.java	Same path	new/1, registerAll/0, buildRecipe/1, applyIngredients/2, applyOutputs/2
+src/main/java/jojoaky/substance/data/generator/recipe/create_processing_types/FillingGen.java	Same path	new/1, registerAll/0, buildRecipe/1, applyIngredients/2, applyOutputs/2
+src/main/java/jojoaky/substance/data/generator/recipe/create_processing_types/HauntingGen.java	Same path	new/1, registerAll/0, buildRecipe/1, applyIngredients/2, applyOutputs/2
+src/main/java/jojoaky/substance/data/generator/recipe/create_processing_types/MechanicalCraftingGen.java	Same path	new/1, create/2, NamedRecipeBuilder.new/2, NamedRecipeBuilder.returns/1, NamedRecipeBuilder.recipe/1, buildRecipe/1, applyKeys/2, applyPattern/2
+src/main/java/jojoaky/substance/data/generator/recipe/create_processing_types/MillingGen.java	Same path	new/1, registerAll/0, buildRecipe/1, applyIngredients/2, applyOutputs/2
+src/main/java/jojoaky/substance/data/generator/recipe/create_processing_types/MixingGen.java	Same path	new/1, registerAll/0, buildRecipe/1, applyIngredients/2, applyOutputs/2
+src/main/java/jojoaky/substance/data/generator/recipe/create_processing_types/PressingGen.java	Same path	new/1, registerAll/0, buildRecipe/1, applyIngredients/2, applyOutputs/2
+src/main/java/jojoaky/substance/data/generator/recipe/create_processing_types/WashingGen.java	Same path	new/1, registerAll/0, buildRecipe/1, applyIngredients/2, applyOutputs/2
+src/main/java/jojoaky/substance/data/generator/recipe/ModRecipeProvider.java	Same path	new/1, buildRecipes/1, registerAll/1, anonymous.getName/0, anonymous.run/1
+src/main/java/jojoaky/substance/data/generator/recipe/RecipeDef.java	Same path	
+src/main/java/jojoaky/substance/data/generator/recipe/RecipeGeneratorRegistry.java	Same path	accept/1, accept/1, accept/1, generate/1
+src/main/java/jojoaky/substance/data/generator/recipe/ShapedRecipeDef.java	Same path	Operation.new/1, Operation.getSuffix/0, Operation.allVanilla/0, Operation.allReplacements/0, Operation.allCreate/0, new/1, named/1, pattern/1, key/2, key/2, output/1, output/2, output/1, output/2, output/2, output/3, vanillaShaped/0, createMechanicalCrafting/0, allowMirroredMechanical/1, manualOnly/1, isManualOnly/1, overrideName/2, getRecipeName/1, getBaseName/0, condition/2, getConditionsFor/1, build/0, validateRecipe/0, getPattern/0, getKey/0, getItemOutputs/0, getChancedItemOutputs/0, getFluidOutputs/0, isMechanicalMirrorAllowed/0, getOperations/0, hasOperation/1, convertFluidOutputToFlask/1, getFluidOutputsAsFlasks/0, getAllOutputsAsItems/0, getSingleItemOutput/0, getSingleOutputAsItem/0, requireModLoaded/2, requireModNotLoaded/2, requireAllModsLoaded/2, requireAnyModLoaded/2, requireNoModsLoaded/2, requireNotAllModsLoaded/2, requireTagsEmpty/2, requireTagsPopulated/2, useWeakReplacements/0
+src/main/java/jojoaky/substance/data/generator/recipe/ShapelessRecipeDef.java	Same path	Operation.new/1, Operation.getSuffix/0, Operation.allReplacements/0, Operation.allVanilla/0, Operation.allCreate/0, new/1, named/1, require/1, require/2, require/1, require/2, require/2, output/1, output/2, output/1, output/2, output/2, output/3, vanillaShapeless/0, blasting/0, blasting/2, vanillaCampfireCooking/0, vanillaCampfireCooking/2, smelting/0, smelting/2, smoking/0, smoking/2, createMixing/0, createMixing/1, createCrushing/0, createMilling/0, createPressing/0, createCompacting/0, createCompacting/1, createEmptying/0, createFilling/0, createHaunting/0, createWashing/0, generateVanillaMixing/0, generateVanillaCompacting/0, generateVanillaWashing/0, overrideName/2, getRecipeName/1, getBaseName/0, condition/2, getConditionsFor/1, manualOnly/1, isManualOnly/1, build/0, validateRecipe/0, getItemInputs/0, getTagInputs/0, getFluidInputs/0, getItemOutputs/0, getChancedItemOutputs/0, getFluidOutputs/0, getOperations/0, hasOperation/1, getBlastDuration/0, getSmeltDuration/0, getSmokeDuration/0, getCampfireDuration/0, getBlastXP/0, getSmeltXP/0, getSmokeXP/0, getCampfireXP/0, getMixingHeat/0, getCompactingHeat/0, convertFluidInputToFlask/1, convertFluidOutputToFlask/1, getFluidInputsAsFlasks/0, getFluidOutputsAsFlasks/0, getAllOutputsAsItems/0, getSingleItemOutput/0, getSingleFluidOutput/0, getSingleOutputAsItem/0, getSingleInputAsIngredient/0, requireModLoaded/2, requireModNotLoaded/2, requireAllModsLoaded/2, requireAnyModLoaded/2, requireNoModsLoaded/2, requireNotAllModsLoaded/2, requireTagsEmpty/2, requireTagsPopulated/2, disableVanillaIfCreate/0
+src/main/java/jojoaky/substance/data/generator/recipe/vanilla_processing_types/CookingGen.java	Same path	new/1, buildRecipes/1, buildSmeltingRecipe/2, buildBlastingRecipe/2, buildSmokingRecipe/2, buildCampfireRecipe/2, getRecipeResult/1
+src/main/java/jojoaky/substance/data/generator/recipe/vanilla_processing_types/ShapedGen.java	Same path	new/1, buildRecipes/1, buildRecipe/2
+src/main/java/jojoaky/substance/data/generator/recipe/vanilla_processing_types/ShapelessGen.java	Same path	new/1, buildRecipes/1, buildRecipe/4
+src/main/java/jojoaky/substance/data/generator/recipe/vanilla_processing_types/VanillaWashingGen.java	Same path	new/1, buildRecipes/1, buildRecipe/2
+src/main/java/jojoaky/substance/mixin/FireworkRocketItemMixin.java	GameplayEvents (RightClickItem)	preventSurgeRocketBoost/4
+src/main/java/jojoaky/substance/mixin/HarvesterMovementBehaviourMixin.java	Same path	onIsValidCrop/4, onIsValidOther/4, onDestroyBlockAs/3, substance$dropItem/2
+src/main/java/jojoaky/substance/mixin/ItemStackMixin.java	Same path	onPipeItemBreak/4, substance$getMaxDamage/1
+src/main/java/jojoaky/substance/mixin/LivingEntityMixin.java	Same path	punishRelaxedAttacker/3, useSurgeAsElytra/2
+src/main/java/jojoaky/substance/mixin/LootContextRegisterInvoker.java	MobEquipmentRegistry (vanilla equipment loot context)	invokeRegister/2
+src/main/java/jojoaky/substance/mixin/MobMixin.java	GameplayEvents (join, spawn, target and tick handling)	addConsumableGoal/3, preventTargetingRelaxedEntities/2, forgetRelaxedTarget/1, markForCustomEquipment/6
+src/main/java/jojoaky/substance/mixin/PlayerMixin.java	Same path	applySurgeElytraBoost/1, allowSurgeFallFlying/1, applyKeenMiningSpeed/2
+src/main/java/jojoaky/substance/mixin/ShearsDispenseItemBehaviorMixin.java	Same path	substance$cutCrop/3
+src/main/java/jojoaky/substance/mixin/VillagerMixin.java	minecraft:villager_plantable_seeds item tag	substance$wantsToPickUpFarmerPlantableSeeds/2
+src/main/java/jojoaky/substance/register/ModBlocks.java	Same path	register/3, initialize/0
+src/main/java/jojoaky/substance/register/ModCreativeTab.java	Same path	initialize/0
+src/main/java/jojoaky/substance/register/ModDispenserBehavior.java	Same path	initialize/0
+src/main/java/jojoaky/substance/register/ModEffects.java	Same path	registerEffect/3, registerEffect/2, registerPotionSet/6, registerPotion/5, initialize/0, registerBrewingRecipes/0, registerBrewingRecipes/2
+src/main/java/jojoaky/substance/register/ModFluids.java	Same path	registerChemicalFluid/4, register/2, registerChemicalBucket/3, initialize/0
+src/main/java/jojoaky/substance/register/ModItems.java	Same path	register/2, anonymous.getRecipeRemainder/1, initialize/0
+src/main/java/jojoaky/substance/register/ModPipeIngredients.java	Same path	initialize/0
+src/main/java/jojoaky/substance/register/ModRegisterDatapatch.java	Same path	initialize/0
+src/main/java/jojoaky/substance/register/ModSounds.java	Same path	new/0, register/1, initialize/0
+src/main/java/jojoaky/substance/register/ModTags.java	Same path	register/2, initialize/0
+src/main/java/jojoaky/substance/register/ModTrays.java	Same path	register/3, registerEmptyTray/1, getForFlask/1, initialize/0
+src/main/java/jojoaky/substance/Substance.java	Same path	resource/1, onInitialize/0
+src/main/java/jojoaky/substance/util/DispenserHelper.java	Same path	new/0, insert/2, createFilledResult/3, getTargetPos/1, getFacePos/1, getDirection/1, placeBlock/2
+src/main/java/jojoaky/substance/util/StackingEffect.java	Same path	
+src/main/java/jojoaky/substance/util/SubstanceEffectHelper.java	Same path	applyStackingEffect/3, applyStackingEffect/5, applyEffectBase/4
+src/main/java/jojoaky/substance/WelcomeHandler.java	Same path	initialize/0, onPlayerJoin/2, onEndServerTick/1
+src/test/java/jojoaky/substance/config/GameplayConfigTest.java	Same path	networkCodecRoundTripsEveryGameplayOption/0, snapshotCopiesEveryGameplayOption/0, payloadCoversEveryMarkedGameplayField/0
+src/test/java/jojoaky/substance/content/mob/equipment/MobEquipmentRegistryTest.java	Same path	overrideControlsOnlyEquipmentThatPredatesDefinitions/0, definition/1
+src/test/java/jojoaky/substance/content/mob/equipment/MobEquipmentReloadListenerTest.java	Same path	ordersByPriorityThenSpecificityThenIdentifier/0, definition/3
+src/test/java/jojoaky/substance/content/mob/equipment/RawMobEquipmentTest.java	Same path	parse/1, optionalFieldsUseBackwardsCompatibleDefaults/0, parsesPriorityAndOverride/0, emptyDefinitionDisablesAReplacedResource/0
+src/test/java/jojoaky/substance/data/generator/datapatch/def/LootEntryDefTest.java	Same path	definition/0, independentPoolUsesExplicitChance/0, weightedEntryTargetsOnePool/0, rejectsInvalidChanceWeightAndCountRange/0, rejectsMixedPlacementStrategies/0

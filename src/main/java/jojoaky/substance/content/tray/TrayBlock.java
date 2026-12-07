@@ -1,11 +1,12 @@
 package jojoaky.substance.content.tray;
 
-import jojoaky.substance.register.ModBlocks;
 import jojoaky.substance.register.ModTrays;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -34,20 +35,22 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.function.Supplier;
+
 public class TrayBlock extends Block {
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 3);
     public static final BooleanProperty DRIED = BooleanProperty.create("dried");
     public static final int DRY_DELAY_TICKS = 30;
 
-    private final Item filledFlask;
-    private final Item emptyFlask;
-    private final ResourceLocation lootTable;
+    private final Supplier<? extends Item> filledFlask;
+    private final Supplier<? extends Item> emptyFlask;
+    private final ResourceKey<LootTable> lootTable;
 
-    public TrayBlock(Properties properties, Item filledFlask, Item emptyFlask, ResourceLocation lootTable) {
+    public TrayBlock(Properties properties, Supplier<? extends Item> filledFlask, Supplier<? extends Item> emptyFlask, ResourceLocation lootTable) {
         super(properties.pushReaction(PushReaction.DESTROY));
         this.filledFlask = filledFlask;
         this.emptyFlask = emptyFlask;
-        this.lootTable = lootTable;
+        this.lootTable = ResourceKey.create(Registries.LOOT_TABLE, lootTable);
         registerDefaultState(stateDefinition.any()
                 .setValue(LEVEL, 3)
                 .setValue(DRIED, false)
@@ -56,37 +59,36 @@ public class TrayBlock extends Block {
 
     @Override
     @SuppressWarnings("deprecation")
-    public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
+    public @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
                                           @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
-        ItemStack heldStack = player.getItemInHand(hand);
 
         if (tryShatter(state, level, pos, heldStack)) {
-            if (!level.isClientSide) {
-                heldStack.hurtAndBreak(1, player, ignored -> {});
+            if (level instanceof ServerLevel serverLevel) {
+                heldStack.hurtAndBreak(1, serverLevel, player, ignored -> {});
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
 
         if (tryFill(state, level, pos, heldStack)) {
             if (!level.isClientSide) {
-                replaceFlask(player, hand, emptyFlask);
+                replaceFlask(player, hand, emptyFlask.get());
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
 
         if (tryEmpty(state, level, pos, heldStack)) {
             if (!level.isClientSide) {
-                replaceFlask(player, hand, filledFlask);
+                replaceFlask(player, hand, filledFlask.get());
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        return InteractionResult.PASS;
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     public boolean tryFill(BlockState state, Level level, BlockPos pos, ItemStack stack) {
         int trayLevel = state.getValue(LEVEL);
-        if (!stack.is(filledFlask) || trayLevel >= 3) return false;
+        if (!stack.is(filledFlask.get()) || trayLevel >= 3) return false;
 
         if (!level.isClientSide) {
             BlockState filled = state.setValue(LEVEL, trayLevel + 1).setValue(DRIED, false);
@@ -97,12 +99,12 @@ public class TrayBlock extends Block {
     }
 
     public boolean tryEmpty(BlockState state, Level level, BlockPos pos, ItemStack stack) {
-        if (!stack.is(emptyFlask) || state.getValue(DRIED)) return false;
+        if (!stack.is(emptyFlask.get()) || state.getValue(DRIED)) return false;
 
         if (!level.isClientSide) {
             int trayLevel = state.getValue(LEVEL);
             BlockState replacement = trayLevel == 1
-                    ? ModTrays.EMPTY_TRAY.defaultBlockState().setValue(EmptyTrayBlock.FACING, state.getValue(EmptyTrayBlock.FACING))
+                    ? ModTrays.EMPTY_TRAY.get().defaultBlockState().setValue(EmptyTrayBlock.FACING, state.getValue(EmptyTrayBlock.FACING))
                     : state.setValue(LEVEL, trayLevel - 1).setValue(DRIED, false);
             level.setBlock(pos, replacement, Block.UPDATE_ALL);
         }
@@ -113,7 +115,7 @@ public class TrayBlock extends Block {
         if (!state.getValue(DRIED) || !(stack.getItem() instanceof PickaxeItem)) return false;
 
         if (level instanceof ServerLevel serverLevel) {
-            LootTable table = serverLevel.getServer().getLootData().getLootTable(lootTable);
+            LootTable table = serverLevel.getServer().reloadableRegistries().getLootTable(lootTable);
             LootParams params = new LootParams.Builder(serverLevel)
                     .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
                     .withParameter(LootContextParams.TOOL, stack)
@@ -125,14 +127,14 @@ public class TrayBlock extends Block {
             }
             level.playSound(null, pos, net.minecraft.sounds.SoundEvents.GLASS_BREAK,
                     net.minecraft.sounds.SoundSource.BLOCKS, 0.7F, 1.1F);
-            level.setBlock(pos, ModTrays.EMPTY_TRAY.defaultBlockState()
+            level.setBlock(pos, ModTrays.EMPTY_TRAY.get().defaultBlockState()
                     .setValue(EmptyTrayBlock.FACING, state.getValue(EmptyTrayBlock.FACING)), Block.UPDATE_ALL);
         }
         return true;
     }
 
     public Item getFilledFlask() {
-        return filledFlask;
+        return filledFlask.get();
     }
 
     static void replaceFlask(Player player, InteractionHand hand, Item result) {

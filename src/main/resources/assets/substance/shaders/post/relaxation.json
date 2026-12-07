@@ -8,9 +8,10 @@
       "uniforms": []
     },
     {
-      "name": "minecraft:blur",
+      "name": "minecraft:box_blur",
       "intarget": "swap",
       "outtarget": "minecraft:main",
+      "use_linear_filter": true,
       "uniforms": []
     }
   ]

@@ -6,6 +6,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.RandomSource;
+import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,15 +16,15 @@ import java.util.function.Consumer;
 
 /** A registry entry that owns the rules for one effect's trip visuals. */
 public abstract class TripVisualType {
-    private final MobEffect effect;
+    private final Holder<MobEffect> effect;
     private final int initialDelay;
 
-    protected TripVisualType(MobEffect effect, int initialDelay) {
+    protected TripVisualType(Holder<MobEffect> effect, int initialDelay) {
         this.effect = effect;
         this.initialDelay = initialDelay;
     }
 
-    public final MobEffect effect() {
+    public final Holder<MobEffect> effect() {
         return effect;
     }
 

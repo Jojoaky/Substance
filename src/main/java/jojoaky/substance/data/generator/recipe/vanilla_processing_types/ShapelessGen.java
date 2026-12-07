@@ -4,25 +4,28 @@ import com.simibubi.create.content.processing.recipe.HeatCondition;
 import jojoaky.substance.content.flask.ModFlasks;
 import jojoaky.substance.data.generator.recipe.ShapelessRecipeDef;
 import jojoaky.substance.data.generator.recipe.RecipeGeneratorRegistry;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import jojoaky.substance.Substance;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
-import java.util.function.Consumer;
+import net.neoforged.neoforge.common.conditions.ICondition;
+
+import java.util.concurrent.CompletableFuture;
 
 import static jojoaky.substance.data.generator.recipe.ShapelessRecipeDef.Operation.*;
 
-public class ShapelessGen extends FabricRecipeProvider {
+public class ShapelessGen extends RecipeProvider {
 
-    public ShapelessGen(FabricDataOutput output) {
-        super(output);
+    public ShapelessGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
     }
 
     @Override
-    public void buildRecipes(Consumer<FinishedRecipe> writer) {
+    public void buildRecipes(RecipeOutput writer) {
         RecipeGeneratorRegistry.SHAPELESS_RECIPES.forEach(def -> {
             if (def.hasOperation(VANILLA_SHAPELESS)) {
                 buildRecipe(def, writer, VANILLA_SHAPELESS, HeatCondition.NONE);
@@ -38,7 +41,7 @@ public class ShapelessGen extends FabricRecipeProvider {
         });
     }
 
-    private void buildRecipe(ShapelessRecipeDef def, Consumer<FinishedRecipe> writer, ShapelessRecipeDef.Operation op, HeatCondition heating) {
+    private void buildRecipe(ShapelessRecipeDef def, RecipeOutput writer, ShapelessRecipeDef.Operation op, HeatCondition heating) {
         ItemStack outputStack = def.getSingleOutputAsItem();
         RecipeResult output = new RecipeResult(outputStack.getItem(), outputStack.getCount());
 
@@ -64,13 +67,8 @@ public class ShapelessGen extends FabricRecipeProvider {
             case SUPERHEATED -> builder.requires(Items.LAVA_BUCKET);
         }
 
-        Consumer<FinishedRecipe> finalWriter = writer;
-
-        for (var con : def.getConditionsFor(op)) {
-            finalWriter = withConditions(finalWriter, con);
-        }
-
-        builder.save(finalWriter, def.getRecipeName(op));
+        builder.save(writer.withConditions(def.getConditionsFor(op).toArray(ICondition[]::new)),
+                Substance.resource(def.getRecipeName(op)));
     }
 
     private record RecipeResult(ItemLike item, int count) {}

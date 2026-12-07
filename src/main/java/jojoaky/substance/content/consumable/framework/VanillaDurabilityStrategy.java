@@ -1,5 +1,6 @@
 package jojoaky.substance.content.consumable.framework;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -15,8 +16,8 @@ public class VanillaDurabilityStrategy implements DurabilityStrategy {
 
     @Override
     public void onConsumeTick(ConsumableItem item, ItemStack stack, Level level, LivingEntity entity, int useDuration) {
-        if (!level.isClientSide) {
-            stack.hurtAndBreak(1, entity, p -> item.stopConsuming(stack, level, entity, useDuration));
+        if (level instanceof ServerLevel serverLevel) {
+            stack.hurtAndBreak(1, serverLevel, entity, ignored -> item.stopConsuming(stack, level, entity, useDuration));
         }
     }
 

@@ -1,15 +1,13 @@
 package jojoaky.substance.content.consumable.framework;
 
-import net.minecraft.world.InteractionHand;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 import net.minecraft.network.chat.Component;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -39,19 +37,14 @@ public interface DurabilityStrategy {
         return null;
     }
 
-    default int getMaxDamage(Item item, ItemStack stack) {
-        return item.getMaxDamage();
+    default int getMaxDamage(ItemStack stack) {
+        return stack.getOrDefault(DataComponents.MAX_DAMAGE, 0);
     }
 
-    default void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag isAdvanced) {
+    default void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag isAdvanced) {
     }
 
-    default boolean allowNbtUpdateAnimation(
-            Player player,
-            InteractionHand hand,
-            ItemStack oldStack,
-            ItemStack newStack
-    ) {
+    default boolean ignoreComponentChangesForReequip() {
         return false;
     }
 }

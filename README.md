@@ -26,29 +26,28 @@ loot, world generation, and other existing Minecraft systems.
 
 ## Quick Start
 
-Substance currently supports **Minecraft 1.20.1 with Fabric**.
-Support for newer Minecraft versions and NeoForge is planned.
+This branch targets **Minecraft 1.21.1 with NeoForge 21.1.251**. The Fabric 1.20.1 version remains on `master`.
 
 1. Install Substance for the matching Minecraft version and mod loader.
-2. Install [Yet Another Config Lib (YACL)](https://modrinth.com/mod/yacl), 
-   which is required by the mod's configuration
-3. Optionally install **Create** [[forge](https://modrinth.com/mod/create)] [[fabric](https://modrinth.com/mod/create-fabric)]
+2. Install [Yet Another Config Lib 3.8.2 for NeoForge 1.21.1](https://modrinth.com/mod/yacl/version/7TVdVtxF).
+3. Optionally install [Create 6.0.10 for NeoForge 1.21.1](https://modrinth.com/mod/create/version/UjX6dr61).
    - Create adds additional processing recipes and allows many production chains to be automated.
 4. Open the Substance creative tab to explore the available content or discover it naturally through survival progression.
 
 For a more detailed overview of the mod's content and progression, see [docs/content.md](docs/content.md).
 Alternatively, EMI, JEI, or REI can be used to view almost all relevant crafting and processing recipes.
 
-Changes since 1.0.0 are listed in [CHANGELOG.md](CHANGELOG.md).
+Changes since 1.0.0 are listed in [the changelog](docs/CHANGELOG.md).
 
 ## Development and building
 
-Substance targets Java 17.
-Build the project with: ```./gradlew build```
+Use a Java 21 JDK and run `./gradlew build`. The built mod is in `build/libs/`.
 
-Build artifacts are written to: `build/libs/`
+Run `./gradlew runData` to refresh generated resources. Run `./gradlew runGameTestServer` for the Create configuration and `./gradlew -PwithoutCreate runGameTestServer` for the standalone configuration.
 
-Generated resources can be refreshed using the Gradle datagen run configuration.
+Use `./gradlew runClient -PrecipeViewer=emi` to try EMI. The `recipeViewer` property also accepts `jei`, `rei`, or `none`. Use `./gradlew copyDevMods` to copy the pinned Create, YACL, and EMI releases into `run/mods` for a standalone profile.
+
+See the [NeoForge port notes and verification](docs/neoforge-port.md) for the source inventory, compatibility changes, and test coverage.
 
 ## Credits
 

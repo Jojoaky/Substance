@@ -77,6 +77,6 @@ public class HarvesterMovementBehaviourMixin {
 
     @Unique
     private void substance$dropItem(MovementContext context, ItemStack stack) {
-        ((MovementBehaviour) (Object) this).dropItem(context, stack);
+        ((MovementBehaviour) (Object) this).collectOrDropItem(context, stack);
     }
 }

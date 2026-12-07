@@ -1,7 +1,7 @@
 package jojoaky.substance.content.tray;
 
 import jojoaky.substance.util.DispenserHelper;
-import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;

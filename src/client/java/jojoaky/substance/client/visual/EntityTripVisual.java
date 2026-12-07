@@ -1,7 +1,6 @@
 package jojoaky.substance.client.visual;
 
 import jojoaky.substance.Config;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
@@ -41,7 +40,7 @@ public class EntityTripVisual extends TripVisual {
 
     @Override
     protected void renderVisual(
-            WorldRenderContext context,
+            TripRenderContext context,
             Minecraft minecraft,
             ClientLevel level,
             float age,

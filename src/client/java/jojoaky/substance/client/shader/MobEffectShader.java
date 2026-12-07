@@ -1,9 +1,9 @@
 package jojoaky.substance.client.shader;
 
 import jojoaky.substance.Config;
-import jojoaky.substance.client.mixin.GameRendererAccessor;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
@@ -14,12 +14,12 @@ public class MobEffectShader extends PostShader {
     private static final float FADE_IN_DURATION_TICKS = 120.0f;
     private static final float FADE_OUT_DURATION_TICKS = 80.0f;
 
-    public MobEffectShader(MobEffect effect, ResourceLocation resource) {
+    public MobEffectShader(Holder<MobEffect> effect, ResourceLocation resource) {
         super(resource);
         this.mobEffect = effect;
     }
 
-    final MobEffect mobEffect;
+    final Holder<MobEffect> mobEffect;
     private float timeBefore = 0;
     private float intensity = 0;
 
@@ -35,7 +35,7 @@ public class MobEffectShader extends PostShader {
     private float shaderTimeBefore = 0.0f;
 
     @Override
-    protected void onRender(GameRendererAccessor accessor, float partialTicks, long time, boolean tick) {
+    protected void onRender(float partialTicks) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
 
@@ -51,7 +51,7 @@ public class MobEffectShader extends PostShader {
     }
 
     @Override
-    protected void update(GameRendererAccessor accessor, float partialTicks, long time, boolean tick) {
+    protected void update(float partialTicks) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null) return;
@@ -90,7 +90,7 @@ public class MobEffectShader extends PostShader {
     }
 
     @Override
-    protected boolean shouldRender(GameRendererAccessor accessor) {
+    protected boolean shouldRender() {
         Player player = Minecraft.getInstance().player;
         return player != null && player.hasEffect(mobEffect);
     }

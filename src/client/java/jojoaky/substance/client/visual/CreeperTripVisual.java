@@ -56,7 +56,7 @@ public final class CreeperTripVisual extends EntityTripVisual {
                 // Play explosion sound
                 level.playLocalSound(
                         position().x, position().y + 0.8, position().z,
-                        SoundEvents.GENERIC_EXPLODE,
+                        SoundEvents.GENERIC_EXPLODE.value(),
                         SoundSource.HOSTILE,
                         1.0f, 1.0f, false
                 );

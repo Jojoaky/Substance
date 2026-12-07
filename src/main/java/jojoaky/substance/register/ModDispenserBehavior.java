@@ -11,8 +11,8 @@ import net.minecraft.world.item.PickaxeItem;
 
 public class ModDispenserBehavior {
     public static void initialize() {
-        DispenserBlock.registerBehavior(ModItems.GAS_BOTTLE, new EmptyGasBottleItem.DispenserBehavior());
-        DispenserBlock.registerBehavior(ModFlasks.EMPTY_FLASK, new EmptyingTrayDispenserBehavior());
+        DispenserBlock.registerBehavior(ModItems.GAS_BOTTLE.get(), new EmptyGasBottleItem.DispenserBehavior());
+        DispenserBlock.registerBehavior(ModFlasks.EMPTY_FLASK.get(), new EmptyingTrayDispenserBehavior());
 
 
         for (Item item : BuiltInRegistries.ITEM) {

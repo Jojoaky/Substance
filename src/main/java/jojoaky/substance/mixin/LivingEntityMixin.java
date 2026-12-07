@@ -19,12 +19,12 @@ public abstract class LivingEntityMixin {
     private void punishRelaxedAttacker(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValue()) return;
 
-        ModEffects.RELAXATION.punishAttack(source.getEntity(), (LivingEntity) (Object) this);
+        ModEffects.RELAXATION.get().punishAttack(source.getEntity(), (LivingEntity) (Object) this);
     }
 
     /**
      * Let vanilla's fall-flying lifecycle treat Surge as a usable Elytra. Usable vanilla or
-     * Fabric-compatible custom flight equipment is left in control of the flight lifecycle.
+     * NeoForge-compatible custom flight equipment is left in control of the flight lifecycle.
      */
     @Redirect(
             method = "updateFallFlying",
@@ -36,7 +36,7 @@ public abstract class LivingEntityMixin {
     private ItemStack useSurgeAsElytra(LivingEntity entity, EquipmentSlot slot) {
         ItemStack equipped = entity.getItemBySlot(slot);
         if (entity instanceof Player player) {
-            return ModEffects.SURGE.useAsElytra(player, equipped);
+            return ModEffects.SURGE.get().useAsElytra(player, equipped);
         }
         return equipped;
     }

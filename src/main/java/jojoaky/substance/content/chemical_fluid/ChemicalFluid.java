@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.neoforged.neoforge.fluids.FluidType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -35,19 +36,27 @@ public abstract class ChemicalFluid extends FlowingFluid {
     private final Supplier<FlowingFluid> flowing;
     private final Supplier<Block> block;
     private final Supplier<Item> bucket;
+    private final Supplier<FluidType> type;
 
     protected ChemicalFluid(
             float thickness,
             Supplier<FlowingFluid> still,
             Supplier<FlowingFluid> flowing,
             Supplier<Block> block,
-            Supplier<Item> bucket
+            Supplier<Item> bucket,
+            Supplier<FluidType> type
     ) {
         this.thickness = Math.max(1, thickness);
         this.still = still;
         this.flowing = flowing;
         this.block = block;
         this.bucket = bucket;
+        this.type = type;
+    }
+
+    @Override
+    public FluidType getFluidType() {
+        return type.get();
     }
 
     @Override
@@ -79,6 +88,7 @@ public abstract class ChemicalFluid extends FlowingFluid {
     }
 
     @Override
+    @SuppressWarnings("deprecation") // FlowingFluid still declares the legacy overload abstract.
     protected boolean canConvertToSource(Level world) {
         return false;
     }
@@ -148,8 +158,8 @@ public abstract class ChemicalFluid extends FlowingFluid {
 
     public static class Flowing extends ChemicalFluid {
         public Flowing(float thickness, Supplier<FlowingFluid> still, Supplier<FlowingFluid> flowing,
-                       Supplier<Block> block, Supplier<Item> bucket) {
-            super(thickness, still, flowing, block, bucket);
+                       Supplier<Block> block, Supplier<Item> bucket, Supplier<FluidType> type) {
+            super(thickness, still, flowing, block, bucket, type);
         }
 
         @Override
@@ -171,8 +181,8 @@ public abstract class ChemicalFluid extends FlowingFluid {
 
     public static class Source extends ChemicalFluid {
         public Source(float thickness, Supplier<FlowingFluid> still, Supplier<FlowingFluid> flowing,
-                      Supplier<Block> block, Supplier<Item> bucket) {
-            super(thickness, still, flowing, block, bucket);
+                      Supplier<Block> block, Supplier<Item> bucket, Supplier<FluidType> type) {
+            super(thickness, still, flowing, block, bucket, type);
         }
 
         @Override

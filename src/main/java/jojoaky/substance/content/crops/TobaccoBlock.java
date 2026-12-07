@@ -1,13 +1,17 @@
 package jojoaky.substance.content.crops;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -36,12 +40,19 @@ import java.util.List;
 
 public class TobaccoBlock extends DoublePlantBlock implements BonemealableBlock, CuttableCrop {
 
+    public static final MapCodec<TobaccoBlock> CODEC = simpleCodec(TobaccoBlock::new);
+
+    @Override
+    public MapCodec<? extends DoublePlantBlock> codec() {
+        return CODEC;
+    }
+
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
     public static final int MAX_AGE = 3;
     public static final int AGE_AFTER_HARVEST = 0;
 
-    private static final ResourceLocation CUT_LOOT_TABLE =
-            new ResourceLocation("substance", "gameplay/tobacco_cut");
+    private static final ResourceKey<LootTable> CUT_LOOT_TABLE =
+            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("substance", "gameplay/tobacco_cut"));
 
     public TobaccoBlock(Properties properties) {
         super(properties);
@@ -87,7 +98,7 @@ public class TobaccoBlock extends DoublePlantBlock implements BonemealableBlock,
         float pitch = 0.9F + level.random.nextFloat() * 0.2F;
         level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0F, pitch);
 
-        LootTable lootTable = level.getServer().getLootData().getLootTable(CUT_LOOT_TABLE);
+        LootTable lootTable = level.getServer().reloadableRegistries().getLootTable(CUT_LOOT_TABLE);
 
         LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
@@ -100,18 +111,16 @@ public class TobaccoBlock extends DoublePlantBlock implements BonemealableBlock,
 
     @Override
     @SuppressWarnings("deprecation")
-    public @NotNull InteractionResult use(BlockState state, Level level, BlockPos pos,
+    public @NotNull ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                           Player player, InteractionHand hand, BlockHitResult hit) {
-        ItemStack stack = player.getItemInHand(hand);
-
         if (!isMature(state) || !stack.is(Items.SHEARS)) {
-            return InteractionResult.PASS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
         if (level instanceof ServerLevel serverLevel) {
             List<ItemStack> drops = cut(state, serverLevel, pos, stack);
 
-            stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
             level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
 
             for (ItemStack drop : drops) {
@@ -119,7 +128,7 @@ public class TobaccoBlock extends DoublePlantBlock implements BonemealableBlock,
             }
         }
 
-        return InteractionResult.SUCCESS;
+        return ItemInteractionResult.SUCCESS;
     }
 
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
@@ -128,7 +137,7 @@ public class TobaccoBlock extends DoublePlantBlock implements BonemealableBlock,
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos,
-                                         BlockState state, boolean isClient) {
+                                         BlockState state) {
         return state.getValue(AGE) < MAX_AGE;
     }
 

@@ -1,49 +1,50 @@
 package jojoaky.substance.client.shader;
 
-import jojoaky.substance.client.mixin.GameRendererAccessor;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.resources.ResourceManager;
+import jojoaky.substance.Config;
+import jojoaky.substance.client.shaders.DreadShader;
+import jojoaky.substance.client.shaders.HallucinationShader;
+import jojoaky.substance.client.shaders.HazeShader;
+import jojoaky.substance.client.shaders.KeenShader;
+import jojoaky.substance.client.shaders.RelaxationShader;
+import jojoaky.substance.client.shaders.SurgeShader;
+import jojoaky.substance.client.shaders.WarpShader;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class PostShaderManager {
+public final class PostShaderManager {
     public static boolean lazyLoadShaders = false;
 
-    private static final List<PostShader> shaders = new ArrayList<>();
+    private static final List<PostShader> SHADERS = List.of(
+            new DreadShader(), new HallucinationShader(), new HazeShader(), new KeenShader(),
+            new RelaxationShader(), new SurgeShader(), new WarpShader()
+    );
 
-    public static void init() {
-        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
-            @Override
-            public ResourceLocation getFabricId() {
-                return new ResourceLocation("substance", "shaders");
-            }
+    private PostShaderManager() {
+    }
 
-            @Override
-            public void onResourceManagerReload(ResourceManager manager) {
-                for (var shader : shaders) {
-                    shader.init();
-                }
+    public static void registerReloadListener(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) manager -> {
+            for (PostShader shader : SHADERS) {
+                shader.reload(Config.get().enableShaderEffects);
             }
         });
     }
 
-    public static void add(PostShader shader) {
-        shaders.add(shader);
-    }
-
-    public static void renderShaders(GameRendererAccessor accessor, float partialTicks, long time, boolean tick) {
-        for (var shader : shaders) {
-            shader.render(accessor, partialTicks, time, tick);
+    public static void renderShaders(DeltaTracker deltaTracker) {
+        float partialTick = deltaTracker.getGameTimeDeltaPartialTick(false);
+        float tickDelta = deltaTracker.getGameTimeDeltaTicks();
+        for (PostShader shader : SHADERS) {
+            shader.render(partialTick, tickDelta);
         }
     }
 
-    public static void resizeShaders(GameRendererAccessor accessor, int width, int height) {
-        for (var shader : shaders) {
-            shader.resize(accessor, width, height);
+    public static void renderAfterFrame(RenderFrameEvent.Post event) {
+        if (Config.get().enableShaderEffects && Config.get().visualEffectsInMenus) {
+            renderShaders(event.getPartialTick());
         }
     }
 }

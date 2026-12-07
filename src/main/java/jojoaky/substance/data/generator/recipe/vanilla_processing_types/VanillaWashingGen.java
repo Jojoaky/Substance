@@ -3,32 +3,36 @@ package jojoaky.substance.data.generator.recipe.vanilla_processing_types;
 import jojoaky.substance.content.flask.ModFlasks;
 import jojoaky.substance.data.generator.recipe.ShapelessRecipeDef;
 import jojoaky.substance.data.generator.recipe.RecipeGeneratorRegistry;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.minecraft.data.recipes.FinishedRecipe;
+import jojoaky.substance.Substance;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
-import java.util.function.Consumer;
+import net.neoforged.neoforge.common.conditions.ICondition;
+
+import java.util.concurrent.CompletableFuture;
 
 import static jojoaky.substance.data.generator.recipe.ShapelessRecipeDef.Operation.CUSTOM_VANILLA_WASHING;
 
-public class VanillaWashingGen extends FabricRecipeProvider {
+public class VanillaWashingGen extends RecipeProvider {
 
-    public VanillaWashingGen(FabricDataOutput output) {
-        super(output);
+    public VanillaWashingGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
     }
 
     @Override
-    public void buildRecipes(Consumer<FinishedRecipe> writer) {
+    public void buildRecipes(RecipeOutput writer) {
         RecipeGeneratorRegistry.SHAPELESS_RECIPES.stream()
                 .filter(def -> def.hasOperation(CUSTOM_VANILLA_WASHING))
                 .forEach(def -> buildRecipe(def, writer));
     }
 
-    private void buildRecipe(ShapelessRecipeDef def, Consumer<FinishedRecipe> writer) {
+    private void buildRecipe(ShapelessRecipeDef def, RecipeOutput writer) {
         ItemStack outputStack = def.getSingleOutputAsItem();
         RecipeResult output = new RecipeResult(outputStack.getItem(), outputStack.getCount());
 
@@ -51,13 +55,8 @@ public class VanillaWashingGen extends FabricRecipeProvider {
 
         builder.requires(ModFlasks.WATER_FLASK);
 
-        Consumer<FinishedRecipe> finalWriter = writer;
-
-        for (var con : def.getConditionsFor(CUSTOM_VANILLA_WASHING)) {
-            finalWriter = withConditions(finalWriter, con);
-        }
-
-        builder.save(finalWriter, def.getRecipeName(CUSTOM_VANILLA_WASHING));
+        builder.save(writer.withConditions(def.getConditionsFor(CUSTOM_VANILLA_WASHING).toArray(ICondition[]::new)),
+                Substance.resource(def.getRecipeName(CUSTOM_VANILLA_WASHING)));
     }
 
     private record RecipeResult(ItemLike item, int count) {}

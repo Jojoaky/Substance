@@ -3,9 +3,7 @@ package jojoaky.substance.client.shader;
 import com.google.gson.JsonSyntaxException;
 import com.mojang.blaze3d.systems.RenderSystem;
 import jojoaky.substance.Substance;
-import jojoaky.substance.client.mixin.GameRendererAccessor;
 import jojoaky.substance.client.mixin.PostChainAccessor;
-import jojoaky.substance.client.mixin.PostPassAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.EffectInstance;
 import net.minecraft.client.renderer.PostChain;
@@ -20,13 +18,17 @@ import static jojoaky.substance.client.shader.PostShaderManager.lazyLoadShaders;
 public class PostShader {
 
     private boolean errorLoading = false;
+    private int width;
+    private int height;
 
     public PostShader(ResourceLocation resource) {
         this.resource = resource;
     }
 
-    public void init() {
-        if (!lazyLoadShaders) load(Minecraft.getInstance());
+    void reload(boolean enabled) {
+        close();
+        errorLoading = false;
+        if (enabled && !lazyLoadShaders) load(Minecraft.getInstance());
     }
 
     private final ResourceLocation resource;
@@ -42,8 +44,7 @@ public class PostShader {
                     minecraft.getMainRenderTarget(),
                     resource
             );
-            postChain.resize(minecraft.getMainRenderTarget().width, minecraft.getMainRenderTarget().height);
-            errorLoading = false;
+            resize(minecraft.getMainRenderTarget().width, minecraft.getMainRenderTarget().height);
         } catch (IOException | JsonSyntaxException ex) {
             Substance.LOGGER.error("Unable to load shader '{}': invalid post chain JSON or missing shader resource", resource, ex);
             errorLoading = true;
@@ -66,15 +67,9 @@ public class PostShader {
         return errorLoading;
     }
 
-    @SuppressWarnings("resource")
     public void setGlobalUniformf(String name, float value) {
-        if (postChain == null) return;
-
-        List<PostPass> passes = ((PostChainAccessor) postChain).substance$getPasses();
-
-        for (PostPass pass : passes) {
-            EffectInstance effect = ((PostPassAccessor) pass).substance$getEffect();
-            effect.safeGetUniform(name).set(value);
+        if (postChain != null) {
+            postChain.setUniform(name, value);
         }
     }
 
@@ -86,24 +81,29 @@ public class PostShader {
 
         for (PostPass pass : passes) {
             if (!pass.getName().equals(passName)) continue;
-            EffectInstance effect = ((PostPassAccessor) pass).substance$getEffect();
+            EffectInstance effect = pass.getEffect();
             effect.safeGetUniform(name).set(value);
         }
     }
 
-    protected boolean shouldRender(GameRendererAccessor accessor) { return true; }
-    protected void onRender(GameRendererAccessor accessor, float partialTicks, long time, boolean tick) {}
-    protected void update(GameRendererAccessor accessor, float partialTicks, long time, boolean tick) {}
+    protected boolean shouldRender() { return true; }
+    protected void onRender(float partialTicks) {}
+    protected void update(float partialTicks) {}
 
-    public void render(GameRendererAccessor accessor, float partialTicks, long time, boolean tick) {
-        update(accessor, partialTicks, time, tick);
+    public void render(float partialTicks, float tickDelta) {
+        update(partialTicks);
 
-        if (shouldRender(accessor)) {
+        if (shouldRender()) {
             if (!isLoaded() && !hasError()) {
-                load(accessor.substance$getMinecraft());
+                load(Minecraft.getInstance());
             }
 
             if (postChain == null) return;
+
+            var target = Minecraft.getInstance().getMainRenderTarget();
+            if (width != target.width || height != target.height) {
+                resize(target.width, target.height);
+            }
 
             RenderSystem.disableBlend();
             RenderSystem.disableDepthTest();
@@ -111,9 +111,10 @@ public class PostShader {
 
             RenderSystem.resetTextureMatrix();
 
-            onRender(accessor, partialTicks, time, tick);
+            onRender(partialTicks);
 
-            postChain.process(partialTicks);
+            postChain.process(tickDelta);
+            target.bindWrite(true);
 
             RenderSystem.depthMask(true);
             RenderSystem.enableDepthTest();
@@ -123,7 +124,9 @@ public class PostShader {
         }
     }
 
-    public void resize(GameRendererAccessor accessor, int width, int height) {
-        if (postChain != null) postChain.resize(width, height);
+    private void resize(int width, int height) {
+        postChain.resize(width, height);
+        this.width = width;
+        this.height = height;
     }
 }

@@ -2,7 +2,7 @@ package jojoaky.substance.mixin;
 
 import jojoaky.substance.content.crops.CuttableCrop;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -24,9 +24,9 @@ public abstract class ShearsDispenseItemBehaviorMixin extends OptionalDispenseIt
             ItemStack shears,
             CallbackInfoReturnable<ItemStack> cir
     ) {
-        ServerLevel level = source.getLevel();
-        BlockPos targetPos = source.getPos().relative(
-                source.getBlockState().getValue(DispenserBlock.FACING)
+        ServerLevel level = source.level();
+        BlockPos targetPos = source.pos().relative(
+                source.state().getValue(DispenserBlock.FACING)
         );
         BlockState targetState = level.getBlockState(targetPos);
 
@@ -39,9 +39,7 @@ public abstract class ShearsDispenseItemBehaviorMixin extends OptionalDispenseIt
         level.gameEvent(null, GameEvent.BLOCK_CHANGE, targetPos);
         setSuccess(true);
 
-        if (shears.hurt(1, level.random, null)) {
-            shears.setCount(0);
-        }
+        shears.hurtAndBreak(1, level, null, ignored -> {});
 
         cir.setReturnValue(shears);
     }

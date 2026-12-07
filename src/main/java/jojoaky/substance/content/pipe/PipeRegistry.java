@@ -1,8 +1,10 @@
 package jojoaky.substance.content.pipe;
 
 import jojoaky.substance.Substance;
-import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
-import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
+import jojoaky.substance.register.ModPipeIngredients;
+import net.neoforged.neoforge.registries.NewRegistryEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import net.neoforged.neoforge.registries.RegistryBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -13,12 +15,10 @@ import org.jetbrains.annotations.Nullable;
 public class PipeRegistry {
 
     public static final ResourceKey<Registry<PipeSmokableItem>> PIPE_DATA_KEY =
-            ResourceKey.createRegistryKey(new ResourceLocation(Substance.MOD_ID, "pipe_smokables"));
+            ResourceKey.createRegistryKey(Substance.resource("pipe_smokables"));
 
     public static final Registry<PipeSmokableItem> PIPE_DATA_REGISTRY =
-            FabricRegistryBuilder.createSimple(PIPE_DATA_KEY)
-                    .attribute(RegistryAttribute.SYNCED)
-                    .buildAndRegister();
+            new RegistryBuilder<>(PIPE_DATA_KEY).sync(true).create();
 
     public static PipeSmokableItem register(PipeSmokableItem entry) {
         ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(entry.item());
@@ -34,6 +34,11 @@ public class PipeRegistry {
         return PIPE_DATA_REGISTRY.get(id);
     }
 
-    public static void initialize() {
+    public static void registerRegistry(NewRegistryEvent event) {
+        event.register(PIPE_DATA_REGISTRY);
+    }
+
+    public static void registerIngredients(RegisterEvent event) {
+        event.register(PIPE_DATA_KEY, helper -> ModPipeIngredients.initialize());
     }
 }

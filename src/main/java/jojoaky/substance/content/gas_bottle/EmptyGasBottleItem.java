@@ -3,7 +3,7 @@ package jojoaky.substance.content.gas_bottle;
 import jojoaky.substance.register.ModItems;
 import jojoaky.substance.util.DispenserHelper;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -36,8 +36,8 @@ public class EmptyGasBottleItem extends Item {
 
         return new ItemStack(
                 state.getValue(BubbleColumnBlock.DRAG_DOWN)
-                        ? ModItems.GAS_BOTTLE_HYDROGEN
-                        : ModItems.GAS_BOTTLE_OXYGEN
+                        ? ModItems.GAS_BOTTLE_HYDROGEN.get()
+                        : ModItems.GAS_BOTTLE_OXYGEN.get()
         );
     }
 
@@ -82,7 +82,7 @@ public class EmptyGasBottleItem extends Item {
             }
         }
 
-        player.awardStat(Stats.ITEM_USED.get(ModItems.GAS_BOTTLE));
+        player.awardStat(Stats.ITEM_USED.get(ModItems.GAS_BOTTLE.get()));
         return InteractionResultHolder.pass(heldStack);
     }
 
@@ -96,14 +96,14 @@ public class EmptyGasBottleItem extends Item {
             BlockPos targetPos = DispenserHelper.getTargetPos(source);
 
             ItemStack filledStack = getFilledBottle(
-                    source.getLevel().getBlockState(targetPos)
+                    source.level().getBlockState(targetPos)
             );
 
             if (filledStack.isEmpty()) {
                 return super.execute(source, stack);
             }
 
-            source.getLevel().playSound(
+            source.level().playSound(
                     null,
                     targetPos,
                     SoundEvents.BOTTLE_FILL,

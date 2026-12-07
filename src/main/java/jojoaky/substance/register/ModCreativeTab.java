@@ -1,25 +1,25 @@
 package jojoaky.substance.register;
 
 import jojoaky.substance.Substance;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
+import jojoaky.substance.content.flask.ModFlasks;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModCreativeTab {
-    public static final ResourceKey<CreativeModeTab> SUSPICIOUS_ITEM_GROUP_KEY = ResourceKey.create(
-            BuiltInRegistries.CREATIVE_MODE_TAB.key(), Substance.resource("item_group")
-    );
-
-    public static final CreativeModeTab SUSPICIOUS_ITEM_GROUP = FabricItemGroup.builder()
-            .icon(() -> new ItemStack(ModItems.BLUE_CRYSTALS))
-            .title(Component.translatable("itemGroup.substance"))
-            .build();
-
-    public static void initialize() {
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, SUSPICIOUS_ITEM_GROUP_KEY, SUSPICIOUS_ITEM_GROUP);
-    }
+    public static final DeferredRegister<CreativeModeTab> REGISTRY =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Substance.MOD_ID);
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SUSPICIOUS_ITEM_GROUP =
+            REGISTRY.register("item_group", () -> CreativeModeTab.builder()
+                    .icon(() -> ModItems.BLUE_CRYSTALS.toStack())
+                    .title(Component.translatable("itemGroup.substance"))
+                    .displayItems((parameters, output) -> {
+                        ModItems.addToCreativeTab(output);
+                        ModFlasks.addToCreativeTab(output);
+                        ModFluids.addToCreativeTab(output);
+                        ModEffects.addToCreativeTab(output);
+                    })
+                    .build());
 }

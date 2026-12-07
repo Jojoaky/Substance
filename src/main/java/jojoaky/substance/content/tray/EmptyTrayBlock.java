@@ -4,7 +4,7 @@ import jojoaky.substance.register.ModTrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -51,16 +51,15 @@ public class EmptyTrayBlock extends Block {
 
     @Override
     @SuppressWarnings("deprecation")
-    public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
+    public @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
                                           Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
-        ItemStack heldStack = player.getItemInHand(hand);
         ModTrays.TrayEntry tray = ModTrays.getForFlask(heldStack.getItem());
-        if (!tryFill(state, level, pos, heldStack)) return InteractionResult.PASS;
+        if (!tryFill(state, level, pos, heldStack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
         if (!level.isClientSide) {
             TrayBlock.replaceFlask(player, hand, tray.emptyFlask());
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     public boolean tryFill(BlockState state, Level level, BlockPos pos, ItemStack stack) {

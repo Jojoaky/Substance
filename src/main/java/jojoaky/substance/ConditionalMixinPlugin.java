@@ -3,7 +3,7 @@ package jojoaky.substance;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.LoadingModList;
 
 import java.util.List;
 import java.util.Set;
@@ -22,7 +22,7 @@ public class ConditionalMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.equals("jojoaky.substance.mixin.HarvesterMovementBehaviourMixin")) {
-            return FabricLoader.getInstance().isModLoaded("create");
+            return LoadingModList.get().getModFileById("create") != null;
         }
         return true;
     }

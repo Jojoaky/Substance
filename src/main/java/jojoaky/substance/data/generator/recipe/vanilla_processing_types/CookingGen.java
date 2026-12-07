@@ -3,25 +3,28 @@ package jojoaky.substance.data.generator.recipe.vanilla_processing_types;
 import jojoaky.substance.content.flask.ModFlasks;
 import jojoaky.substance.data.generator.recipe.RecipeGeneratorRegistry;
 import jojoaky.substance.data.generator.recipe.ShapelessRecipeDef;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.minecraft.data.recipes.FinishedRecipe;
+import jojoaky.substance.Substance;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.ItemLike;
 
-import java.util.function.Consumer;
+import net.neoforged.neoforge.common.conditions.ICondition;
 
-public class CookingGen extends FabricRecipeProvider {
+import java.util.concurrent.CompletableFuture;
 
-    public CookingGen(FabricDataOutput output) {
-        super(output);
+public class CookingGen extends RecipeProvider {
+
+    public CookingGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
     }
 
     @Override
-    public void buildRecipes(Consumer<FinishedRecipe> writer) {
+    public void buildRecipes(RecipeOutput writer) {
         RecipeGeneratorRegistry.SHAPELESS_RECIPES.forEach(def -> {
             if (def.hasOperation(ShapelessRecipeDef.Operation.VANILLA_SMELTING)) {
                 buildSmeltingRecipe(def, writer);
@@ -38,74 +41,55 @@ public class CookingGen extends FabricRecipeProvider {
         });
     }
 
-    private void buildSmeltingRecipe(ShapelessRecipeDef def, Consumer<FinishedRecipe> writer) {
+    private void buildSmeltingRecipe(ShapelessRecipeDef def, RecipeOutput writer) {
         ShapelessRecipeDef.Operation op = ShapelessRecipeDef.Operation.VANILLA_SMELTING;
-        RecipeResult result = getRecipeResult(def);
+        ItemStack result = def.getSingleOutputAsItem();
         Ingredient input = def.getSingleInputAsIngredient();
 
         SimpleCookingRecipeBuilder builder = SimpleCookingRecipeBuilder
-                .smelting(input, RecipeCategory.MISC, result.item, def.getSmeltXP(), def.getSmeltDuration())
+                .smelting(input, RecipeCategory.MISC, result, def.getSmeltXP(), def.getSmeltDuration())
                 .unlockedBy(getHasName(ModFlasks.EMPTY_FLASK), has(ModFlasks.EMPTY_FLASK));
 
-        Consumer<FinishedRecipe> finalWriter = writer;
-        for (var con : def.getConditionsFor(op)) {
-            finalWriter = withConditions(finalWriter, con);
-        }
-        builder.save(finalWriter, def.getRecipeName(op));
+        builder.save(writer.withConditions(def.getConditionsFor(op).toArray(ICondition[]::new)),
+                Substance.resource(def.getRecipeName(op)));
     }
 
-    private void buildBlastingRecipe(ShapelessRecipeDef def, Consumer<FinishedRecipe> writer) {
+    private void buildBlastingRecipe(ShapelessRecipeDef def, RecipeOutput writer) {
         ShapelessRecipeDef.Operation op = ShapelessRecipeDef.Operation.VANILLA_BLASTING;
-        RecipeResult result = getRecipeResult(def);
+        ItemStack result = def.getSingleOutputAsItem();
         Ingredient input = def.getSingleInputAsIngredient();
 
         SimpleCookingRecipeBuilder builder = SimpleCookingRecipeBuilder
-                .blasting(input, RecipeCategory.MISC, result.item, def.getBlastXP(), def.getBlastDuration())
+                .blasting(input, RecipeCategory.MISC, result, def.getBlastXP(), def.getBlastDuration())
                 .unlockedBy(getHasName(ModFlasks.EMPTY_FLASK), has(ModFlasks.EMPTY_FLASK));
 
-        Consumer<FinishedRecipe> finalWriter = writer;
-        for (var con : def.getConditionsFor(op)) {
-            finalWriter = withConditions(finalWriter, con);
-        }
-        builder.save(finalWriter, def.getRecipeName(op));
+        builder.save(writer.withConditions(def.getConditionsFor(op).toArray(ICondition[]::new)),
+                Substance.resource(def.getRecipeName(op)));
     }
 
-    private void buildSmokingRecipe(ShapelessRecipeDef def, Consumer<FinishedRecipe> writer) {
+    private void buildSmokingRecipe(ShapelessRecipeDef def, RecipeOutput writer) {
         ShapelessRecipeDef.Operation op = ShapelessRecipeDef.Operation.VANILLA_SMOKING;
-        RecipeResult result = getRecipeResult(def);
+        ItemStack result = def.getSingleOutputAsItem();
         Ingredient input = def.getSingleInputAsIngredient();
 
         SimpleCookingRecipeBuilder builder = SimpleCookingRecipeBuilder
-                .smoking(input, RecipeCategory.FOOD, result.item, def.getSmokeXP(), def.getSmokeDuration())
+                .smoking(input, RecipeCategory.FOOD, result, def.getSmokeXP(), def.getSmokeDuration())
                 .unlockedBy(getHasName(ModFlasks.EMPTY_FLASK), has(ModFlasks.EMPTY_FLASK));
 
-        Consumer<FinishedRecipe> finalWriter = writer;
-        for (var con : def.getConditionsFor(op)) {
-            finalWriter = withConditions(finalWriter, con);
-        }
-        builder.save(finalWriter, def.getRecipeName(op));
+        builder.save(writer.withConditions(def.getConditionsFor(op).toArray(ICondition[]::new)),
+                Substance.resource(def.getRecipeName(op)));
     }
 
-    private void buildCampfireRecipe(ShapelessRecipeDef def, Consumer<FinishedRecipe> writer) {
+    private void buildCampfireRecipe(ShapelessRecipeDef def, RecipeOutput writer) {
         ShapelessRecipeDef.Operation op = ShapelessRecipeDef.Operation.VANILLA_CAMPFIRE_COOKING;
-        RecipeResult result = getRecipeResult(def);
+        ItemStack result = def.getSingleOutputAsItem();
         Ingredient input = def.getSingleInputAsIngredient();
 
         SimpleCookingRecipeBuilder builder = SimpleCookingRecipeBuilder
-                .campfireCooking(input, RecipeCategory.FOOD, result.item, def.getCampfireXP(), def.getCampfireDuration())
+                .campfireCooking(input, RecipeCategory.FOOD, result, def.getCampfireXP(), def.getCampfireDuration())
                 .unlockedBy(getHasName(ModFlasks.EMPTY_FLASK), has(ModFlasks.EMPTY_FLASK));
 
-        Consumer<FinishedRecipe> finalWriter = writer;
-        for (var con : def.getConditionsFor(op)) {
-            finalWriter = withConditions(finalWriter, con);
-        }
-        builder.save(finalWriter, def.getRecipeName(op));
+        builder.save(writer.withConditions(def.getConditionsFor(op).toArray(ICondition[]::new)),
+                Substance.resource(def.getRecipeName(op)));
     }
-
-    private RecipeResult getRecipeResult(ShapelessRecipeDef def) {
-        ItemStack outputStack = def.getSingleOutputAsItem();
-        return new RecipeResult(outputStack.getItem(), outputStack.getCount());
-    }
-
-    private record RecipeResult(ItemLike item, int count) {}
 }

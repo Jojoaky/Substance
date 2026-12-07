@@ -1,23 +1,36 @@
 package jojoaky.substance.content.consumable.framework;
 
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
+import com.mojang.serialization.Codec;
+import jojoaky.substance.Substance;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.item.component.CustomData;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
 import java.util.function.ToIntFunction;
 
 public class ConsumptionDurabilityStrategy implements DurabilityStrategy {
+    public static final DeferredRegister.DataComponents COMPONENTS =
+            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Substance.MOD_ID);
+
+    private static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CONSUMPTION =
+            COMPONENTS.registerComponentType("consumption", builder -> builder
+                    .persistent(Codec.intRange(0, Integer.MAX_VALUE))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
     private static final String DAMAGE_KEY = "consumption";
     private final ToIntFunction<ItemStack> maxDurabilityProvider;
 
@@ -79,7 +92,7 @@ public class ConsumptionDurabilityStrategy implements DurabilityStrategy {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag isAdvanced) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag isAdvanced) {
         if (isAdvanced.isAdvanced()) {
             if (getCustomDamage(stack) > 0) {
                 tooltipComponents.add(Component.translatable(
@@ -92,13 +105,12 @@ public class ConsumptionDurabilityStrategy implements DurabilityStrategy {
     }
 
     @Override
-    public boolean allowNbtUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
+    public boolean ignoreComponentChangesForReequip() {
         return true;
     }
 
     private boolean isUnbreakable(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        return tag != null && tag.getBoolean("Unbreakable");
+        return stack.has(DataComponents.UNBREAKABLE);
     }
 
     private int getConsumeDurability(ItemStack stack) {
@@ -106,21 +118,28 @@ public class ConsumptionDurabilityStrategy implements DurabilityStrategy {
     }
 
     private int getCustomDamage(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        return tag != null ? tag.getInt(DAMAGE_KEY) : 0;
+        Integer damage = stack.get(CONSUMPTION.get());
+        if (damage != null) {
+            return damage;
+        }
+        CustomData legacy = stack.get(DataComponents.CUSTOM_DATA);
+        return legacy != null ? legacy.copyTag().getInt(DAMAGE_KEY) : 0;
     }
 
     private void setCustomDamage(ItemStack stack, int damage, int maxDurability) {
-        stack.getOrCreateTag().putInt(DAMAGE_KEY, Mth.clamp(damage, 0, maxDurability));
+        stack.set(CONSUMPTION.get(), Mth.clamp(damage, 0, maxDurability));
+        clearLegacyDurability(stack);
     }
 
     private void clearDurability(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        if (tag != null) {
-            tag.remove(DAMAGE_KEY);
-            if (tag.isEmpty()) {
-                stack.setTag(null);
-            }
+        stack.remove(CONSUMPTION.get());
+        clearLegacyDurability(stack);
+    }
+
+    private void clearLegacyDurability(ItemStack stack) {
+        CustomData legacy = stack.get(DataComponents.CUSTOM_DATA);
+        if (legacy != null && legacy.contains(DAMAGE_KEY)) {
+            CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.remove(DAMAGE_KEY));
         }
     }
 }

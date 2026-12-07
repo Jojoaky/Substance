@@ -23,7 +23,7 @@ public final class SniffAnimation {
 
     public static void applyFirstPerson(PoseStack poseStack, LivingEntity entity, float partialTick) {
         float elapsed = ItemUseAnimation.elapsedTicks(entity, partialTick);
-        float blend = ItemUseAnimation.poseBlend(elapsed, entity.getUseItem().getUseDuration(), TRANSITION_TICKS);
+        float blend = ItemUseAnimation.poseBlend(elapsed, entity.getUseItem().getUseDuration(entity), TRANSITION_TICKS);
         float sniff = sniffPulse(elapsed) * blend;
         int side = ItemUseAnimation.usedArm(entity) == HumanoidArm.RIGHT ? 1 : -1;
 
@@ -39,7 +39,7 @@ public final class SniffAnimation {
             ModelPart arm, ModelPart head, LivingEntity entity, float partialTick
     ) {
         float elapsed = ItemUseAnimation.elapsedTicks(entity, partialTick);
-        float blend = ItemUseAnimation.poseBlend(elapsed, entity.getUseItem().getUseDuration(), TRANSITION_TICKS);
+        float blend = ItemUseAnimation.poseBlend(elapsed, entity.getUseItem().getUseDuration(entity), TRANSITION_TICKS);
         float sniff = sniffPulse(elapsed);
         int side = ItemUseAnimation.usedArm(entity) == HumanoidArm.RIGHT ? 1 : -1;
 

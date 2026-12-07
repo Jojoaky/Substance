@@ -1,18 +1,18 @@
 package jojoaky.substance.content.mob.equipment;
 
 import jojoaky.substance.Substance;
-import jojoaky.substance.mixin.LootContextRegisterInvoker;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.packs.PackType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -22,21 +22,13 @@ import java.util.Set;
 public final class MobEquipmentRegistry {
     public static final String DIRECTORY = "mob_equipment";
 
-    public static final LootContextParamSet MOB_EQUIPMENT_LOOT_PARAMS = LootContextRegisterInvoker.invokeRegister(
-            Substance.resource("equipment").toString(),
-            builder -> builder
-                    .required(LootContextParams.THIS_ENTITY)
-                    .required(LootContextParams.ORIGIN)
-    );
-
     private static volatile List<MobEquipment> EQUIPMENT_DEFINITIONS = List.of();
 
     private MobEquipmentRegistry() {
     }
 
-    public static void initialize() {
-        ResourceManagerHelper.get(PackType.SERVER_DATA)
-                .registerReloadListener(new MobEquipmentReloadListener(MobEquipmentRegistry::replaceDefinitions));
+    public static void registerReloadListener(AddReloadListenerEvent event) {
+        event.addListener(new MobEquipmentReloadListener(MobEquipmentRegistry::replaceDefinitions));
     }
 
     public static void applyRandomEquipment(Mob mob) {
@@ -75,11 +67,11 @@ public final class MobEquipmentRegistry {
     }
 
     private static List<ItemStack> generateItems(ServerLevel level, Mob mob, ResourceLocation lootTableId) {
-        LootTable lootTable = level.getServer().getLootData().getLootTable(lootTableId);
+        LootTable lootTable = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, lootTableId));
         LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.THIS_ENTITY, mob)
                 .withParameter(LootContextParams.ORIGIN, mob.position())
-                .create(MOB_EQUIPMENT_LOOT_PARAMS);
+                .create(LootContextParamSets.EQUIPMENT);
         return lootTable.getRandomItems(params);
     }
 

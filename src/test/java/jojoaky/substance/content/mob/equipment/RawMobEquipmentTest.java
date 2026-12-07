@@ -11,9 +11,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RawMobEquipmentTest {
     private static RawMobEquipment parse(String json) {
-        return RawMobEquipment.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString(json)).getOrThrow(false, message -> {
-            throw new AssertionError(message);
-        });
+        return RawMobEquipment.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString(json))
+                .getOrThrow(AssertionError::new);
     }
 
     @Test
@@ -53,6 +52,6 @@ class RawMobEquipmentTest {
                 }
                 """);
 
-        assertTrue(definition.toMobEquipment(new ResourceLocation("substance", "illagers")).isEmpty());
+        assertTrue(definition.toMobEquipment(ResourceLocation.fromNamespaceAndPath("substance", "illagers")).isEmpty());
     }
 }

@@ -12,7 +12,7 @@ import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Items;
 
 public class Trades {
-    public static ResourceLocation piglinTable = new ResourceLocation("minecraft", "gameplay/piglin_bartering");
+    public static ResourceLocation piglinTable = ResourceLocation.withDefaultNamespace("gameplay/piglin_bartering");
 
     public static void initialize() {
         DatapatchRegistry.accept(
@@ -63,7 +63,7 @@ public class Trades {
                 VillagerTradeDef.named("cleric_methanol_flask", VillagerProfession.CLERIC, 1)
                         .buys(Items.EMERALD, 4)
                         .secondaryCost(ModFlasks.EMPTY_FLASK, 4)
-                        .sells(ModFluids.METHANOL_FLASK, 1)
+                        .sells(ModFluids.METHANOL_FLASK.get(), 1)
                         .xp(2)
                         .maxUses(5),
 

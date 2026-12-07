@@ -1,7 +1,7 @@
 package jojoaky.substance.util;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.world.InteractionResult;
@@ -31,7 +31,7 @@ public final class DispenserHelper {
         for (int i = 0; i < dispenser.getContainerSize(); i++) {
             ItemStack existing = dispenser.getItem(i);
 
-            if (!ItemStack.isSameItemSameTags(existing, remaining)) {
+            if (!ItemStack.isSameItemSameComponents(existing, remaining)) {
                 continue;
             }
 
@@ -105,7 +105,7 @@ public final class DispenserHelper {
             return filledStack;
         }
 
-        ItemStack remainder = insert(source.getEntity(), filledStack);
+        ItemStack remainder = insert(source.blockEntity(), filledStack);
 
         if (!remainder.isEmpty()) {
             defaultBehavior.dispense(source, remainder);
@@ -115,14 +115,14 @@ public final class DispenserHelper {
     }
 
     public static BlockPos getTargetPos(BlockSource source) {
-        return source.getPos().relative(
-                source.getBlockState().getValue(DispenserBlock.FACING)
+        return source.pos().relative(
+                source.state().getValue(DispenserBlock.FACING)
         );
     }
 
     public static Vec3 getFacePos(BlockSource source) {
-        Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);
-        return Vec3.atCenterOf(source.getPos()).add(
+        Direction facing = source.state().getValue(DispenserBlock.FACING);
+        return Vec3.atCenterOf(source.pos()).add(
                 facing.getStepX() * 0.5,
                 facing.getStepY() * 0.5,
                 facing.getStepZ() * 0.5
@@ -130,13 +130,13 @@ public final class DispenserHelper {
     }
 
     public static Vec3 getDirection(BlockSource source) {
-        Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);
+        Direction facing = source.state().getValue(DispenserBlock.FACING);
         return new Vec3(facing.getStepX(), facing.getStepY(), facing.getStepZ());
     }
 
     public static InteractionResult placeBlock(BlockSource source, ItemStack stack) {
-        Level level = source.getLevel();
-        Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);
+        Level level = source.level();
+        Direction facing = source.state().getValue(DispenserBlock.FACING);
         BlockPos targetPos = DispenserHelper.getTargetPos(source);
 
         if (!(stack.getItem() instanceof BlockItem blockItem)) {

@@ -5,80 +5,41 @@ import jojoaky.substance.content.crops.ChiliCropBlock;
 import jojoaky.substance.content.crops.EphedraCropBlock;
 import jojoaky.substance.content.crops.LargeHerbBlock;
 import jojoaky.substance.content.crops.TobaccoBlock;
-import jojoaky.substance.content.tray.EmptyTrayBlock;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-
-import java.lang.reflect.Constructor;
-
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
 public class ModBlocks {
-    public static Block register(Block block, String name, boolean shouldRegisterItem) {
-        ResourceLocation id = Substance.resource(name);
-
-        if (shouldRegisterItem) {
-            BlockItem blockItem = new BlockItem(block, new Item.Properties());
-            Registry.register(BuiltInRegistries.ITEM, id, blockItem);
-        }
-
-        return Registry.register(BuiltInRegistries.BLOCK, id, block);
-    }
-
-    public static final Block LARGE_HERB = register(
-            new LargeHerbBlock(
+    public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(Substance.MOD_ID);
+    public static final DeferredBlock<LargeHerbBlock> LARGE_HERB = REGISTRY.register("large_herb", () -> new LargeHerbBlock(
                     BlockBehaviour.Properties.of()
                             .sound(SoundType.GRASS)
                             .noCollission()
                             .instabreak()
                             .offsetType(BlockBehaviour.OffsetType.XZ)
                             .ignitedByLava()
-            ),
-            "large_herb",
-            false
-    );
+    ));
 
-    public static final Block EPHEDRA_CROP = register(
-            new EphedraCropBlock(
+    public static final DeferredBlock<EphedraCropBlock> EPHEDRA_CROP = REGISTRY.register("ephedra", () -> new EphedraCropBlock(
                     BlockBehaviour.Properties.of()
                             .sound(SoundType.CROP)
                             .noCollission()
                             .instabreak()
-            ),
-            "ephedra",
-            false
-    );
+    ));
 
-    public static final Block CHILI_CROP = register(
-            new ChiliCropBlock(
+    public static final DeferredBlock<ChiliCropBlock> CHILI_CROP = REGISTRY.register("chili", () -> new ChiliCropBlock(
                     BlockBehaviour.Properties.of()
                             .sound(SoundType.CROP)
                             .noCollission()
                             .instabreak()
-            ),
-            "chili",
-            false
-    );
+    ));
 
-    public static final Block TOBACCO = register(
-            new TobaccoBlock(
+    public static final DeferredBlock<TobaccoBlock> TOBACCO = REGISTRY.register("tobacco", () -> new TobaccoBlock(
                     BlockBehaviour.Properties.of()
                             .sound(SoundType.GRASS)
                             .noCollission()
                             .instabreak()
                             .offsetType(BlockBehaviour.OffsetType.XZ)
                             .ignitedByLava()
-            ),
-            "tobacco",
-            false
-    );
-
-    public static void initialize() {
-    }
+    ));
 }

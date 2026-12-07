@@ -5,35 +5,20 @@ import jojoaky.substance.content.flask.FilledFlaskItem;
 import jojoaky.substance.content.flask.ModFlasks;
 import jojoaky.substance.register.ModFluids;
 import jojoaky.substance.register.ModItems;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
-import net.minecraft.data.models.BlockModelGenerators;
-import net.minecraft.data.models.ItemModelGenerators;
-import net.minecraft.data.models.blockstates.MultiVariantGenerator;
-import net.minecraft.data.models.blockstates.Variant;
-import net.minecraft.data.models.blockstates.VariantProperties;
-import net.minecraft.data.models.model.ModelTemplate;
-import net.minecraft.data.models.model.ModelTemplates;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
-import java.util.Optional;
+public class ModelProvider extends BlockStateProvider {
+    private static final ResourceLocation CHEMICAL_BUCKET_TEMPLATE = Substance.resource("item/_template_bucket");
+    private static final ResourceLocation CHEMICAL_FLASK_TEMPLATE = Substance.resource("item/_template_flask");
 
-public class ModelProvider extends FabricModelProvider {
-
-    private static final ModelTemplate CHEMICAL_BUCKET_TEMPLATE =
-            new ModelTemplate(
-                    Optional.of(Substance.resource("item/_template_bucket")),
-                    Optional.empty()
-            );
-
-    private static final ModelTemplate CHEMICAL_FLASK_TEMPLATE =
-            new ModelTemplate(
-                    Optional.of(Substance.resource("item/_template_flask")),
-                    Optional.empty()
-            );
-
-    public static final Item[] SIMPLE_MODEL_ITEMS = {
+    private static final ItemLike[] SIMPLE_MODEL_ITEMS = {
             ModItems.TRAY,
             ModItems.WHITE_OIL_TRAY,
             ModItems.BLUE_OIL_TRAY,
@@ -64,46 +49,31 @@ public class ModelProvider extends FabricModelProvider {
             ModItems.BLUE_CRYSTALS,
     };
 
-    public ModelProvider(FabricDataOutput output) {
-        super(output);
+    public ModelProvider(PackOutput output, ExistingFileHelper existingFiles) {
+        super(output, Substance.MOD_ID, existingFiles);
     }
 
     @Override
-    public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
-        // Fluids
+    protected void registerStatesAndModels() {
+        ModelFile air = new ModelFile.UncheckedModelFile(ResourceLocation.withDefaultNamespace("block/air"));
         for (ModFluids.ChemicalFluidSet fluid : ModFluids.ALL_FLUIDS) {
-            blockModelGenerators.blockStateOutput.accept(
-                    MultiVariantGenerator.multiVariant(
-                            fluid.block(),
-                            Variant.variant().with(VariantProperties.MODEL,
-                                    new ResourceLocation("minecraft", "block/air"))
-                    )
-            );
+            simpleBlock(fluid.block(), air);
+            inherit(fluid.bucket(), CHEMICAL_BUCKET_TEMPLATE);
+        }
+
+        for (ItemLike item : SIMPLE_MODEL_ITEMS) {
+            itemModels().basicItem(item.asItem());
+        }
+
+        for (ModFlasks.FlaskEntry entry : ModFlasks.ALL_FLASK_ENTRIES) {
+            FilledFlaskItem flask = entry.flask();
+            if (!flask.useCustomModel) {
+                inherit(flask, CHEMICAL_FLASK_TEMPLATE);
+            }
         }
     }
 
-    @Override
-    public void generateItemModels(ItemModelGenerators itemModelGenerators) {
-        // Basic flat items
-        for (Item item : SIMPLE_MODEL_ITEMS) {
-            itemModelGenerators.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
-        }
-
-        // Buckets
-        for (ModFluids.ChemicalFluidSet fluid : ModFluids.ALL_FLUIDS) {
-            itemModelGenerators.generateFlatItem(
-                    fluid.bucket(),
-                    CHEMICAL_BUCKET_TEMPLATE
-            );
-        }
-
-        // Flasks
-        for (FilledFlaskItem flaskEntry: ModFlasks.ALL_FLASK_ENTRIES.stream().map(e -> e.flask()).toList()) {
-            if (flaskEntry.useCustomModel) continue;
-            itemModelGenerators.generateFlatItem(
-                    flaskEntry,
-                    CHEMICAL_FLASK_TEMPLATE
-            );
-        }
+    private void inherit(Item item, ResourceLocation parent) {
+        itemModels().withExistingParent(BuiltInRegistries.ITEM.getKey(item).getPath(), parent);
     }
 }

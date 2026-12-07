@@ -5,131 +5,113 @@ import jojoaky.substance.content.effects.KeenEffect;
 import jojoaky.substance.content.effects.RelaxationEffect;
 import jojoaky.substance.content.effects.SurgeEffect;
 import jojoaky.substance.content.effects.VisualMobEffect;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.PotionBrewing;
-import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
+import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class ModEffects {
+    public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, Substance.MOD_ID);
+    public static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(Registries.POTION, Substance.MOD_ID);
+
     public record PotionSet(
-            MobEffect effect,
-            Potion basePotion,
-            Potion longPotion,
-            Potion strongPotion,
-            int       color
+            Holder<MobEffect> effect,
+            Holder<Potion> basePotion,
+            Holder<Potion> longPotion,
+            Holder<Potion> strongPotion
     ) {}
 
     // Generic - visual: delayed visuals, fainting
-    public static final MobEffect HAZE         = registerEffect("haze",         MobEffectCategory.NEUTRAL,    0xffccddff);
+    public static final DeferredHolder<MobEffect, MobEffect> HAZE         = registerEffect("haze",         MobEffectCategory.NEUTRAL,    0xffccddff);
     // Generic - visual: slight hallucinations, effects
-    public static final MobEffect WARP         = registerEffect("warp",         MobEffectCategory.NEUTRAL,    0xffaa88ff);
+    public static final DeferredHolder<MobEffect, MobEffect> WARP         = registerEffect("warp",         MobEffectCategory.NEUTRAL,    0xffaa88ff);
 
-    // Alcohol -> visual: - / effect: smoothed / delayed inputs
-    //public static final MobEffect STAGGER      = registerEffect("stagger",      MobEffectCategory.HARMFUL,    0xffddaa55);
     // Tobacco -> visual: tunnel vision, gray / effect: haste
-    public static final KeenEffect KEEN = registerEffect(
-            "keen", new KeenEffect(MobEffectCategory.BENEFICIAL, 0xffeecc88)
+    public static final DeferredHolder<MobEffect, KeenEffect> KEEN = EFFECTS.register("keen", () -> new KeenEffect(MobEffectCategory.BENEFICIAL, 0xffeecc88)
     );
     // Herbs -> visual: warmth, blur / effect: peace
-    public static final RelaxationEffect RELAXATION = registerEffect(
-            "relaxation", new RelaxationEffect(MobEffectCategory.BENEFICIAL, 0xffd9c27a)
+    public static final DeferredHolder<MobEffect, RelaxationEffect> RELAXATION = EFFECTS.register("relaxation", () -> new RelaxationEffect(MobEffectCategory.BENEFICIAL, 0xffd9c27a)
     );
     // Crystals -> visual: rush / effect: speed?
-    public static final SurgeEffect SURGE = registerEffect(
-            "surge",
-            new SurgeEffect(MobEffectCategory.BENEFICIAL, 0xffffee44)
+    public static final DeferredHolder<MobEffect, SurgeEffect> SURGE = EFFECTS.register("surge", () -> new SurgeEffect(MobEffectCategory.BENEFICIAL, 0xffffee44)
     );
     // Shrooms -> visual: fake entities / effect: peace?
-    public static final MobEffect HALLUCINATION= registerEffect("hallucination",MobEffectCategory.NEUTRAL,    0xffcc44cc);
+    public static final DeferredHolder<MobEffect, MobEffect> HALLUCINATION= registerEffect("hallucination",MobEffectCategory.NEUTRAL,    0xffcc44cc);
     // Shrooms -> visual: dark, horror / effect: ?
-    public static final MobEffect DREAD        = registerEffect("dread",        MobEffectCategory.HARMFUL,    0xff223344);
+    public static final DeferredHolder<MobEffect, MobEffect> DREAD        = registerEffect("dread",        MobEffectCategory.HARMFUL,    0xff223344);
 
-    public static final List<PotionSet> ALL_POTIONS = new ArrayList<>();
+    private static final List<PotionSet> ALL_POTIONS = new ArrayList<>();
 
     public static final PotionSet HAZE_POTIONS          = registerPotionSet("haze",          HAZE,          600, 1800, 300, 1);
     public static final PotionSet WARP_POTIONS          = registerPotionSet("warp",          WARP,          600, 1800, 300, 1);
     public static final PotionSet DREAD_POTIONS         = registerPotionSet("dread",         DREAD,         600, 1800, 300, 1);
-    //public static final PotionSet STAGGER_POTIONS       = registerPotionSet("stagger",       STAGGER,       600, 1800, 300, 1);
     public static final PotionSet KEEN_POTIONS          = registerPotionSet("keen",          KEEN,          600, 1800, 300, 1);
     public static final PotionSet RELAXATION_POTIONS    = registerPotionSet("relaxation",    RELAXATION,    600, 1800, 300, 1);
     public static final PotionSet SURGE_POTIONS         = registerPotionSet("surge",         SURGE,         600, 1800, 300, 1);
     public static final PotionSet HALLUCINATION_POTIONS = registerPotionSet("hallucination", HALLUCINATION, 600, 1800, 300, 1);
 
-    private static MobEffect registerEffect(String name, MobEffectCategory category, int color) {
-        return registerEffect(name, new VisualMobEffect(category, color));
-    }
-
-    private static <T extends MobEffect> T registerEffect(String name, T effect) {
-        Registry.registerForHolder(
-                BuiltInRegistries.MOB_EFFECT,
-                Substance.resource(name),
-                effect
-        );
-        return effect;
+    private static DeferredHolder<MobEffect, MobEffect> registerEffect(String name, MobEffectCategory category, int color) {
+        return EFFECTS.register(name, () -> new VisualMobEffect(category, color));
     }
 
     private static PotionSet registerPotionSet(
             String   name,
-            MobEffect effect,
+            Holder<MobEffect> effect,
             int      baseDuration,
             int      longDuration,
             int      strongDuration,
             int      strongAmplifier
     ) {
-        Potion basePotion   = registerPotion(name, name,           effect, baseDuration,   0);
-        Potion longPotion   = registerPotion(name, name + "_long", effect, longDuration,   0);
-        Potion strongPotion = registerPotion(name, name + "_strong", effect, strongDuration, strongAmplifier);
+        Holder<Potion> basePotion   = registerPotion(name, name,           effect, baseDuration,   0);
+        Holder<Potion> longPotion   = registerPotion(name, name + "_long", effect, longDuration,   0);
+        Holder<Potion> strongPotion = registerPotion(name, name + "_strong", effect, strongDuration, strongAmplifier);
 
-        PotionSet set = new PotionSet(effect, basePotion, longPotion, strongPotion, effect.getColor());
+        PotionSet set = new PotionSet(effect, basePotion, longPotion, strongPotion);
         ALL_POTIONS.add(set);
         return set;
     }
 
-    private static Potion registerPotion(String effectName, String registryName, MobEffect effect, int duration, int amplifier) {
-        return Registry.register(
-                BuiltInRegistries.POTION,
-                Substance.resource(registryName + "_potion"),
-                new Potion(effectName, new MobEffectInstance(effect, duration, amplifier))
-        );
+    private static Holder<Potion> registerPotion(String effectName, String registryName,
+                                                  Holder<MobEffect> effect, int duration, int amplifier) {
+        return POTIONS.register(registryName + "_potion",
+                () -> new Potion(effectName, new MobEffectInstance(effect, duration, amplifier)));
     }
 
-    public static void initialize() {
-        registerBrewingRecipes();
-
-        ItemGroupEvents.modifyEntriesEvent(ModCreativeTab.SUSPICIOUS_ITEM_GROUP_KEY)
-                .register(entries -> {
-                    for (PotionSet set : ALL_POTIONS) {
-                        entries.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), set.basePotion));
-                    }
-                });
+    static void addToCreativeTab(CreativeModeTab.Output output) {
+        for (PotionSet set : ALL_POTIONS) {
+            output.accept(PotionContents.createItemStack(Items.POTION, set.basePotion()));
+        }
     }
 
-    private static void registerBrewingRecipes() {
-        registerBrewingRecipes(HAZE_POTIONS,          Items.FERMENTED_SPIDER_EYE);
-        registerBrewingRecipes(WARP_POTIONS,          ModItems.CYANIDE);
-        registerBrewingRecipes(DREAD_POTIONS,         Items.SCULK);
-        //registerBrewingRecipes(STAGGER_POTIONS,       Items.HONEYCOMB);
-        registerBrewingRecipes(KEEN_POTIONS,          ModItems.DRIED_TOBACCO_LEAF);
-        registerBrewingRecipes(RELAXATION_POTIONS,    ModItems.HERB_BUD);
-        registerBrewingRecipes(SURGE_POTIONS,         ModItems.WHITE_CRYSTALS);
-        registerBrewingRecipes(HALLUCINATION_POTIONS, Items.RED_MUSHROOM);
+    public static void registerBrewingRecipes(RegisterBrewingRecipesEvent event) {
+        PotionBrewing.Builder builder = event.getBuilder();
+        registerBrewingRecipes(builder, HAZE_POTIONS,          Items.FERMENTED_SPIDER_EYE);
+        registerBrewingRecipes(builder, WARP_POTIONS,          ModItems.CYANIDE.get());
+        registerBrewingRecipes(builder, DREAD_POTIONS,         Items.SCULK);
+        registerBrewingRecipes(builder, KEEN_POTIONS,          ModItems.DRIED_TOBACCO_LEAF.get());
+        registerBrewingRecipes(builder, RELAXATION_POTIONS,    ModItems.HERB_BUD.get());
+        registerBrewingRecipes(builder, SURGE_POTIONS,         ModItems.WHITE_CRYSTALS.get());
+        registerBrewingRecipes(builder, HALLUCINATION_POTIONS, Items.RED_MUSHROOM);
     }
 
-    private static void registerBrewingRecipes(PotionSet set, Item baseIngredient) {
-        PotionBrewing.addMix(Potions.AWKWARD, baseIngredient,   set.basePotion);
-        PotionBrewing.addMix(set.basePotion, Items.REDSTONE, set.longPotion);
-        PotionBrewing.addMix(set.basePotion, Items.GLOWSTONE_DUST, set.strongPotion);
+    private static void registerBrewingRecipes(PotionBrewing.Builder builder, PotionSet set, Item baseIngredient) {
+        builder.addMix(Potions.AWKWARD, baseIngredient,   set.basePotion);
+        builder.addMix(set.basePotion, Items.REDSTONE, set.longPotion);
+        builder.addMix(set.basePotion, Items.GLOWSTONE_DUST, set.strongPotion);
     }
 }

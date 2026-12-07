@@ -2,8 +2,11 @@ package jojoaky.substance.data.generator.recipe;
 
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import jojoaky.substance.content.flask.FilledFlaskItem;
-import net.fabricmc.fabric.api.resource.conditions.v1.ConditionJsonProvider;
-import net.fabricmc.fabric.api.resource.conditions.v1.DefaultResourceConditions;
+import net.neoforged.neoforge.common.conditions.AndCondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
+import net.neoforged.neoforge.common.conditions.NotCondition;
+import net.neoforged.neoforge.common.conditions.OrCondition;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -96,8 +99,8 @@ public final class ShapelessRecipeDef implements RecipeDef {
     private final Set<Operation> operations = EnumSet.noneOf(Operation.class);
     private final Map<Operation, String> nameOverrides = new EnumMap<>(Operation.class);
 
-    private final List<ConditionJsonProvider> globalConditions = new ArrayList<>();
-    private final Map<Operation, List<ConditionJsonProvider>> specificConditions = new EnumMap<>(Operation.class);
+    private final List<ICondition> globalConditions = new ArrayList<>();
+    private final Map<Operation, List<ICondition>> specificConditions = new EnumMap<>(Operation.class);
 
     private int blastDuration = 100;
     private float blastXP = 0;
@@ -112,8 +115,8 @@ public final class ShapelessRecipeDef implements RecipeDef {
     private HeatCondition compactingHeat = HeatCondition.NONE;
 
     public record TagInput(TagKey<Item> tag, int count) {}
-    public record FluidInput(Fluid fluid, long amount) {}
-    public record FluidOutput(Fluid fluid, long amount) {}
+    public record FluidInput(Fluid fluid, int amount) {}
+    public record FluidOutput(Fluid fluid, int amount) {}
     public record RandomItemOutput(ItemStack stack, float chance) {}
 
     private ShapelessRecipeDef(String name) { this.name = name; }
@@ -142,7 +145,7 @@ public final class ShapelessRecipeDef implements RecipeDef {
         return this;
     }
 
-    public ShapelessRecipeDef require(Fluid fluid, long amount) {
+    public ShapelessRecipeDef require(Fluid fluid, int amount) {
         this.fluidInputs.add(new FluidInput(fluid, amount));
         return this;
     }
@@ -164,7 +167,7 @@ public final class ShapelessRecipeDef implements RecipeDef {
         return this;
     }
 
-    public ShapelessRecipeDef output(Fluid fluid, long amount) {
+    public ShapelessRecipeDef output(Fluid fluid, int amount) {
         this.fluidOutputs.add(new FluidOutput(fluid, amount));
         return this;
     }
@@ -324,7 +327,7 @@ public final class ShapelessRecipeDef implements RecipeDef {
 
     // Conditions
 
-    public ShapelessRecipeDef condition(ConditionJsonProvider condition, Operation... ops) {
+    public ShapelessRecipeDef condition(ICondition condition, Operation... ops) {
         if (ops == null || ops.length == 0) {
             this.globalConditions.add(condition);
         } else {
@@ -335,8 +338,8 @@ public final class ShapelessRecipeDef implements RecipeDef {
         return this;
     }
 
-    public List<ConditionJsonProvider> getConditionsFor(Operation op) {
-        List<ConditionJsonProvider> allConditions = new ArrayList<>(globalConditions);
+    public List<ICondition> getConditionsFor(Operation op) {
+        List<ICondition> allConditions = new ArrayList<>(globalConditions);
         allConditions.addAll(specificConditions.getOrDefault(op, Collections.emptyList()));
         return allConditions;
     }
@@ -493,25 +496,25 @@ public final class ShapelessRecipeDef implements RecipeDef {
 
 
     public ShapelessRecipeDef requireModLoaded(String modId, Operation... ops) {
-        return this.condition(DefaultResourceConditions.allModsLoaded(modId), ops);
+        return this.condition(new ModLoadedCondition(modId), ops);
     }
 
     public ShapelessRecipeDef requireModNotLoaded(String modId, Operation... ops) {
-        return this.condition(DefaultResourceConditions.not(DefaultResourceConditions.allModsLoaded(modId)), ops);
+        return this.condition(new NotCondition(new ModLoadedCondition(modId)), ops);
     }
 
     public ShapelessRecipeDef requireAllModsLoaded(List<String> modIds, Operation... ops) {
-        return this.condition(DefaultResourceConditions.allModsLoaded(modIds.toArray(new String[0])), ops);
+        return this.condition(new AndCondition(modIds.stream().<ICondition>map(ModLoadedCondition::new).toList()), ops);
     }
 
     public ShapelessRecipeDef requireAnyModLoaded(List<String> modIds, Operation... ops) {
-        return this.condition(DefaultResourceConditions.anyModLoaded(modIds.toArray(new String[0])), ops);
+        return this.condition(new OrCondition(modIds.stream().<ICondition>map(ModLoadedCondition::new).toList()), ops);
     }
 
     public ShapelessRecipeDef requireNoModsLoaded(List<String> modIds, Operation... ops) {
         return this.condition(
-                DefaultResourceConditions.not(
-                        DefaultResourceConditions.anyModLoaded(modIds.toArray(new String[0]))
+                new NotCondition(
+                        new OrCondition(modIds.stream().<ICondition>map(ModLoadedCondition::new).toList())
                 ),
                 ops
         );
@@ -519,8 +522,8 @@ public final class ShapelessRecipeDef implements RecipeDef {
 
     public ShapelessRecipeDef requireNotAllModsLoaded(List<String> modIds, Operation... ops) {
         return this.condition(
-                DefaultResourceConditions.not(
-                        DefaultResourceConditions.allModsLoaded(modIds.toArray(new String[0]))
+                new NotCondition(
+                        new AndCondition(modIds.stream().<ICondition>map(ModLoadedCondition::new).toList())
                 ),
                 ops
         );
@@ -528,15 +531,15 @@ public final class ShapelessRecipeDef implements RecipeDef {
 
     public ShapelessRecipeDef requireTagsEmpty(List<TagKey<?>> tags, Operation... ops) {
         return this.condition(
-                DefaultResourceConditions.not(
-                        DefaultResourceConditions.tagsPopulated(tags.toArray(new TagKey[0]))
+                new NotCondition(
+                        new AndCondition(tags.stream().<ICondition>map(TagPopulatedCondition::new).toList())
                 ),
                 ops
         );
     }
 
     public ShapelessRecipeDef requireTagsPopulated(List<TagKey<?>> tags, Operation... ops) {
-        return this.condition(DefaultResourceConditions.tagsPopulated(tags.toArray(new TagKey[0])), ops);
+        return this.condition(new AndCondition(tags.stream().<ICondition>map(TagPopulatedCondition::new).toList()), ops);
     }
 
     public ShapelessRecipeDef disableVanillaIfCreate() {
