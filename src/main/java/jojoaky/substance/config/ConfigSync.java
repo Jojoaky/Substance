@@ -8,7 +8,9 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 
 public final class ConfigSync {
     public static final ResourceLocation CHANNEL = Substance.resource("gameplay_config");
@@ -23,10 +25,14 @@ public final class ConfigSync {
     }
 
     public static void broadcast(MinecraftServer server) {
-        server.getPlayerList().getPlayers().forEach(player -> {
-            refreshActiveConfigDependentEffects(player);
-            send(player);
-        });
+        for (ServerLevel level : server.getAllLevels()) {
+            for (var entity : level.getAllEntities()) {
+                if (entity instanceof LivingEntity livingEntity) {
+                    refreshActiveConfigDependentEffects(livingEntity);
+                }
+            }
+        }
+        server.getPlayerList().getPlayers().forEach(ConfigSync::send);
     }
 
     private static void send(ServerPlayer player) {
@@ -36,13 +42,11 @@ public final class ConfigSync {
         ServerPlayNetworking.send(player, CHANNEL, buffer);
     }
 
-    private static void refreshActiveConfigDependentEffects(ServerPlayer player) {
-        player.getActiveEffects().stream()
-                .filter(effect -> effect.getEffect() instanceof ConfigDependentEffect)
-                .forEach(effect -> {
-                    ConfigDependentEffect configDependentEffect =
-                            (ConfigDependentEffect) effect.getEffect();
-                    configDependentEffect.refreshAfterConfigChange(player, effect.getAmplifier());
-                });
+    private static void refreshActiveConfigDependentEffects(LivingEntity entity) {
+        entity.getActiveEffects().forEach(effect -> {
+            if (effect.getEffect() instanceof ConfigDependentEffect dependent) {
+                dependent.refreshAfterConfigChange(entity, effect.getAmplifier());
+            }
+        });
     }
 }

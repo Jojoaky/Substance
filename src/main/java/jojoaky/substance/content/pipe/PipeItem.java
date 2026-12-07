@@ -50,30 +50,29 @@ public class PipeItem extends ConsumableItem {
         var container = new ItemContainer(stack, PIPE_INVENTORY_SIZE);
         container.readFromNbt();
 
-        if (!container.isEmpty() && !player.isCrouching()) super.use(level, player, hand);
-        else {
-            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.openMenu(new ExtendedScreenHandlerFactory() {
-                    @Override
-                    public void writeScreenOpeningData(ServerPlayer player, FriendlyByteBuf buf) {
-                        // Send hand to the client
-                        buf.writeEnum(hand);
-                    }
-
-                    @Override
-                    public @NotNull Component getDisplayName() {
-                        return stack.getHoverName();
-                    }
-
-                    @Override
-                    public @NotNull AbstractContainerMenu createMenu(int syncId, @NotNull Inventory playerInventory, @NotNull Player player) {
-                        return new PipeMenu(syncId, playerInventory, new ItemContainer(stack, PIPE_INVENTORY_SIZE), hand);
-                    }
-                });
-            }
-            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        if (!container.isEmpty() && !player.isCrouching()) {
+            return super.use(level, player, hand);
         }
-        return InteractionResultHolder.pass(player.getItemInHand(hand));
+
+        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+            serverPlayer.openMenu(new ExtendedScreenHandlerFactory() {
+                @Override
+                public void writeScreenOpeningData(ServerPlayer player, FriendlyByteBuf buf) {
+                    buf.writeEnum(hand);
+                }
+
+                @Override
+                public @NotNull Component getDisplayName() {
+                    return stack.getHoverName();
+                }
+
+                @Override
+                public @NotNull AbstractContainerMenu createMenu(int syncId, @NotNull Inventory playerInventory, @NotNull Player player) {
+                    return new PipeMenu(syncId, playerInventory, container, hand, stack);
+                }
+            });
+        }
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 
     @Override
