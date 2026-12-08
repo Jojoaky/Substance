@@ -26,20 +26,22 @@ loot, world generation, and other existing Minecraft systems.
 
 ## Quick Start
 
-Substance currently supports **Minecraft 1.20.1 with Fabric**.
-Support for newer Minecraft versions and NeoForge is planned.
+Substance 1.0.2 is available for [**Minecraft 1.20.1 (Fabric)**](https://www.curseforge.com/minecraft/mc-mods/substance-create-compatible/files/10115474) and [**Minecraft 1.21.1 (NeoForge)**](https://www.curseforge.com/minecraft/mc-mods/substance-create-compatible/files/10115528).
+Use the file for your Minecraft version and mod loader. For NeoForge setup, see the [NeoForge Quick Start](https://github.com/Jojoaky/Substance/blob/mc/1.21.1-neoforge/README.md#quick-start).
 
-1. Install Substance for the matching Minecraft version and mod loader.
+### Fabric setup
+
+1. Install the Fabric build of Substance.
 2. Install [Yet Another Config Lib (YACL)](https://modrinth.com/mod/yacl), 
    which is required by the mod's configuration
-3. Optionally install **Create** [[forge](https://modrinth.com/mod/create)] [[fabric](https://modrinth.com/mod/create-fabric)]
+3. Optionally install [**Create Fabric**](https://modrinth.com/mod/create-fabric).
    - Create adds additional processing recipes and allows many production chains to be automated.
 4. Open the Substance creative tab to explore the available content or discover it naturally through survival progression.
 
 For a more detailed overview of the mod's content and progression, see [docs/content.md](docs/content.md).
 Alternatively, EMI, JEI, or REI can be used to view almost all relevant crafting and processing recipes.
 
-Changes since 1.0.0 are listed in [CHANGELOG.md](CHANGELOG.md).
+See the [repository changelog](docs/CHANGELOG.md) for earlier changes and the CurseForge download pages above for the 1.0.2 release notes.
 
 ## Development and building
 
